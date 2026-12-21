@@ -1,0 +1,229 @@
+# What the prototype reads
+
+The part of the [core model](model.md) that is built, stated exactly.
+A line outside it is reported as one this version cannot read, and is
+never passed over.
+
+```bash
+eval $(opam env --switch=5.3.0)   # if dune is not on the PATH
+dune build
+dune test
+dune exec vis -- check examples/shop-overview.vis
+dune exec vis -- draw examples/shop-overview.vis "Shop overview" -o overview.svg
+dune exec vis -- draw examples/shop-overview.vis "Shop overview" \
+  --after "a point in Q3 is pressed" -o q3.svg
+dune exec vis -- check examples/steps-to-strip.vis
+dune exec vis -- draw examples/binary-search.vis "How binary search works" \
+  --step "Drop the right" -o drop.svg
+dune exec vis -- draw examples/steps-to-strip.vis "Binary search, printed" -o strip.svg
+```
+
+Four examples are read: Repairs by quarter, Shop overview, How binary
+search works, and Steps to strip with Binary search, printed.
+
+## 1. From a description to a drawing
+
+| Step | Gives | Code |
+|---|---|---|
+| Outline | Lines, with those indented beneath each | `source.ml`, from Vivace |
+| Model | Templates and visualizations, with their elements | `model.ml`, `reader.ml` |
+| Scene | Every mark, with the values its properties show, for one view state. No positions or colours | `scene.ml` |
+| Check | Problems, remarks, the tool's choices, expectations | `check.ml` |
+| Drawing | Positions, colours, SVG | `svg.ml` |
+
+Everything but the drawing is worked out on the scene, so a description
+is checked without being drawn (R10), and another renderer would replace
+only the last step (R11).
+
+## 2. Subject
+
+```
+subject:
+  repairs done: repairs for each kind and quarter
+    | kind \ quarter | Q1 | Q2 |
+    | road           | 40 | 62 |
+```
+
+One record for each cell, with three fields: `kind`, `quarter` and
+`repairs`. The field across the top has an order, the one it is written
+in. The field down the side has none. `subject: that of NAME` takes
+another visualization's.
+
+```
+subject:
+  numbers: 2, 5, 8, 12
+  target: 23
+```
+
+A list gives one record for each item, with two fields: the item, under
+the list's name less its last s (`number`), and its `position`,
+counted from 1. A single value (`target`) is named like a field and is
+one value everywhere.
+
+## 3. Elements
+
+| Line | Draws |
+|---|---|
+| `a line for each F` | A line for each value of F |
+| `through a point for each record of the F, in order of T` | Its points |
+| `a bar for each F, top to bottom, in order of T, most first` | Bars. `least first` is the other order |
+| `an upright line` | One, at a place across |
+| `a text at the top`, `at the last point`, `beside it` | A text. `its title` marks the title |
+| `a row of cells, one for each F, in order` | A cell for each item of a list |
+| `a text inside`, `above the row`, `below the row` | A text |
+
+Beneath an element, `PROPERTY shows T`:
+
+| Property | Takes |
+|---|---|
+| `across` | Words that have an order |
+| `up`, `length` | A number, `from 0` |
+| `colour` | One of a list of words |
+| `strength`, `outline`, `fill` | A view state, in levels |
+
+Levels say what each mark looks like, in words the tool knows: strength
+is `full` or `faint`, outline `heavy` or `thin`, fill `filled` or
+`empty`.
+
+| Levels | For a view state that is |
+|---|---|
+| `inside is full, outside is faint` | A range: the mark's position is in it or not |
+| `that cell is heavy, others are thin` | One value: the mark that has it |
+| `the looked-at cell is filled when found is yes` | Shown, with another state naming the mark; otherwise the other level |
+
+`says T` gives a text its words. Terms after a comma are run together,
+and `and` puts a space between two.
+
+**A term** is a field, a parameter or a view state; `F in the P`, the
+field where P has its value; `the sum of F`, also `in the P`; or words in
+quotes. A term must come to **one** value for the mark it is for. "road
+has 4 values of repairs" is a problem, not a guess.
+
+`the step's X` is the current step's `number`, `name`, or a value the
+step gives itself, in quotes. In `the step's number and name`, `name` is
+the step's too, unless something else is called `name`, when the tool
+asks which.
+
+`and` beside words in quotes that begin or end with a space is a
+problem: it would put two spaces.
+
+A parameter or view state hides a field of the same name.
+
+## 4. Templates, parts and view state
+
+A template's parameter takes `a list of records`, `an ordered field of
+the records`, `a number field of the records` or `a field of the
+records`. A visualization's takes one value, `a quarter`.
+
+View state takes four forms: `NAME: a F, at first V`; `a F, if any`
+(at first none); `a range of Fs, at first A to B`; `yes or no, at first
+V`.
+
+`steps:` names each step, with what changes beneath it. A line that
+names a view state changes it, and the change carries over (V4). Any
+other line is the step's own value, and does not. `viewer can:` takes
+`go to the next step`, `go back`, `play all` and `go to the first
+step`.
+
+`side by side:` places visualizations as named parts. `added to PART:`
+adds elements, and `when a SHAPE is pressed: STATE becomes the SHAPE's
+F`. `view state:` holds `NAME: a F, at first V`. `shared: colour shows F,
+the same in A and B` requires it.
+
+### Transformations
+
+```
+transformation Steps to strip
+  from: a visualization with steps
+  to: a visualization with no view state
+  a panel for each step, in order, left to right, wrapping
+    a text at the top
+      says the step's number and name
+    the source's elements, with view state as it is at that step
+  kept: subject, intent, message, what each property shows
+  left out:
+    what the viewer can do
+      because: every step is already in view
+  must:
+    each panel has the same size and layout
+```
+
+This is the one form read. A visualization made by it says `from: NAME`
+and `by: NAME`, and gets a panel for each step of its source.
+
+## 5. What is checked
+
+- Every view that presses can reach, and every value a parameter can
+  take.
+- The message, when it has the form `in WHEN, A passes B`: A is above B
+  then, and was not just before. Another form is remarked on as not
+  checked.
+- `expect:`, in order, each press following from the view before.
+- `refused:`, by making the change. It must be a problem, and the
+  reason is compared with `because:`. A transformation's `from:` is
+  refused by applying it.
+- Every step, as a view. What each step sets must be a value its view
+  state can hold. A visualization with steps must let the viewer go
+  forward.
+- That a transformation says what becomes of each aspect of what it
+  takes: subject, intent, message, what each property shows, view state,
+  steps, and what the viewer can do. Each is kept, left out with a
+  reason, or made into something (`a panel for each step` makes steps,
+  `with view state as it is at that step` makes view state). That what
+  it keeps fits what it gives.
+- `must: each panel has the same size and layout`: the panels' marks
+  have the same shapes, places and nesting. The size is the renderer's,
+  which draws every panel the same size.
+
+`expect:` reads, besides the forms of the first slice: `steps: N`,
+`panels: N`, `at STEP, ...`, `in panel N, ...`, `cells in play say:
+23, 38` (a view state), `cells at full strength say: ...`, `every cell
+is full strength`, `the filled cell says 23`.
+
+The last two are tried only when there are no problems.
+
+## 6. What is reported
+
+**Problems** make a description unsound. **Remarks** do not: a field that
+nothing shows, a mark or colour that nothing explains, a message not
+checked, a refusal for another reason. **Chosen by the tool** lists
+guides, scales, colours and what emphasis looks like.
+
+## 7. Chosen in building
+
+Open to correction.
+
+1. The field across a table's top has an order and the one down its
+   side has none.
+2. A parameter hides a field of the same name.
+3. "Passes" means above now and not above just before.
+4. A scale covers the subject's largest value, so it does not change
+   when the view does, and lengths in two views can be compared.
+5. A field has one colour for each value wherever it is shown, also
+   without `shared:`.
+6. Emphasis is thickness and a bold label. It never fades a colour.
+7. Presses in `expect:` follow on from each other (M5 of the first
+   trial, proposed and not ruled).
+8. A pressable point does not look pressable.
+9. `guides: colour: none` is read as no key, as the example means it (M6,
+   not ruled).
+10. A list gives each item a `position`, counted from 1.
+11. A step's own values, such as its narration, do not carry over to the
+    next step; view state does (V4).
+12. In `the step's number and name`, `the step's` carries over to
+    `name`, unless that is ambiguous.
+13. The level words of strength, outline and fill are fixed.
+14. A visualization with steps and no way forward is a problem.
+15. **A transformation accounts for each aspect of what it takes**, or
+    it is a problem. This is a rule, proposed, not ruled.
+16. A strip has panels in rows of three, and one key for all of them.
+17. What the viewer can do is drawn as buttons beneath, which cannot be
+    pressed. A view at a step is drawn with `--step`.
+
+## 8. Not built
+
+The other three examples: controls and operations, relations between
+elements (`must:`, `should:`) other than the one above, subjects in
+other models, rings. Any transformation but the one above. Presses inside a drawing: a view is drawn
+with `--after`. Parts within parts. Checking `reader can:`. A remark on
+a message that emphasis does not serve.

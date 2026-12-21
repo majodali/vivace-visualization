@@ -1,0 +1,59 @@
+# Two views of one subject. The subject is a model written elsewhere.
+
+subject: activity Bring a first bicycle in, of system Repair shop
+
+visualization Who does what, in order
+  reader can:
+    follow the steps in order
+    see who acts in each step
+
+  a column for each participant
+    a text at the top
+      says the participant's name
+    shape of the top shows sort: user is rounded, component is square
+
+  an arrow for each step
+    from the column of who acts
+    to the column of who is addressed
+    down shows the order of the steps
+    a text along it
+      says the step's words
+
+  a frame for each branch that has steps
+    around the arrows of the branch's steps
+    a text in its corner
+      says the branch's condition
+
+  must:
+    users are left of components
+    no text overlaps another
+  should:
+    arrows are short
+
+  expect:
+    columns: 5
+    arrows: 10
+    frames: 1, around 1 arrow
+
+visualization Who deals with whom
+  reader can: see which participants deal with each other
+
+  a box for each participant
+    a text inside
+      says the participant's name
+    shape shows sort: user is rounded, component is square
+
+  a line for each pair of participants with a step between them
+    joins their two boxes
+    thickness shows how many steps are between them
+
+  must:
+    no box overlaps another
+    no line passes through a box it does not join
+  should:
+    lines do not cross
+    boxes joined by thicker lines are nearer
+
+  expect:
+    boxes: 5
+    lines: 5

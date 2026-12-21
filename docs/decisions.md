@@ -1,0 +1,100 @@
+# Decisions
+
+## V1. Purpose, scope and approach (2026-12-20)
+
+Ruled by the maintainer, in answer to five questions:
+
+1. The main purpose, as with all Vivace models, is "creating a shared
+   language that is efficient for humans to understand". Also
+   important: generation, parametric visualization such as templates,
+   checking, reasoning, combining and transforming.
+2. Intent "figures strongly in visualization, but we'll have to
+   experiment with how it is represented and used".
+3. Content may come from a subject model or be authored. Both are
+   allowed.
+4. Interaction is there "to make information easier to present,
+   navigate and understand", up to collecting simple information from
+   viewers. The limit "may appear arbitrary in some cases".
+5. Specification and examples first, then a functional prototype in
+   OCaml for the given examples. Vivace's code may be reused; no
+   particular integration is required.
+
+## V2. Patterns and standards, in time (2026-12-20)
+
+Stated by the maintainer as part of the purpose: the model "will
+ultimately be used to describe visualization patterns and standards, so
+high quality visualization solutions can be generated for specific input
+models and instances". It "won't impact us early on, but good to track".
+Tracked as R12 in the [charter](charter.md) and in
+[model.md §6](model.md#6-tracked-patterns-and-standards).
+
+Asked for at the same time: examples of combining and transforming.
+
+## V3. Combining is unrestricted for now (2026-12-20)
+
+A visualization may reach into any element of one it includes. The
+maintainer: "allow everything. The trials should help us clarify what
+rules or guidance are required to avoid 'breaking things'."
+
+Approved at the same time: reading trials on the examples as they are.
+
+## V4. Four rules after the first reading trial (2026-12-20)
+
+Ruled, as recommended after [reading trial 1](../trials/reading-1/results.md):
+
+1. View state carries over from step to step until something changes it.
+2. A `message:` is not shown to the viewer unless an element says it.
+3. An addition to an included visualization belongs to the combination
+   and leaves the original alone.
+4. A form that does not cover every ending of the operation it asks for
+   is reported as a problem.
+
+Approved with them: fixing the faults found in the examples (X1 to X5),
+and trials of drawing and of intent. The other proposals in §3 of the
+results (M2, M5, M6, M8, M9) were not put, and stand as proposals.
+
+*Chosen in fixing, open to correction:* a table headed `kind \ quarter`
+holds one record for each cell; `gives: the NAME` beneath `ask for:`
+names what the operation answers with, as in Vivace.
+
+## V5. Five rules after the second trials, and the prototype (2026-12-20)
+
+Ruled, as recommended after the [drawing](../trials/drawing-1/results.md)
+and [intent](../trials/intent-1/results.md) trials:
+
+1. A visualization's name is not shown unless a text says it.
+2. Axes and keys are added unless left out or replaced by labels, and
+   the tool reports which it added.
+3. Emphasis may not change a property that already shows something.
+4. The tool remarks on parts of the subject that nothing shows. This is
+   a remark, not a problem.
+5. Intent keeps its three forms: words say why, reader tasks are for
+   matching and checking, messages are claims that are checked and that
+   guide emphasis.
+
+Approved with them: a prototype in OCaml, beginning with Shop overview.
+
+*Chosen in building, open to correction:* those listed in
+[reference.md §7](reference.md#7-chosen-in-building).
+
+## V6. Strict terms, and the second slice (2026-12-20)
+
+Ruled, as recommended after the first slice:
+
+1. A term must come to one value for its mark. "kind and repairs" stays
+   refused where a kind has several values of repairs, even when only
+   one reading makes sense to a person (B1).
+
+Approved with it: the second slice, the explanation in steps and its
+printed strip.
+
+*Raised by the maintainer, not yet ruled:* visualization may have
+layers, such as explicit layout and representation at one level and
+inferred relationships at the next, and there may be other ways to
+separate its concerns. This may help with rules and guidance for
+composing and decomposing. Taken up as a proposal in
+[model.md §7](model.md#7-proposed-layers).
+
+*Chosen in building, open to correction:* items 10 to 17 of
+[reference.md §7](reference.md#7-chosen-in-building). Item 15 is a rule
+and needs a ruling.

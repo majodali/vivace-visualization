@@ -1,0 +1,54 @@
+# An explanation in steps. Each step says only what changes.
+
+visualization How binary search works
+  intent: understand why each look removes half of what is left
+  message: 23 is found in 3 looks among 10 numbers
+
+  subject:
+    numbers: 2, 5, 8, 12, 16, 23, 38, 56, 72, 91
+    target: 23
+
+  view state:
+    in play: a range of positions, at first 1 to 10
+    looked at: a position, if any
+    found: yes or no, at first no
+
+  a row of cells, one for each number, in order
+    a text inside
+      says the number
+    strength shows in play: inside is full, outside is faint
+    outline shows looked at: that cell is heavy, others are thin
+    fill shows found: the looked-at cell is filled when found is yes
+
+  a text above the row
+    says "Looking for" and the target
+
+  a text below the row
+    says the step's narration
+
+  steps:
+    Start
+      narration: "The numbers are in order. 23 could be anywhere."
+    First look
+      looked at: 5
+      narration: "Look near the middle: 16. Too small."
+    Drop the left
+      in play: 6 to 10
+      narration: "So 23 is not here, nor anywhere to the left."
+    Second look
+      looked at: 8
+      narration: "The middle of what is left: 56. Too big."
+    Drop the right
+      in play: 6 to 7
+      narration: "So 23 is not here, nor anywhere to the right."
+    Third look
+      looked at: 6
+      found: yes
+      narration: "23. Found in three looks."
+
+  viewer can: go to the next step, go back, play all
+
+  expect:
+    cells: 10
+    steps: 6
+    at Drop the right, cells in play say: 23, 38

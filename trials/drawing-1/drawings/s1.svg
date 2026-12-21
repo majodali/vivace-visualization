@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 640" width="984" height="640" role="img" aria-labelledby="t" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" fill="#1a1a1a">
+<title id="t">Binary search, printed</title>
+<rect width="984" height="640" fill="#fff"/>
+<g transform="translate(24 24)">
+<rect x="0.5" y="0.5" width="455" height="183" rx="8" fill="none" stroke="#dcdcdc"/>
+<text x="20" y="32" font-size="18" font-weight="700">1. Start</text>
+<text x="20" y="64" font-size="16">Looking for 23</text>
+<rect x="20" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="39" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">2</text>
+<rect x="62" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="81" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">5</text>
+<rect x="104" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="123" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">8</text>
+<rect x="146" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="165" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">12</text>
+<rect x="188" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="207" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">16</text>
+<rect x="230" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="249" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">23</text>
+<rect x="272" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="291" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">38</text>
+<rect x="314" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="333" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">56</text>
+<rect x="356" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="375" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">72</text>
+<rect x="398" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="417" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">91</text>
+<text x="20" y="158" font-size="16">The numbers are in order. 23 could be anywhere.</text>
+</g>
+<g transform="translate(504 24)">
+<rect x="0.5" y="0.5" width="455" height="183" rx="8" fill="none" stroke="#dcdcdc"/>
+<text x="20" y="32" font-size="18" font-weight="700">2. First look</text>
+<text x="20" y="64" font-size="16">Looking for 23</text>
+<rect x="20" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="39" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">2</text>
+<rect x="62" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="81" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">5</text>
+<rect x="104" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="123" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">8</text>
+<rect x="146" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="165" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">12</text>
+<rect x="188" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="4"/><text x="207" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">16</text>
+<rect x="230" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="249" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">23</text>
+<rect x="272" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="291" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">38</text>
+<rect x="314" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="333" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">56</text>
+<rect x="356" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="375" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">72</text>
+<rect x="398" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="417" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">91</text>
+<text x="20" y="158" font-size="16">Look near the middle: 16. Too small.</text>
+</g>
+<g transform="translate(24 228)">
+<rect x="0.5" y="0.5" width="455" height="183" rx="8" fill="none" stroke="#dcdcdc"/>
+<text x="20" y="32" font-size="18" font-weight="700">3. Drop the left</text>
+<text x="20" y="64" font-size="16">Looking for 23</text>
+<rect x="20" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="39" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">2</text>
+<rect x="62" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="81" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">5</text>
+<rect x="104" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="123" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">8</text>
+<rect x="146" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="165" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">12</text>
+<rect x="188" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="4"/><text x="207" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">16</text>
+<rect x="230" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="249" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">23</text>
+<rect x="272" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="291" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">38</text>
+<rect x="314" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="333" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">56</text>
+<rect x="356" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="375" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">72</text>
+<rect x="398" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="417" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">91</text>
+<text x="20" y="158" font-size="16">So 23 is not here, nor anywhere to the left.</text>
+</g>
+<g transform="translate(504 228)">
+<rect x="0.5" y="0.5" width="455" height="183" rx="8" fill="none" stroke="#dcdcdc"/>
+<text x="20" y="32" font-size="18" font-weight="700">4. Second look</text>
+<text x="20" y="64" font-size="16">Looking for 23</text>
+<rect x="20" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="39" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">2</text>
+<rect x="62" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="81" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">5</text>
+<rect x="104" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="123" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">8</text>
+<rect x="146" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="165" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">12</text>
+<rect x="188" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="207" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">16</text>
+<rect x="230" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="249" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">23</text>
+<rect x="272" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="291" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">38</text>
+<rect x="314" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="4"/><text x="333" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">56</text>
+<rect x="356" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="375" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">72</text>
+<rect x="398" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="417" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">91</text>
+<text x="20" y="158" font-size="16">The middle of what is left: 56. Too big.</text>
+</g>
+<g transform="translate(24 432)">
+<rect x="0.5" y="0.5" width="455" height="183" rx="8" fill="none" stroke="#dcdcdc"/>
+<text x="20" y="32" font-size="18" font-weight="700">5. Drop the right</text>
+<text x="20" y="64" font-size="16">Looking for 23</text>
+<rect x="20" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="39" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">2</text>
+<rect x="62" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="81" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">5</text>
+<rect x="104" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="123" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">8</text>
+<rect x="146" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="165" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">12</text>
+<rect x="188" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="207" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">16</text>
+<rect x="230" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="249" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">23</text>
+<rect x="272" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="291" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">38</text>
+<rect x="314" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="4"/><text x="333" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">56</text>
+<rect x="356" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="375" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">72</text>
+<rect x="398" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="417" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">91</text>
+<text x="20" y="158" font-size="16">So 23 is not here, nor anywhere to the right.</text>
+</g>
+<g transform="translate(504 432)">
+<rect x="0.5" y="0.5" width="455" height="183" rx="8" fill="none" stroke="#dcdcdc"/>
+<text x="20" y="32" font-size="18" font-weight="700">6. Third look</text>
+<text x="20" y="64" font-size="16">Looking for 23</text>
+<rect x="20" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="39" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">2</text>
+<rect x="62" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="81" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">5</text>
+<rect x="104" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="123" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">8</text>
+<rect x="146" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="165" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">12</text>
+<rect x="188" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="207" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">16</text>
+<rect x="230" y="80" width="38" height="44" rx="3" fill="#ffd24d" stroke="#1a1a1a" stroke-width="4"/><text x="249" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">23</text>
+<rect x="272" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><text x="291" y="108" font-size="17" text-anchor="middle" fill="#1a1a1a">38</text>
+<rect x="314" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="333" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">56</text>
+<rect x="356" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="375" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">72</text>
+<rect x="398" y="80" width="38" height="44" rx="3" fill="#fff" stroke="#b0b0b0" stroke-width="1"/><text x="417" y="108" font-size="17" text-anchor="middle" fill="#a0a0a0">91</text>
+<text x="20" y="158" font-size="16">23. Found in three looks.</text>
+</g>
+</svg>

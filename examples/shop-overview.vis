@@ -1,0 +1,49 @@
+# Combining: two visualizations placed together, sharing what is chosen.
+
+visualization Shop overview
+  reader can:
+    see how the work of each kind changes
+    see the exact counts of any one quarter
+
+  subject: that of Repairs by quarter
+
+  view state:
+    chosen quarter: a quarter, at first Q4
+
+  side by side:
+    course: Repairs by quarter
+    detail: Counts in a quarter
+      quarter: chosen quarter
+
+  added to course:
+    an upright line
+      across shows chosen quarter
+    when a point is pressed: chosen quarter becomes the point's quarter
+
+  shared:
+    colour shows kind, the same in course and detail
+
+  expect:
+    at first:
+      detail's title says "Q4: 107 repairs"
+    when a point in Q3 is pressed:
+      detail's title says "Q3: 127 repairs"
+      detail's bars, top to bottom, say: road 58, cargo 36, city 33
+      course is unchanged but for the upright line
+
+visualization Counts in a quarter
+  parameters:
+    quarter: a quarter
+
+  subject: that of Repairs by quarter
+
+  reader can: compare repairs between kinds in the quarter
+
+  a text at the top, its title
+    says the quarter, ": ", the sum of repairs in the quarter, " repairs"
+
+  a bar for each kind, top to bottom, in order of repairs in the quarter, most first
+    length shows repairs in the quarter, from 0
+    colour shows kind
+    a text beside it
+      says kind and repairs in the quarter

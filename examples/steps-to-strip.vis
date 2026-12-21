@@ -1,0 +1,35 @@
+# Transforming: an explanation in steps becomes a still strip for print.
+# What was spread over time is spread over the page.
+
+transformation Steps to strip
+  about: Every step is shown at once, as a panel, so nothing needs pressing.
+  from: a visualization with steps
+  to: a visualization with no view state
+
+  a panel for each step, in order, left to right, wrapping
+    a text at the top
+      says the step's number and name
+    the source's elements, with view state as it is at that step
+
+  kept: subject, intent, message, what each property shows
+  left out:
+    what the viewer can do
+      because: every step is already in view
+
+  must:
+    each panel has the same size and layout
+
+  refused:
+    from: Repairs by quarter
+      because: it has no steps
+
+visualization Binary search, printed
+  from: How binary search works
+  by: Steps to strip
+
+  expect:
+    panels: 6
+    cells: 60
+    in panel 1, every cell is full strength
+    in panel 5, cells at full strength say: 23, 38
+    in panel 6, the filled cell says 23

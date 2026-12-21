@@ -1,0 +1,197 @@
+(** The core model, as far as the prototype reads it. docs/reference.md says
+    what each part means. *)
+
+type value = Number of float | Word of string
+
+type field = {
+  name : string;
+  words : string list;
+  number : bool;
+  ordered : bool;
+}
+(** A field is of numbers, or of one of a list of words. *)
+
+type record = (string * value) list
+
+type table = {
+  table : string;
+  fields : field list;
+  records : record list;
+  values : (string * value) list;  (** single values, as [target: 23] *)
+  items : string option;  (** for a list, the field that holds each item *)
+}
+
+(** What a property shows, a text says, or an order goes by. *)
+type term =
+  | Literal of string
+  | Name of string  (** a field, a parameter or a view state *)
+  | In of string * string  (** [repairs in the quarter] *)
+  | Sum of string * string option  (** [the sum of repairs (in the quarter)] *)
+  | Of_step of string * bool
+      (** [the step's narration]; [true] when [the step's] is carried over from
+          the term before, as in [the step's number and name] *)
+
+type property = Across | Up | Length | Colour | Strength | Outline | Fill
+
+(** How a property shows a view state, in words, on each mark. *)
+type levels =
+  | Inside of string * string  (** [inside is full, outside is faint] *)
+  | That of string * string  (** [that cell is heavy, others are thin] *)
+  | When of string * string * string * string
+      (** [the looked-at cell is filled when found is yes]: the view state that
+          names the mark, the level, and the condition *)
+
+type shape =
+  | Line
+  | Point
+  | Bar
+  | Text
+  | Upright_line
+  | Cell
+  | Panel
+  | Source_elements
+
+type showing = {
+  property : property;
+  term : term;
+  from_zero : bool;
+  levels : levels option;
+  at : int;
+}
+
+type each = Each of string | Each_record | Each_item of string | Each_step
+type place = Last_point | Beside | Top | Above | Below | Within
+
+type element = {
+  shape : shape;
+  each : each option;
+  order : (term * bool) option;  (** the term, and whether most comes first *)
+  showings : showing list;
+  says : term list;
+  place : place option;
+  title : bool;
+  arranged : string list;  (** [left to right], [wrapping] *)
+  children : element list;
+  line : int;
+}
+
+type accepts =
+  | Records
+  | Ordered_field
+  | Number_field
+  | Any_field
+  | Value_of of string  (** [a quarter]: one value of that field *)
+
+type weight = Strong | Plain | Quiet
+type argument = { name : string; given : string; at : int }
+type subject = Own of table list | That_of of string * int | No_subject
+
+type response = {
+  pressed : shape;
+  state : string;
+  takes : string;  (** the field of the pressed mark's record *)
+  at : int;
+}
+
+type addition = {
+  part : string;
+  elements : element list;
+  responses : response list;
+  at : int;
+}
+
+type kind = Template | Visualization | Transformation
+
+type state_kind =
+  | A_value  (** [a quarter, at first Q4] *)
+  | Maybe  (** [a position, if any] *)
+  | A_range  (** [a range of positions, at first 1 to 10] *)
+  | Yes_or_no  (** [yes or no, at first no] *)
+
+type state_decl = {
+  state : string;
+  holds : string;  (** the field it holds values of; [""] for yes or no *)
+  kind : state_kind;
+  first : string;
+  state_at : int;
+}
+
+type step = {
+  step : string;
+  given : (string * string * int) list;
+      (** a view state and its new value, or a value of the step's own *)
+  step_at : int;
+}
+
+type t = {
+  kind : kind;
+  name : string;
+  file : string;
+  line : int;
+  parameters : (string * accepts * int) list;
+  uses : (string * argument list * int) option;
+  message : (string * int) option;
+  subject : subject;
+  elements : element list;
+  emphasis : (shape * string option * weight * int) list;
+      (** a mark by its value, or with [None] the others *)
+  no_guide : property list;
+  states : state_decl list;
+  steps : step list;
+  controls : (string list * int) option;  (** [viewer can:] *)
+  made : (string * string * int) option;  (** [from:] and [by:] *)
+  intent : string option;
+  takes : (string * int) option;  (** a transformation's [from:] *)
+  gives : (string * int) option;  (** its [to:] *)
+  kept : (string * int) list;
+  left_out : (string * string * int) list;  (** what, and because *)
+  must : (string * int) list;
+  parts : (string * string * argument list * int) list;
+  additions : addition list;
+  shared : (string * string list * int) list;
+      (** a field by colour, in parts *)
+  expect : Source.node list;
+  refused : (string * string * string * int) list;  (** key, value, because *)
+}
+
+let property_name = function
+  | Across -> "across"
+  | Up -> "up"
+  | Length -> "length"
+  | Colour -> "colour"
+  | Strength -> "strength"
+  | Outline -> "outline"
+  | Fill -> "fill"
+
+(** The levels a property can show, in words. *)
+let levels_of = function
+  | Strength -> [ "full"; "faint" ]
+  | Outline -> [ "heavy"; "thin" ]
+  | Fill -> [ "filled"; "empty" ]
+  | Across | Up | Length | Colour -> []
+
+let shape_name = function
+  | Line -> "line"
+  | Point -> "point"
+  | Bar -> "bar"
+  | Text -> "text"
+  | Upright_line -> "upright line"
+  | Cell -> "cell"
+  | Panel -> "panel"
+  | Source_elements -> "source's elements"
+
+let shapes = [ Line; Point; Bar; Text; Upright_line; Cell; Panel ]
+let shape_named s = List.find_opt (fun x -> shape_name x = s) shapes
+let shapes_named s = List.find_opt (fun x -> shape_name x ^ "s" = s) shapes
+
+let show = function
+  | Word w -> w
+  | Number f ->
+      if Float.is_integer f then Printf.sprintf "%.0f" f
+      else Printf.sprintf "%g" f
+
+let get (r : record) f = List.assoc_opt f r
+
+type problem = { file : string; line : int; text : string; reason : string }
+(** What went wrong and where. [reason] is the bare cause, which a [because:] is
+    compared with. *)

@@ -1,0 +1,43 @@
+# An infographic. Its content is written here and has no other model.
+
+visualization Where a repair hour goes
+  message: half the hour is spent fitting parts
+
+  subject:
+    activities, in order:
+      | activity            | minutes | picture        |
+      | Talking it through  | 8       | speech bubbles |
+      | Finding the fault   | 12      | magnifier      |
+      | Fitting parts       | 30      | spanner        |
+      | Test ride           | 6       | bicycle        |
+      | Paperwork           | 4       | pencil         |
+
+  a text at the top, large
+    says "Where a repair hour goes"
+
+  a ring, like a clock face
+    a tick for each minute of each activity, in order, clockwise from the top
+      colour shows activity
+
+  a note for each activity
+    beside its ticks, outside the ring
+    its picture
+    a text
+      says activity, and minutes, as "30 min"
+
+  a text in the centre of the ring
+    says "30 of 60 minutes are fitting parts"
+
+  emphasis:
+    the ticks and note of Fitting parts, strong
+
+  style:
+    friendly, hand-drawn
+
+  must:
+    no note overlaps another
+
+  expect:
+    ticks: 60
+    notes: 5
+    the message holds

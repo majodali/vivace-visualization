@@ -1,0 +1,56 @@
+# A template, then one use of it.
+
+template Change over time
+  about: One line for each series, so that their courses can be compared.
+  parameters:
+    records: a list of records
+    when: an ordered field of the records
+    measure: a number field of the records
+    series: a field of the records
+
+  reader can:
+    follow the measure of one series over time
+    compare the measure between series at one time
+
+  a line for each series
+    through a point for each record of the series, in order of when
+      across shows when
+      up shows measure, from 0
+    colour shows series
+    a text at the last point
+      says series
+
+visualization Repairs by quarter
+  uses: Change over time
+    records: repairs done
+    when: quarter
+    measure: repairs
+    series: kind
+
+  intent: see how the work of each kind is changing
+  message: in Q3, cargo passes city
+
+  emphasis:
+    the line of cargo, strong
+    other lines, quiet
+
+  guides:
+    colour: none, the lines are labelled
+
+  subject:
+    repairs done: repairs for each kind and quarter
+      | kind \ quarter | Q1 | Q2 | Q3 | Q4 |
+      | road           | 40 | 62 | 58 | 35 |
+      | city           | 30 | 34 | 33 | 31 |
+      | cargo          | 12 | 25 | 36 | 41 |
+
+  expect:
+    lines: 3
+    points: 12
+    the message holds
+
+  refused:
+    measure: kind
+      because: up shows a number, and kind is one of road, city, cargo
+    message: in Q2, cargo passes city
+      because: in Q2 cargo is 25 and city is 34
