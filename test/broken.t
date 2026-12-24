@@ -62,6 +62,7 @@ What is left unsaid (a remark): no label, and then no colour either.
   $ try repairs-by-quarter.vis '/a text at the last point/,/says series/d'
     - Colour shows kind, and nothing says which colour is which.
   $ try repairs-by-quarter.vis '/a text at the last point/,/says series/d; /colour shows series/d'
+    - Nothing here shows anything by colour, so there is no guide to leave out.
     - Nothing says which kind a line is for.
 
 A value that is not one value:

@@ -13,7 +13,7 @@ let usage =
    A description may name others in its own file or in the .vis files beside \
    it.\n\n\
    Exit codes: 0 when all is well, 1 when there are problems, 2 when something\n\
-   could not be read.\n"
+   could not be read, or cannot be drawn by this version.\n"
 
 let fail code m =
   prerr_endline m;
@@ -39,7 +39,10 @@ let check file =
     fail 2 (file ^ ": there is no description here that this version reads.");
   let reports = List.map (fun e -> fst (Check.run library e)) mine in
   print_string (String.concat "\n" (List.map (Check.print base) reports));
-  if stray <> [] || List.exists Check.unread reports then exit 2;
+  if
+    stray <> []
+    || List.exists (fun r -> Check.unread r || Check.undrawn r) reports
+  then exit 2;
   if List.exists (fun (r : Check.report) -> r.problems <> []) reports then
     exit 1
 
@@ -98,7 +101,7 @@ let draw file name step after out =
               with Sys_error m -> fail 2 m))
       | r, _ ->
           prerr_string (Check.print e.file r);
-          exit 1)
+          exit (if Check.unread r || Check.undrawn r then 2 else 1))
   | [] ->
       fail 2
         (Printf.sprintf "There is no visualization \"%s\" in %s or beside it."

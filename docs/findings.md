@@ -63,3 +63,15 @@ reported. That panels have the same layout is checked on the scene. That
 they have the same size is true only because the renderer draws them so.
 *So.* B3 holds half way for the first relation. The aspects listed are
 close to the layers proposed in [model.md §7](model.md#7-proposed-layers).
+
+### B8. "Sound" was said of lines that had been passed over
+
+*Found.* In a review on 2026-12-23, by putting faults into copies of the
+examples, and not by the tool or its tests. Lines beneath a line that
+takes none, `expect:` in a template, a misspelled view state in a step, a
+text with no place in a chart, and a chart beside a row of cells were
+all called sound, and had no effect. The tests had tried only faults the
+tool already looked for.
+*So.* The reader now reports each, and the renderer names what it would
+leave out (`test/strict.t`). When a form is added, test also what stands
+beneath it and where it does not belong.

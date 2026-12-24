@@ -27,6 +27,25 @@ let refuse sink line ~reason fmt =
 let unread sink (n : Source.node) where =
   problem sink n.line "\"%s\" cannot be read %s by this version." n.text where
 
+(** Nothing is read beneath this line, so what stands there is a problem. *)
+let leaf sink (n : Source.node) =
+  List.iter
+    (fun (c : Source.node) ->
+      problem sink c.line
+        "\"%s\" cannot be read beneath \"%s\" by this version." c.text n.text)
+    n.children
+
+(** A name given to two things of one sort: only one would be used. *)
+let named_twice sink what names =
+  List.iteri
+    (fun i (name, line) ->
+      if
+        List.exists
+          (fun (x, _) -> x = name)
+          (List.filteri (fun j _ -> j < i) names)
+      then problem sink line "Two %s are called \"%s\"." what name)
+    names
+
 let term s =
   match (quoted s, drop "the step's " s) with
   | Some q, _ -> Literal q
@@ -188,7 +207,9 @@ let rec element sink ?(inside : string option) (n : Source.node) :
       let inner = match each with Some (Each f) -> Some f | _ -> None in
       List.iter
         (fun (c : Source.node) ->
-          match (cut " shows " c.text, drop "says " c.text) with
+          let shows = cut " shows " c.text and said = drop "says " c.text in
+          if shows <> None || said <> None then leaf sink c;
+          match (shows, said) with
           | _, Some t ->
               if !says <> [] then
                 problem sink c.line "What the text says is given twice.";
@@ -275,7 +296,9 @@ let arguments sink (nodes : Source.node list) =
   List.filter_map
     (fun (n : Source.node) ->
       match key n.text with
-      | Some (name, given) when given <> "" -> Some { name; given; at = n.line }
+      | Some (name, given) when given <> "" ->
+          leaf sink n;
+          Some { name; given; at = n.line }
       | _ ->
           unread sink n "as NAME: VALUE";
           None)
@@ -284,6 +307,7 @@ let arguments sink (nodes : Source.node list) =
 (** [NAME: MEASURE for each A and B], over a table headed [A \ B]. *)
 let table sink (n : Source.node) =
   let cells (r : Source.node) =
+    leaf sink r;
     match Option.bind (drop "|" r.text) (drop_end "|") with
     | Some inner -> Some (List.map String.trim (String.split_on_char '|' inner))
     | None ->
@@ -338,7 +362,7 @@ let table sink (n : Source.node) =
                   List.concat
                     (List.map2
                        (fun c v ->
-                         match float_of_string_opt v with
+                         match Words.number v with
                          | Some f when Float.is_finite f ->
                              [
                                [
@@ -372,7 +396,7 @@ let table sink (n : Source.node) =
 
 (** A value: a number, or words. *)
 let value s =
-  match float_of_string_opt s with
+  match Words.number s with
   | Some f when Float.is_finite f -> Number f
   | _ -> Word s
 
@@ -451,6 +475,7 @@ let subject sink (kids : Source.node list) =
   | [] -> []
 
 let state_decl sink (s : Source.node) =
+  leaf sink s;
   let read =
     match key s.text with
     | Some (k, r) -> (
@@ -511,6 +536,7 @@ let accepts = function
       | _ -> None)
 
 let response sink (n : Source.node) =
+  leaf sink n;
   let read =
     match Option.bind (drop "when a " n.text) (cut " is pressed: ") with
     | Some (shape, result) -> (
@@ -526,6 +552,7 @@ let response sink (n : Source.node) =
   read
 
 let emphasis sink (n : Source.node) =
+  leaf sink n;
   let weight = function
     | "strong" -> Some Strong
     | "quiet" -> Some Quiet
@@ -552,6 +579,7 @@ let emphasis sink (n : Source.node) =
 let refused sink (n : Source.node) =
   match (key n.text, n.children) with
   | Some (k, v), [ c ] when v <> "" -> (
+      leaf sink c;
       match drop "because: " c.text with
       | Some why -> Some (k, v, why, n.line)
       | None ->
@@ -627,6 +655,30 @@ let read sink kind name (n : Source.node) : t =
         refused = [];
       }
   in
+  let has k =
+    List.exists
+      (fun (x : Source.node) ->
+        match key x.text with Some (y, _) -> y = k | None -> false)
+      n.children
+  in
+  (* What would be read and then not used is refused where it stands. *)
+  let made = kind = Visualization && has "from" in
+  let misplaced k =
+    let words = [ "about"; "intent"; "reader can" ] in
+    let only l = not (List.mem k (words @ l)) in
+    match kind with
+    | Template when only [ "parameters" ] -> Some "in a template"
+    | Transformation
+      when only [ "from"; "to"; "kept"; "left out"; "must"; "refused" ] ->
+        Some "in a transformation"
+    | Visualization
+      when made && only [ "from"; "by"; "message"; "expect"; "refused" ] ->
+        Some "in a visualization made from another"
+    | Visualization
+      when has "side by side" && List.mem k [ "emphasis"; "guides" ] ->
+        Some "in a visualization of parts side by side"
+    | _ -> None
+  in
   let seen = ref [] in
   let once k line =
     if List.mem k !seen then problem sink line "\"%s:\" is given twice." k;
@@ -639,6 +691,9 @@ let read sink kind name (n : Source.node) : t =
       | Some (k, rest) -> (
           if drop "when " k = None then once k c.line;
           match (k, rest, c.children) with
+          | _ when misplaced k <> None ->
+              problem sink c.line "\"%s:\" cannot be read %s by this version." k
+                (Option.get (misplaced k))
           | "intent", r, [] when r <> "" -> d := { !d with intent = Some r }
           | "about", r, [] when r <> "" -> ()
           | "from", r, [] when r <> "" && kind = Transformation ->
@@ -683,6 +738,7 @@ let read sink kind name (n : Source.node) : t =
                   (fun (x : Source.node) ->
                     match x.children with
                     | [ b ] when drop "because: " b.text <> None ->
+                        leaf sink b;
                         Some
                           (x.text, Option.get (drop "because: " b.text), x.line)
                     | _ ->
@@ -698,7 +754,11 @@ let read sink kind name (n : Source.node) : t =
                 {
                   !d with
                   must =
-                    List.map (fun (x : Source.node) -> (x.text, x.line)) kids;
+                    List.map
+                      (fun (x : Source.node) ->
+                        leaf sink x;
+                        (x.text, x.line))
+                      kids;
                 }
           | "steps", "", kids -> d := { !d with steps = each step kids }
           | "viewer can", r, [] when r <> "" ->
@@ -710,6 +770,7 @@ let read sink kind name (n : Source.node) : t =
               let parameters =
                 List.filter_map
                   (fun (p : Source.node) ->
+                    leaf sink p;
                     match
                       Option.map (fun (k, t) -> (k, accepts t)) (key p.text)
                     with
@@ -736,6 +797,7 @@ let read sink kind name (n : Source.node) : t =
               let no_guide =
                 List.filter_map
                   (fun (g : Source.node) ->
+                    leaf sink g;
                     match key g.text with
                     | Some (p, r)
                       when property p <> None
@@ -766,6 +828,7 @@ let read sink kind name (n : Source.node) : t =
               let shared =
                 List.filter_map
                   (fun (s : Source.node) ->
+                    leaf sink s;
                     match
                       Option.bind
                         (drop "colour shows " s.text)
@@ -778,7 +841,16 @@ let read sink kind name (n : Source.node) : t =
                   kids
               in
               d := { !d with shared }
-          | "expect", "", kids -> d := { !d with expect = kids }
+          | "expect", "", kids ->
+              List.iter
+                (fun (x : Source.node) ->
+                  match key x.text with
+                  | Some (k, "") when k = "at first" || drop "when " k <> None
+                    ->
+                      List.iter (leaf sink) x.children
+                  | _ -> leaf sink x)
+                kids;
+              d := { !d with expect = kids }
           | "refused", "", kids -> d := { !d with refused = each refused kids }
           | _ -> (
               match drop "added to " k with
@@ -798,8 +870,43 @@ let read sink kind name (n : Source.node) : t =
                   in
                   d := { !d with additions = !d.additions @ [ a ] }
               | _ -> unread sink c "here"))
+      | None when made -> unread sink c "in a visualization made from another"
       | None ->
           d :=
             { !d with elements = !d.elements @ Option.to_list (element sink c) })
     n.children;
-  !d
+  let d = !d in
+  named_twice sink "parameters"
+    (List.map (fun (k, _, l) -> (k, l)) d.parameters);
+  named_twice sink "view states"
+    (List.map (fun (s : state_decl) -> (s.state, s.state_at)) d.states);
+  named_twice sink "parts" (List.map (fun (k, _, _, l) -> (k, l)) d.parts);
+  (* Taken from the text, so that a view state that could not be read is not
+     said to be missing as well. *)
+  let states =
+    List.concat_map
+      (fun (x : Source.node) ->
+        if x.text = "view state:" then
+          List.filter_map
+            (fun (s : Source.node) -> Option.map fst (key s.text))
+            x.children
+        else [])
+      n.children
+  in
+  List.iter
+    (fun (s : step) ->
+      List.iteri
+        (fun i (k, v, line) ->
+          if
+            List.exists
+              (fun (x, _, _) -> x = k)
+              (List.filteri (fun j _ -> j < i) s.given)
+          then problem sink line "The step \"%s\" gives \"%s\" twice." s.step k;
+          if (not (List.mem k states)) && quoted v = None then
+            problem sink line
+              "There is no view state \"%s\", and a value of the step's own is \
+               in quotes."
+              k)
+        s.given)
+    d.steps;
+  d

@@ -1,6 +1,6 @@
 # Status and next steps
 
-Where the project stands on 2026-12-20, and what a new session needs in
+Where the project stands on 2026-12-24, and what a new session needs in
 order to carry on. Read this first, then the documents it points to.
 
 ## 1. What this is
@@ -54,7 +54,7 @@ examples. Two slices of the prototype are built.
 | [decisions.md](decisions.md) | Rulings V1 to V6 |
 | [model.md](model.md) | The core model, its rules (§3.1), the three forms of intent (§4), open questions (§5), patterns tracked (§6), layers proposed (§7) |
 | [reference.md](reference.md) | Exactly what the prototype reads and checks, the commands, choices made in building (§7), what is not built (§8) |
-| [findings.md](findings.md) | What building taught, B1 to B7 |
+| [findings.md](findings.md) | What building taught, B1 to B8 |
 | [../examples/](../examples/README.md) | Seven example descriptions (`.vis`) |
 | [../trials/](../trials/) | Three trials with agents: `reading-1`, `drawing-1`, `intent-1`; each has `task.md`, `results.md` and the raw reports |
 
@@ -91,7 +91,8 @@ dune exec vis -- draw examples/binary-search.vis "How binary search works" --ste
 dune exec vis -- draw examples/steps-to-strip.vis "Binary search, printed" -o strip.svg
 ```
 
-Exit codes: 0 well, 1 problems, 2 something could not be read.
+Exit codes: 0 well, 1 problems, 2 something could not be read, or cannot
+be drawn by this version.
 
 The drawings were looked at by rendering the SVG with headless Firefox
 using a profile of its own (`firefox --headless --no-remote --profile
@@ -125,7 +126,13 @@ Conventions in the code:
   apart).
 - A problem whose text contains "cannot be read" marks a line this
   version does not read. The report then says "Not checked in full"
-  and not "Not sound".
+  and not "Not sound". "This version cannot draw" does the same, with
+  "Not drawn".
+- A line that takes nothing beneath it is given to `Reader.leaf`. A key
+  that has no effect in some kind of description is listed in
+  `misplaced`, in `Reader.read`.
+- What the renderer passes over must be named by `Svg.undrawn`. Change the
+  two together.
 - Expectations and refusals are tried only when there are no problems.
 - Everything the renderer decides that a description leaves open must
   appear under "Chosen by the tool" (`Check.chosen`), as V5 requires.
@@ -137,7 +144,8 @@ Conventions in the code:
 Cram tests in `test/`: `overview.t` and `steps.t` check the examples
 and the words of their drawings. `broken.t` and the end of `steps.t`
 break an example in one way each, with `sed` on a copy, and show what
-is reported. Cram runs under `sh`, so there is no `<( )`. After a change,
+is reported. `strict.t` puts in what would have no effect, and shows that
+it is not passed over. Cram runs under `sh`, so there is no `<( )`. After a change,
 `dune test --auto-promote` and read the whole diff before accepting it.
 
 ### What it reads
@@ -174,7 +182,7 @@ Ask before building on any of these.
    M6, M8, M9 ([trials/reading-1/results.md](../trials/reading-1/results.md)
    §3). The prototype assumes M5 (presses in `expect:` follow on from
    each other) and M6 (`guides: colour: none` means no key).
-6. Reference §7, items 1 to 17: choices made in building, open to
+6. Reference §7, items 1 to 19: choices made in building, open to
    correction.
 7. From the drawing trial: both drawings of the activity diagrams
    misled, because `shop-activity.vis` never says that a known customer
@@ -218,3 +226,5 @@ standards (V2), and presses inside a drawing (now simulated with
    stays refused (V6).
 6. Second slice: Binary search and Steps to strip. The maintainer
    suggested layers, written up as a proposal in model.md §7.
+7. Moved to cloud sessions. A review found lines passed over and called
+   sound; closed (B8).

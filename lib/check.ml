@@ -895,6 +895,110 @@ let musts ctx (d : t) (ps : part list) =
         say ctx d.file l "\"%s\" cannot be read as a rule by this version." m)
     rules
 
+(** What each part draws, as the elements that say it, each with its file. *)
+let rec drawn_by ctx (d : t) : (string * element) list list =
+  match d.made with
+  | Some (src, by, line) ->
+      let tr = find ctx d.file line Transformation by in
+      let source = drawn_by ctx (find ctx d.file line Visualization src) in
+      let around =
+        List.concat_map (fun (p : element) -> p.children) tr.elements
+        |> List.filter (fun (e : element) -> e.shape <> Source_elements)
+        |> List.map (fun e -> (tr.file, e))
+      in
+      List.map (fun part -> around @ part) source
+  | None when d.parts <> [] ->
+      List.map
+        (fun (name, vis, _, line) ->
+          let added =
+            List.filter (fun (a : addition) -> a.part = name) d.additions
+            |> List.concat_map (fun (a : addition) -> a.elements)
+            |> List.map (fun e -> (d.file, e))
+          in
+          List.concat (drawn_by ctx (find ctx d.file line Visualization vis))
+          @ added)
+        d.parts
+  | None ->
+      let from_template =
+        match d.uses with
+        | None -> []
+        | Some (name, _, line) ->
+            let tpl = find ctx d.file line Template name in
+            List.map (fun e -> (tpl.file, e)) tpl.elements
+      in
+      [ from_template @ List.map (fun e -> (d.file, e)) d.elements ]
+
+(** What the renderer would leave out is said, and not passed over. *)
+let drawable ctx (d : t) =
+  try
+    let parts = drawn_by ctx d in
+    let cells =
+      List.exists (List.exists (fun (_, (e : element)) -> e.shape = Cell)) parts
+    in
+    let cannot file line what =
+      say ctx file line "This version cannot draw %s." what
+    in
+    List.iter
+      (fun part ->
+        List.iter
+          (fun (file, line, what) -> cannot file line what)
+          (Svg.undrawn ~cells part))
+      parts;
+    if not cells then begin
+      (match (d.steps, d.controls) with
+      | _ :: _, Some (_, line) ->
+          cannot d.file line "buttons, except beneath a row of cells"
+      | _ -> ());
+      match d.made with
+      | Some (_, _, line) ->
+          cannot d.file line "panels, except of a row of cells"
+      | None -> ()
+    end;
+    List.iter
+      (fun (shape, _, _, line) ->
+        if shape <> Line then
+          cannot d.file line
+            (Printf.sprintf "emphasis on a %s, only on a line"
+               (shape_name shape)))
+      d.emphasis
+  with Told -> ()
+
+(** Guides left out that there would not have been. *)
+let no_such_guide (d : t) (ps : part list) =
+  List.filter_map
+    (fun p ->
+      if
+        List.exists
+          (fun (x : part) -> List.exists (fun g -> g.property = p) x.guides)
+          ps
+      then None
+      else
+        Some
+          (Printf.sprintf
+             "Nothing here shows anything by %s, so there is no guide to leave \
+              out."
+             (property_name p)))
+    d.no_guide
+
+(** Values of a step's own that no text here says. *)
+let unsaid_steps ctx (d : t) =
+  let states = List.map (fun (s : state_decl) -> s.state) d.states in
+  let rec said (e : element) =
+    List.filter_map (function Of_step (v, _) -> Some v | _ -> None) e.says
+    @ List.concat_map said e.children
+  in
+  if d.steps = [] then []
+  else
+    match drawn_by ctx d with
+    | exception Told -> []
+    | parts ->
+        let said = List.concat_map (fun (_, e) -> said e) (List.concat parts) in
+        List.concat_map (fun (s : step) -> s.given) d.steps
+        |> List.filter_map (fun (k, _, _) ->
+            if List.mem k states || List.mem k said then None
+            else Some (Printf.sprintf "Nothing says the step's %s." k))
+        |> distinct
+
 let run (library : Library.t) (e : Library.entry) :
     report * (context * t) option =
   let ctx =
@@ -928,6 +1032,8 @@ let run (library : Library.t) (e : Library.entry) :
         shared ctx d first;
         colours ctx d first;
         musts ctx d first;
+        (* Only of a sound body, which cannot contain itself. *)
+        if ctx.sink.problems = [] then drawable ctx d;
         (* What rests on the body is tried only when the body is sound. *)
         let tried = ctx.sink.problems = [] in
         let refusals = if tried then refusals ctx d else [] in
@@ -949,7 +1055,8 @@ let run (library : Library.t) (e : Library.entry) :
         in
         result d.name what
           (unchecked
-          @ (if tried then unsaid first
+          @ (if tried then
+               unsaid first @ no_such_guide d first @ unsaid_steps ctx d
              else if d.expect <> [] || d.refused <> [] then
                [
                  "What is expected and refused was not tried, as there are \
@@ -962,11 +1069,14 @@ let run (library : Library.t) (e : Library.entry) :
           (Some (ctx, d))
   with Told -> result e.name "not read" [] [] 0 None
 
-(** A line this version cannot read is not a fault of the description. *)
-let unread (r : report) =
-  List.exists
-    (fun (p : problem) -> Words.cut " cannot be read" p.text <> None)
-    r.problems
+let has words (r : report) =
+  List.exists (fun (p : problem) -> Words.cut words p.text <> None) r.problems
+
+(** A line this version cannot read, or something it cannot draw, is not a fault
+    of the description. *)
+let unread = has " cannot be read"
+
+let undrawn = has "This version cannot draw "
 
 let print (file : string) (r : report) =
   let section title = function
@@ -986,6 +1096,8 @@ let print (file : string) (r : report) =
     (section "Chosen by the tool" r.chosen)
     (if unread r then
        "Not checked in full: some of it cannot be read by this version."
+     else if undrawn r then
+       "Not drawn: some of it cannot be drawn by this version."
      else if r.problems <> [] then "Not sound."
      else if r.held = 0 then "Sound."
      else

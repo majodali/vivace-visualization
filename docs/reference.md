@@ -2,7 +2,10 @@
 
 The part of the [core model](model.md) that is built, stated exactly.
 A line outside it is reported as one this version cannot read, and is
-never passed over.
+never passed over. That includes a line beneath one that takes nothing
+beneath it, and a part of a description where it would have no effect,
+such as `expect:` in a template. Only what is beneath `reader can:` is
+read as words and not looked into.
 
 ```bash
 eval $(opam env --switch=5.3.0)   # if dune is not on the PATH
@@ -59,6 +62,9 @@ A list gives one record for each item, with two fields: the item, under
 the list's name less its last s (`number`), and its `position`,
 counted from 1. A single value (`target`) is named like a field and is
 one value everywhere.
+
+A number is written with digits, a sign and a decimal point: `0x3E`,
+`1_000` and `1e5` are words.
 
 ## 3. Elements
 
@@ -121,7 +127,8 @@ V`.
 
 `steps:` names each step, with what changes beneath it. A line that
 names a view state changes it, and the change carries over (V4). Any
-other line is the step's own value, and does not. `viewer can:` takes
+other line is the step's own value, in quotes, and does not. A value not
+in quotes under a name that is no view state is a problem. `viewer can:` takes
 `go to the next step`, `go back`, `play all` and `go to the first
 step`.
 
@@ -174,20 +181,31 @@ and `by: NAME`, and gets a panel for each step of its source.
 - `must: each panel has the same size and layout`: the panels' marks
   have the same shapes, places and nesting. The size is the renderer's,
   which draws every panel the same size.
+- That the renderer can draw all of it. What it would leave out is a
+  problem that begins "This version cannot draw", as in §8. This is the
+  one check that depends on the renderer.
+- That two parameters, view states or parts do not have one name, and
+  that a step does not give one thing twice.
 
 `expect:` reads, besides the forms of the first slice: `steps: N`,
 `panels: N`, `at STEP, ...`, `in panel N, ...`, `cells in play say:
 23, 38` (a view state), `cells at full strength say: ...`, `every cell
 is full strength`, `the filled cell says 23`.
 
-The last two are tried only when there are no problems.
+`expect:` and `refused:` are tried only when there are no problems.
 
 ## 6. What is reported
 
 **Problems** make a description unsound. **Remarks** do not: a field that
-nothing shows, a mark or colour that nothing explains, a message not
-checked, a refusal for another reason. **Chosen by the tool** lists
+nothing shows, a mark or colour that nothing explains, a step's value that
+nothing says, a guide left out that there would not have been, a message
+not checked, a refusal for another reason. **Chosen by the tool** lists
 guides, scales, colours and what emphasis looks like.
+
+A problem that is this version's and not the description's, a line it
+cannot read or something it cannot draw, is not called unsound. The report
+ends "Not checked in full" or "Not drawn", and the exit code is 2, for
+`check` and for `draw`.
 
 ## 7. Chosen in building
 
@@ -219,11 +237,24 @@ Open to correction.
 16. A strip has panels in rows of three, and one key for all of them.
 17. What the viewer can do is drawn as buttons beneath, which cannot be
     pressed. A view at a step is drawn with `--step`.
+18. A step's own value that no text says is a remark, not a problem, as
+    a transformation may use it.
+19. What is read and cannot be drawn stops the drawing. It is not drawn in
+    part with a warning.
 
 ## 8. Not built
 
+**Read, and refused by the renderer:** a chart beside a row of cells;
+buttons or panels for anything but a row of cells; the steps of a part;
+bars and lines in one chart; emphasis on anything but a line; a text at a
+place its mark has none for, such as `above the row` in a chart; an upright
+line without lines to place it by; a property on a mark that does not
+show it, such as the colour of a point.
+
+**Not read, or not checked:**
+
 The other three examples: controls and operations, relations between
 elements (`must:`, `should:`) other than the one above, subjects in
-other models, rings. Any transformation but the one above. Presses inside a drawing: a view is drawn
-with `--after`. Parts within parts. Checking `reader can:`. A remark on
+other models, rings. Any transformation but the one above. Presses
+inside a drawing: a view is drawn with `--after`. Parts within parts. Checking `reader can:`. A remark on
 a message that emphasis does not serve.

@@ -182,13 +182,10 @@ let rec value sink env line ~what records term : field * value =
           | "name" -> (text, Word name)
           | _ -> (
               match List.find_opt (fun (k, _, _) -> k = v) own with
-              | Some (_, s, at) -> (
+              | Some (_, s, _) -> (
                   match Words.quoted s with
                   | Some q -> (text, Word q)
-                  | None ->
-                      Reader.problem sink at
-                        "What a step gives as its %s is in quotes." v;
-                      raise Told)
+                  | None -> raise Told (* said by Reader *))
               | None ->
                   Reader.problem sink line "The step \"%s\" has no %s." name v;
                   raise Told)))
@@ -628,7 +625,7 @@ let held_of ?(first = false) sink (t : table) (s : state_decl) (f : field) text
     line =
   let one w =
     if f.number then
-      match float_of_string_opt w with
+      match Words.number w with
       | Some n
         when List.exists (fun r -> get r f.name = Some (Number n)) t.records ->
           Some (Number n)
@@ -872,6 +869,11 @@ let rec parts ctx seen (d : t) (names : (string * binding) list) (state : state)
               raise Told
             end;
             let v = find ctx d.file line Visualization vis in
+            if v.steps <> [] then
+              say line
+                "\"%s\" has steps. This version cannot draw the steps of a \
+                 part, only its first."
+                vis;
             let bound =
               bind ctx ~from:d ~line ~into:v ~outer:names (subject ctx [] v)
                 args

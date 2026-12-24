@@ -131,13 +131,13 @@ let cells name controls (ps : part list) =
   let cols = if count > 1 then min 3 count else 1 in
   let rows = (count + cols - 1) / cols in
   let keyed =
-    match ps with
-    | p :: _ ->
+    List.concat_map
+      (fun (p : part) ->
         List.filter_map
           (fun g -> if g.by = Drawn then key_words g else None)
-          p.guides
-        |> List.fold_left (fun a x -> if List.mem x a then a else a @ [ x ]) []
-    | [] -> []
+          p.guides)
+      ps
+    |> List.fold_left (fun a x -> if List.mem x a then a else a @ [ x ]) []
   in
   let body = ph *. float_of_int rows in
   let key_h = 24. *. float_of_int (List.length keyed) in
@@ -250,6 +250,111 @@ let cells name controls (ps : part list) =
        20. controls);
   out "</svg>";
   Buffer.contents b
+
+(** What of a part this renderer would leave out, with its file and line.
+    [cells] is whether anything in the drawing is a row of cells, as that
+    decides how all of it is drawn. Keep it with what [cells] and [draw] do
+    below and above: a mark they pass over must be named here. *)
+let undrawn ~cells (part : (string * element) list) :
+    (string * int * string) list =
+  let es = List.map snd part in
+  let place = function
+    | Some Top -> " at the top"
+    | Some Above -> " above the row"
+    | Some Below -> " below the row"
+    | Some Last_point -> " at the last point"
+    | Some Beside -> " beside it"
+    | Some Within -> " inside"
+    | None -> ""
+  in
+  let has s es = List.exists (fun (e : element) -> e.shape = s) es in
+  let one parent (e : element) =
+    let what =
+      (if e.shape = Upright_line then "an " else "a ")
+      ^ shape_name e.shape ^ place e.place
+    in
+    let can =
+      match (cells, parent, e.shape, e.place) with
+      | true, None, Cell, _
+      | true, None, Text, Some (Top | Above | Below)
+      | true, Some Cell, Text, Some Within
+      | false, None, (Line | Bar | Upright_line), _
+      | false, None, Text, Some Top
+      | false, Some Line, Point, _
+      | false, Some Line, Text, Some Last_point
+      | false, Some Bar, Text, Some Beside ->
+          true
+      | _ -> false
+    in
+    if not can then
+      [
+        ( e.line,
+          Printf.sprintf "%s %s" what
+            (match parent with
+            | Some p -> "for a " ^ shape_name p
+            | None when cells -> "in a drawing with a row of cells"
+            | None -> "in a chart") );
+      ]
+    else
+      let shows, needs =
+        match e.shape with
+        | Line -> ([ Colour ], [])
+        | Point -> ([ Across; Up ], [ Across; Up ])
+        | Bar -> ([ Length; Colour ], [ Length ])
+        | Upright_line -> ([ Across ], [ Across ])
+        | Cell -> ([ Strength; Outline; Fill ], [])
+        | Text | Panel | Source_elements -> ([], [])
+      in
+      List.filter_map
+        (fun (s : showing) ->
+          if List.mem s.property shows then None
+          else
+            Some
+              ( s.at,
+                Printf.sprintf "the %s of %s" (property_name s.property) what ))
+        e.showings
+      @ List.filter_map
+          (fun p ->
+            if List.exists (fun (s : showing) -> s.property = p) e.showings then
+              None
+            else
+              Some
+                ( e.line,
+                  Printf.sprintf "%s when nothing says what its %s shows" what
+                    (match p with
+                    | Across -> "place across"
+                    | Up -> "height"
+                    | p -> property_name p) ))
+          needs
+      @
+      if e.shape = Line && not (has Point e.children) then
+        [ (e.line, "a line without points") ]
+      else []
+  in
+  let rec go parent es =
+    List.concat_map
+      (fun (e : element) ->
+        let here = one parent e in
+        (* what stands beneath a mark that is not drawn is not said as well *)
+        here @ if here = [] then go (Some e.shape) e.children else [])
+      es
+  in
+  List.concat_map
+    (fun (file, e) ->
+      List.map (fun (l, what) -> (file, l, what)) (go None [ e ]))
+    part
+  @ List.filter_map
+      (fun (file, (e : element)) ->
+        if cells then None
+        else if e.shape = Upright_line && not (has Line es) then
+          Some
+            ( file,
+              e.line,
+              "an upright line where there are no lines to place it by" )
+        else if e.shape = Bar && has Line es then
+          Some (file, e.line, "bars and lines in one chart")
+        else None)
+      part
 
 let draw ?(controls = []) name (ps : part list) =
   if List.exists (fun (p : part) -> of_shape Cell p.marks <> []) ps then
