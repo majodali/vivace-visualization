@@ -224,6 +224,7 @@ let cells name controls (ps : part list) =
           place = None;
           title = false;
           weight = Plain;
+          arranged = [];
           children = [];
           added = false;
         }
@@ -269,23 +270,39 @@ let undrawn ~cells (part : (string * element) list) :
     | Some Along -> " along it"
     | Some Corner -> " in its corner"
     | Some Foot -> " at its foot"
+    | Some Centre -> " in the centre of the ring"
     | None -> ""
   in
   let has s es = List.exists (fun (e : element) -> e.shape = s) es in
   let joins (e : element) = List.mem_assoc Joins e.relations in
-  let network = has Box es in
+  let ring = has Ring es in
+  let cells = cells && not ring in
+  let network = has Box es && not ring in
   let diagram =
-    network
-    || List.exists (fun s -> has s es) [ Column; Arrow; Frame ]
-    || List.exists joins es
+    (not ring)
+    && (network
+       || List.exists (fun s -> has s es) [ Column; Arrow; Frame ]
+       || List.exists joins es)
   in
   let one parent (e : element) =
+    let large = e.shape = Text && List.mem "large" e.arranged in
     let what =
-      (if e.shape = Upright_line || e.shape = Arrow then "an " else "a ")
+      (if e.shape = Upright_line || e.shape = Arrow then "an "
+       else if large then "a large "
+       else "a ")
       ^ shape_name e.shape ^ place e.place
     in
     let can =
-      if diagram && not cells then
+      if ring then
+        match (parent, e.shape, e.place) with
+        | None, Text, Some (Top | Centre)
+        | None, (Ring | Note), _
+        | Some Ring, Tick, _
+        | Some Note, (Text | Picture), None ->
+            (not large) || e.place = Some Top
+        | _ -> false
+      else if large then false
+      else if diagram && not cells then
         match (network, parent, e.shape, e.place) with
         | _, None, Text, Some Top | false, None, (Column | Arrow | Frame), _ ->
             true
@@ -318,6 +335,7 @@ let undrawn ~cells (part : (string * element) list) :
             (match parent with
             | Some p ->
                 (if p = Arrow then "for an " else "for a ") ^ shape_name p
+            | None when ring -> "in a drawing with a ring"
             | None when cells -> "in a drawing with a row of cells"
             | None when network -> "in a diagram of boxes"
             | None when diagram -> "in a diagram of columns"
@@ -335,7 +353,8 @@ let undrawn ~cells (part : (string * element) list) :
         | Bar -> ([ Length; Colour ], [ Length ])
         | Upright_line -> ([ Across ], [ Across ])
         | Cell -> ([ Strength; Outline; Fill ], [])
-        | Text | Panel | Source_elements -> ([], [])
+        | Tick -> ([ Colour ], [])
+        | Text | Panel | Source_elements | Ring | Note | Picture -> ([], [])
       in
       List.filter_map
         (fun (s : showing) ->
@@ -360,7 +379,19 @@ let undrawn ~cells (part : (string * element) list) :
                     | p -> property_name p) ))
           needs
       @
+      let several s =
+        List.length (List.filter (fun (c : element) -> c.shape = s) e.children)
+        > 1
+      in
       match e.shape with
+      | Ring when not (has Tick e.children) ->
+          [ (e.line, "a ring without ticks") ]
+      | Ring when several Tick -> [ (e.line, "a ring with two sorts of tick") ]
+      | Note when e.relations = [] ->
+          [ (e.line, "a note when nothing says what it is beside") ]
+      | Note when e.children = [] -> [ (e.line, "a note with nothing in it") ]
+      | Note when several Text || several Picture ->
+          [ (e.line, "a note with two texts or two pictures") ]
       | Line when joins e || has Point e.children -> []
       | Line -> [ (e.line, "a line without points") ]
       | Arrow when List.length e.relations < 2 ->
@@ -387,13 +418,24 @@ let undrawn ~cells (part : (string * element) list) :
         here @ if here = [] then go (Some e.shape) e.children else [])
       es
   in
+  (* One of each: a ring, what is in its centre, and a note for each thing. *)
+  let second is what =
+    match List.filter (fun (_, e) -> is e) part with
+    | _ :: (file, (e : element)) :: _ when ring -> [ (file, e.line, what) ]
+    | _ -> []
+  in
   List.concat_map
     (fun (file, e) ->
       List.map (fun (l, what) -> (file, l, what)) (go None [ e ]))
     part
+  @ second (fun (e : element) -> e.shape = Ring) "a second ring"
+  @ second
+      (fun (e : element) -> e.place = Some Centre)
+      "a second text in the centre of the ring"
+  @ second (fun (e : element) -> e.shape = Note) "a second sort of note"
   @ List.filter_map
       (fun (file, (e : element)) ->
-        if cells then None
+        if cells || ring then None
         else if e.shape = Upright_line && not (has Line es) then
           Some
             ( file,

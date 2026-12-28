@@ -142,3 +142,24 @@ Approved with them: the fourth slice, the booking form.
 *Chosen in building, open to correction:* `, giving J-6`, for what
 identifies the record the operation gives; and items 28 to 34 of
 [reference.md §7](reference.md#7-chosen-in-building).
+
+## V10. Four rulings before the infographic (2026-12-28)
+
+Ruled, as recommended:
+
+1. A message may say that a thing is a stated share of a total, and is
+   checked: `Fitting parts is half of the minutes`. The example's message
+   is now that, and no longer "half the hour is spent fitting parts".
+2. Numbers in the infographic's texts come from the subject. New for it:
+   `the minutes of Fitting parts`, a field for the record that a value of
+   another names. The notes say `activity and minutes and "min"`.
+3. A picture's name says what is pictured. The renderer has drawings of its
+   own, beginning with the five in the example, and says so when it has none.
+4. `style:` is a wish. Any words are allowed, those the tool knows are
+   followed, and the rest are remarked on. It never makes a description
+   unsound.
+
+Approved with them: the fifth slice, the infographic.
+
+*Chosen in building, open to correction:* items 35 to 43 of
+[reference.md §7](reference.md#7-chosen-in-building).

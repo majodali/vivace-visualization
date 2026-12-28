@@ -19,6 +19,7 @@ let rule s =
   match s with
   | "no text overlaps another" -> Some (Apart Text)
   | "no box overlaps another" -> Some (Apart Box)
+  | "no note overlaps another" -> Some (Apart Model.Note)
   | "no line passes through a box it does not join" -> Some Around_boxes
   | "lines do not cross" -> Some Uncrossed
   | "arrows are short" -> Some Short

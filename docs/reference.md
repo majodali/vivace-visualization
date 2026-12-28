@@ -21,9 +21,9 @@ dune exec vis -- draw examples/binary-search.vis "How binary search works" \
 dune exec vis -- draw examples/steps-to-strip.vis "Binary search, printed" -o strip.svg
 ```
 
-Six examples are read: Repairs by quarter, Shop overview, How binary
+All seven examples are read: Repairs by quarter, Shop overview, How binary
 search works, Steps to strip with Binary search, printed, the two
-diagrams of Shop activity, and Book a repair.
+diagrams of Shop activity, Book a repair, and Where a repair hour goes.
 
 ## 1. From a description to a drawing
 
@@ -35,6 +35,7 @@ diagrams of Shop activity, and Book a repair.
 | Check | Problems, remarks, the tool's choices, expectations | `check.ml` |
 | Layout | For a diagram, where each mark goes, looked for so as to meet `must:` and `should:` | `layout.ml` |
 | Drawing | Positions, colours, SVG | `svg.ml` |
+| Ring | Both of these for a ring with notes around it, with `pictures.ml` | `ring.ml` |
 
 Everything but the drawing, and rules about places, is worked out on the scene, so a description
 is checked without being drawn (R10), and another renderer would replace
@@ -64,6 +65,18 @@ A list gives one record for each item, with two fields: the item, under
 the list's name less its last s (`number`), and its `position`,
 counted from 1. A single value (`target`) is named like a field and is
 one value everywhere.
+
+```
+subject:
+  activities, in order:
+    | activity      | minutes | picture |
+    | Fitting parts | 30      | spanner |
+```
+
+One record for each row, with the fields named across the top. A column is of
+numbers if all of it is, and otherwise of words; one with both is a problem,
+and so is an empty place. `in order` says that the rows are in order, which
+gives the first field that order. No two rows may then begin alike.
 
 A number is written with digits, a sign and a decimal point: `0x3E`,
 `1_000` and `1e5` are words.
@@ -122,6 +135,17 @@ Beneath an element, `PROPERTY shows T`:
 | `colour` | One of a list of words |
 | `strength`, `outline`, `fill` | A view state, in levels |
 
+For an infographic:
+
+| Line | Draws |
+|---|---|
+| `a ring`, `a ring, like a clock face` | A ring of the ticks beneath it. Like a clock face, it has 60 ticks, or it is a problem, and 15, 30, 45 and 60 are written inside |
+| `a tick for each U of each F, in order, clockwise from the top` | As many ticks for each F as its `Us` say (`minute`, `minutes`), a whole number. F must have an order. `colour` may show something |
+| `a note for each F` | `beside its ticks, outside the ring`, with `its picture`, `a text`, or both |
+| `its picture` | A drawing of what the field `picture` names: speech bubbles, magnifier, spanner, bicycle, pencil |
+| `a text in the centre of the ring` | A text |
+| `a text at the top, large` | A larger text, only with a ring |
+
 For an activity:
 
 | Line | Draws |
@@ -153,8 +177,10 @@ is `full` or `faint`, outline `heavy` or `thin`, fill `filled` or
 and `and` puts a space between two.
 
 **A term** is a field, a parameter or a view state; `F in the P`, the
-field where P has its value; `the sum of F`, also `in the P`; or words in
-quotes. A term must come to **one** value for the mark it is for. "road
+field where P has its value; `the sum of F`, also `in the P`; `the F of V`, as `the minutes of Fitting
+parts`, the field of the record that has the value V in another field; or
+words in quotes. Only a text says anything: `says` beneath another mark is a
+problem. A term must come to **one** value for the mark it is for. "road
 has 4 values of repairs" is a problem, not a guess.
 
 `the step's X` is the current step's `number`, `name`, or a value the
@@ -214,9 +240,11 @@ and `by: NAME`, and gets a panel for each step of its source.
 
 - Every view that presses can reach, and every value a parameter can
   take.
-- The message, when it has the form `in WHEN, A passes B`: A is above B
-  then, and was not just before. Another form is remarked on as not
-  checked.
+- The message, when it has one of two forms. `in WHEN, A passes B`: A is
+  above B then, and was not just before. `A is SHARE of the F`: the F of A is
+  exactly that share of all the F; the shares are half, a third, two thirds,
+  a quarter, three quarters, a fifth and a tenth. Another form is remarked on
+  as not checked.
 - `expect:`, in order, each press following from the view before.
 - `refused:`, by making the change. It must be a problem, and the
   reason is compared with `because:`. A transformation's `from:` is
@@ -236,13 +264,14 @@ and `by: NAME`, and gets a panel for each step of its source.
 - That the renderer can draw all of it. What it would leave out is a
   problem that begins "This version cannot draw", as in §8. This check
   and the next depend on the renderer or the layout.
-- The rules of a diagram, by the places its layout found:
+- The rules of a diagram or a ring, by the places its layout found:
 
   | Rule | For | Under |
   |---|---|---|
-  | `no text overlaps another` | Any diagram | `must:` or `should:` |
+  | `no text overlaps another` | Any diagram, a ring | `must:` or `should:` |
   | `SORTs are left of SORTs`, as `users are left of components` | Columns | Either |
   | `arrows are short` | Columns | `should:` only |
+  | `no note overlaps another` | A ring | Either |
   | `no box overlaps another` | Boxes | Either |
   | `no line passes through a box it does not join` | Boxes | Either |
   | `lines do not cross` | Boxes | Either |
@@ -261,6 +290,13 @@ and `by: NAME`, and gets a panel for each step of its source.
 is full strength`, `the filled cell says 23`, `frames: 1, around 1 arrow`.
 
 `expect:` and `refused:` are tried only when there are no problems.
+
+`emphasis:` takes `the SHAPE of V` and `other SHAPEs`, each `strong` or
+`quiet`. It is drawn on lines, ticks and notes: `the ticks and note of
+Fitting parts, strong`.
+
+`style:` takes any words, with commas between. `hand-drawn` is followed around
+a ring. Every other wish is remarked on as not followed.
 
 ### Forms
 
@@ -401,6 +437,20 @@ Open to correction.
     that stays when what was asked about changes is a remark.
 34. An ending is covered by a line for it in `says, by result:`, or by a text
     that says the same however it ends, `present when there is a result`.
+35. Each tick stands in the middle of its place, so that Fitting parts is from
+    20 to 50 on the clock.
+36. `like a clock face` is held to 60 ticks.
+37. Which field a tick counts is found by its plural: `each minute` is for
+    `minutes`.
+38. A share is exact. "Half" is not said of 31 of 60.
+39. A note says which colour is which, so there is then no key. Its line and
+    picture have the colour of its ticks.
+40. A note is by the middle of its ticks, or turned or moved out where there is
+    no room. A line goes from it to its ticks.
+41. A picture that this version has no drawing of stops the drawing.
+42. Strong is a longer and thicker tick, a bold note and a thicker picture.
+43. Hand-drawn is uneven lines, the same each time, and the letters of whatever
+    handwriting font the viewer's machine has.
 
 ## 8. Not built
 
@@ -415,7 +465,8 @@ itself.
 
 **Not read, or not checked:**
 
-The other example: one mark per unit, rings. In a form: more than one button
+Marks per unit other than ticks in a ring; a ring beside another
+visualization, or two rings; other pictures and styles. In a form: more than one button
 or text, a second operation, a field that may be missing, a slot that takes a
 plain value or an optional part, view state that is not a record, an ending
 or what is given, a form beside another visualization, and an example set

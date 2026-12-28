@@ -136,7 +136,10 @@ let draw file name step after out =
             | _ -> []
           in
           let svg =
-            Svg.draw ~controls ~rules:(Check.rules d) name (view state)
+            match view state with
+            | [ p ] when Ring.is_ring p ->
+                Ring.draw ~styles:(List.map fst d.styles) name p
+            | ps -> Svg.draw ~controls ~rules:(Check.rules d) name ps
           in
           write out svg
       | r, _ ->

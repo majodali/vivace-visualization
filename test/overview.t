@@ -76,7 +76,8 @@ What cannot be drawn says why.
   There is no visualization "Nothing" in ../examples/shop-overview.vis or beside it.
   [2]
 
-An example this version cannot read yet is not called unsound.
+A line this version cannot read is not called unsound.
 
-  $ vis check ../examples/repair-hour.vis | tail -1
+  $ sed 's/^  style:/  sound:/' ../examples/repair-hour.vis > unread.vis
+  $ vis check unread.vis | tail -1
   Not checked in full: some of it cannot be read by this version.

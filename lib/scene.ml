@@ -14,6 +14,7 @@ type mark = {
       (** for an arrow or a line that joins: what it goes from and to *)
   place : place option;
   title : bool;
+  arranged : string list;  (** as the element says: [large] *)
   weight : weight;
   children : mark list;
   added : bool;
@@ -92,6 +93,33 @@ exception Told
 
 let use env f = if not (List.mem f env.uses) then env.uses <- f :: env.uses
 
+(** [minutes of Fitting parts]: a field, and the one value of another that says
+    whose. A name of its own comes first. *)
+let whose sink env line name =
+  let own =
+    List.mem_assoc name env.names
+    || field_of env.table name <> None
+    || List.mem_assoc name env.table.values
+  in
+  let readings =
+    List.concat_map
+      (fun (f : field) ->
+        match Words.drop (f.name ^ " of ") name with
+        | None -> []
+        | Some w ->
+            List.filter_map
+              (fun (g : field) ->
+                if List.mem w g.words then Some (f, g, w) else None)
+              env.table.fields)
+      env.table.fields
+  in
+  match readings with
+  | [] -> None
+  | [ r ] when not own -> Some r
+  | _ ->
+      Reader.problem sink line "\"%s\" can be read in more than one way." name;
+      raise Told
+
 let resolve sink env line name =
   match List.assoc_opt name env.names with
   | Some Absent -> raise Told
@@ -153,6 +181,12 @@ let rec value sink env line ~what records term : field * value =
   match term with
   | Literal s ->
       ({ name = ""; words = []; number = false; ordered = false }, Word s)
+  | Name n when whose sink env line n <> None ->
+      let f, g, w = Option.get (whose sink env line n) in
+      use env f.name;
+      single f
+        (List.filter (fun r -> get r g.name = Some (Word w)) env.table.records)
+        ""
   | Name n -> (
       match resolve sink env line n with
       | Value (f, v) ->
@@ -424,6 +458,7 @@ let rec marks sink env ~added ~what ~key records (e : element) : mark list =
       text;
       place = e.place;
       title = e.title;
+      arranged = e.arranged;
       weight = Plain;
       added;
       children =
@@ -484,6 +519,50 @@ let rec marks sink env ~added ~what ~key records (e : element) : mark list =
               Reader.problem sink e.line
                 "\"for each step\" belongs in a transformation.";
               raise Told
+          | Some (Each_unit (unit, name)) ->
+              let f = field sink env e.line name in
+              let count = field sink env e.line (unit ^ "s") in
+              if not count.number then begin
+                Reader.problem sink e.line
+                  "\"each %s\" is for a number of them, and %s." unit
+                  (describe count);
+                raise Told
+              end;
+              if f.number || not f.ordered then begin
+                Reader.problem sink e.line
+                  "The ticks are in order, and %s has none. Say so above the \
+                   table, as in \"%s, in order:\"."
+                  f.name env.table.table;
+                raise Told
+              end;
+              List.concat_map
+                (fun w ->
+                  let rs =
+                    List.filter (fun r -> get r f.name = Some (Word w)) records
+                  in
+                  let n =
+                    List.fold_left
+                      (fun a r ->
+                        match get r count.name with
+                        | Some (Number n) -> a +. n
+                        | _ -> a)
+                      0. rs
+                  in
+                  if n < 0. || not (Float.is_integer n) then begin
+                    Reader.problem sink e.line
+                      "There is a tick for each %s, and %s has %s %s." unit w
+                      (show (Number n)) count.name;
+                    raise Told
+                  end;
+                  if n > 200. then begin
+                    Reader.problem sink e.line
+                      "This version cannot draw %s ticks for %s."
+                      (show (Number n)) w;
+                    raise Told
+                  end;
+                  List.init (int_of_float n) (fun _ ->
+                      (w, Some (f.name, Word w), rs, [])))
+                f.words
           | Some (Each_item name) -> (
               match env.table.items with
               | Some i when i = name ->
@@ -579,7 +658,17 @@ and of_things sink env ~added (e : element) : mark list =
 
 (** One guide for each property shown: a label that says the same term does the
     work of a key or an axis. *)
-let rec guides env out (es : element list) =
+let rec guides ?(noted = []) env out (es : element list) =
+  (* What a note says of its ticks is said beside them. *)
+  let noted =
+    noted
+    @ List.concat_map
+        (fun (e : element) ->
+          if e.shape = Note && List.mem_assoc Its_ticks e.relations then
+            List.concat_map (fun (c : element) -> c.says) e.children
+          else [])
+        es
+  in
   List.concat_map
     (fun (e : element) ->
       let env =
@@ -591,7 +680,8 @@ let rec guides env out (es : element list) =
         | _ -> env
       in
       let said =
-        List.concat_map (fun (c : element) -> c.says) e.children
+        (if e.shape = Tick then noted else [])
+        @ List.concat_map (fun (c : element) -> c.says) e.children
         |> List.map (function
           | (Of_thing (_, f) | Of_step (f, _)) when env.thing <> None -> Name f
           | t -> t)
@@ -629,7 +719,7 @@ let rec guides env out (es : element list) =
               })
             field)
         e.showings
-      @ guides env out e.children)
+      @ guides ~noted env out e.children)
     es
 
 let rec every p marks =
@@ -656,7 +746,11 @@ let emphasise sink (d : t) marks =
           | None -> "other " ^ shape_name shape
           | Some _ -> shape_name shape)
           (match v with Some v -> " of " ^ v | None -> "");
-      List.map (fun m -> if is m then { m with weight = w } else m) marks)
+      let rec weigh m =
+        let m = { m with children = List.map weigh m.children } in
+        if is m then { m with weight = w } else m
+      in
+      List.map weigh marks)
     marks
     (* what is named comes before "other" *)
     (List.filter (fun (_, v, _, _) -> v <> None) d.emphasis

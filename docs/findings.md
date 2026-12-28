@@ -123,3 +123,21 @@ workshop is a question for Vivace, which can run it.
 example also never tried the ending "booked".
 *So.* Both are put right in the example. That `and` adds the space
 is easy to forget when writing, as the words in quotes look complete.
+
+### B14. Words given to a mark that is not a text were lost
+
+*Found.* `says "..."` beneath a line, a bar or a cell was read and then
+never drawn, and the description was called sound. The review behind B8
+missed it.
+*So.* It is a problem now: "A line says nothing itself. Its words go in a
+text beneath it." (`test/strict.t`).
+
+### B15. Words that fit a person need a choice to fit a checker
+
+*Found.* The reading trial's readers asked of the infographic where a tick
+stands in its minute, whether a note says its activity's name, and where the
+pictures come from. Each had to be settled before a line could be drawn, and
+two of the three by a ruling (V10).
+*So.* What readers hedge on is a good list of what to ask before building.
+"Half the hour is spent fitting parts" became plainer and duller to be
+checked. Whether an author would accept that is for a trial with people.

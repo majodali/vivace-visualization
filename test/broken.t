@@ -11,7 +11,7 @@ A message that is not true, one already true before, and one of another form:
     - The message does not hold: cargo was above city already in Q3. [line 31]
     - What is expected and refused was not tried, as there are problems.
   $ try repairs-by-quarter.vis 's/^  message: .*/  message: cargo is doing well/'
-    - The message "cargo is doing well" is not checked. This version checks "in WHEN, A passes B".
+    - The message "cargo is doing well" is not checked. This version checks "in WHEN, A passes B" and "A is half of the F".
     - The message is not of a form this version can check. [line 50]
 
 A property given what it cannot show:

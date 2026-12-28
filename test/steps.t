@@ -5,7 +5,7 @@ it a strip for print.
   How binary search works (a visualization in 6 steps, checked in 6 views)
   
   Remarks (1)
-    - The message "23 is found in 3 looks among 10 numbers" is not checked. This version checks "in WHEN, A passes B".
+    - The message "23 is found in 3 looks among 10 numbers" is not checked. This version checks "in WHEN, A passes B" and "A is half of the F".
   
   Chosen by the tool (3)
     - a key beneath, for in play, looked at, found
@@ -24,7 +24,7 @@ it a strip for print.
   Binary search, printed (a visualization in 6 panels)
   
   Remarks (1)
-    - The message "23 is found in 3 looks among 10 numbers" is not checked. This version checks "in WHEN, A passes B".
+    - The message "23 is found in 3 looks among 10 numbers" is not checked. This version checks "in WHEN, A passes B" and "A is half of the F".
   
   Chosen by the tool (3)
     - a key beneath, for in play, looked at, found

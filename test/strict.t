@@ -121,7 +121,7 @@ What can be read and cannot be drawn:
     - This version cannot draw bars and lines in one chart. [line 31]
   exit 2
   $ try repairs-by-quarter.vis 's/the line of cargo, strong/the point of cargo, strong/'
-    - This version cannot draw emphasis on a point, only on a line. [line 34]
+    - This version cannot draw emphasis on a point, only on a line, ticks or a note. [line 34]
   exit 2
   $ try shop-overview.vis 's/^    an upright line/    a text below the row\n      says "Lost"\n&/'
     - This version cannot draw a text below the row in a chart. [line 19]
@@ -201,3 +201,11 @@ of a part; and steps and panels of a chart:
   Problems (1)
     - This version cannot draw panels, except of a row of cells. [line 43]
   Not drawn: some of it cannot be drawn by this version.
+
+Words given to a mark that says nothing itself:
+
+  $ try repairs-by-quarter.vis 's/^    colour shows series/&\n    says "Lost"/'
+  exit 1
+  $ grep 'itself' out
+    - A line says nothing itself. Its words go in a text beneath it. [line 20]
+    - A line says nothing itself. Its words go in a text beneath it. [line 20]

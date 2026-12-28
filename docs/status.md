@@ -24,7 +24,8 @@ The maintainer's purposes, in order (see [charter.md](charter.md)):
 
 The approach is specification and examples first, trials with agents as
 readers and drawers, then a prototype in OCaml that works for the
-examples. Four slices of the prototype are built.
+examples. Five slices of the prototype are
+built, and it reads and draws all seven examples.
 
 ## 2. How the maintainer works
 
@@ -51,10 +52,10 @@ examples. Four slices of the prototype are built.
 | File | Holds |
 |---|---|
 | [charter.md](charter.md) | Purpose, scope, requirements R1 to R12, approach |
-| [decisions.md](decisions.md) | Rulings V1 to V9 |
+| [decisions.md](decisions.md) | Rulings V1 to V10 |
 | [model.md](model.md) | The core model, its rules (§3.1), the three forms of intent (§4), open questions (§5), patterns tracked (§6), layers proposed (§7) |
 | [reference.md](reference.md) | Exactly what the prototype reads and checks, the commands, choices made in building (§7), what is not built (§8) |
-| [findings.md](findings.md) | What building taught, B1 to B13 |
+| [findings.md](findings.md) | What building taught, B1 to B15 |
 | [../examples/](../examples/README.md) | Seven example descriptions (`.vis`) |
 | [../trials/](../trials/) | Three trials with agents: `reading-1`, `drawing-1`, `intent-1`; each has `task.md`, `results.md` and the raw reports |
 
@@ -117,6 +118,7 @@ A pipeline, each step in its own file under `lib/`:
 | Check | `check.ml` | Problems, remarks, what the tool chose, expectations, refusals |
 | Layout | `layout.ml` | For a diagram, places that meet its rules, and what they break |
 | Drawing | `svg.ml` | Positions, colours, SVG |
+| Ring | `ring.ml`, `pictures.ml` | A ring with notes around it: places, rules and drawing |
 | Command | `bin/main.ml` | `vis check`, `vis draw` |
 
 Conventions in the code:
@@ -149,15 +151,13 @@ Cram tests in `test/`: `overview.t` and `steps.t` check the examples
 and the words of their drawings. `broken.t` and the end of `steps.t`
 break an example in one way each, with `sed` on a copy, and show what
 is reported. `strict.t` puts in what would have no effect, and shows that
-it is not passed over. `diagrams.t` is for the activity diagrams, `form.t` for the form. Cram runs under `sh`, so there is no `<( )`. After a change,
+it is not passed over. `diagrams.t` is for the activity diagrams, `form.t` for the form, `ring.t` for the infographic. Cram runs under `sh`, so there is no `<( )`. After a change,
 `dune test --auto-promote` and read the whole diff before accepting it.
 
 ### What it reads
 
-Six of the seven examples: Repairs by quarter, Shop overview, How binary
-search works, Steps to strip with Binary search, printed, Shop activity, and
-Book a repair. All six are sound, and every expectation in them comes out as
-written. Repair hour reports the lines it cannot read.
+All seven examples. All are sound, and every expectation in them comes out as
+written.
 [reference.md](reference.md) is the exact statement of what is read.
 Keep it exact when extending.
 
@@ -178,18 +178,16 @@ Ask before building on any of these.
    M8, M9 ([trials/reading-1/results.md](../trials/reading-1/results.md)
    §3). M5 is ruled (V9). The prototype assumes M6 (`guides: colour: none`
    means no key).
-4. Reference §7, items 1 to 34: choices made in building, open to
+4. Reference §7, items 1 to 43: choices made in building, open to
    correction.
 
 ## 6. Next steps
 
 Recommended order. Propose each to the maintainer before starting it.
 
-1. **The infographic** (`repair-hour.vis`). Authored content, one mark
-   per unit, emphasis.
-2. Check `reader can:`, which is read but not checked. Widen what
-   `message:` can check beyond "in WHEN, A passes B".
-3. Trials with people, not only agents, when the notation settles. The
+1. Check `reader can:`, which is read but not checked. Widen what
+   `message:` can check beyond its two forms.
+2. Trials with people, not only agents, when the notation settles. The
    agent trials could not tell how efficient the language is for people,
    which is the main purpose.
 
@@ -216,3 +214,5 @@ standards (V2), and presses inside a drawing (now simulated with
    found by a layout and checked, apart from the scene (B9).
 9. Every ending of the shop's activity shown (V8). Fourth slice: the booking
    form, after three rulings (V9).
+10. Fifth slice: the infographic, after four rulings (V10). All seven examples
+    are read.

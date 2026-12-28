@@ -2,8 +2,8 @@
 
 Seven descriptions in a sketched notation, chosen to pull the core
 model ([docs/model.md](../docs/model.md)) in different directions.
-The prototype reads all but Repair hour
-([docs/reference.md](../docs/reference.md)), which is still a sketch.
+The prototype reads and draws all of them
+([docs/reference.md](../docs/reference.md)).
 All data is invented.
 
 | Example | Kind | Tests |

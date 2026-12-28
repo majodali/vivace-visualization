@@ -12,68 +12,128 @@ type report = {
   held : int;  (** expectations and refusals that came out as written *)
 }
 
-(** [in Q3, cargo passes city]: above it there, and not before. [None] when the
-    message is not of a form this version can check. *)
-let message (t : table) m : (unit, string) result option =
-  match Option.bind (Words.drop "in " m) (Words.cut ", ") with
-  | None -> None
-  | Some (w, rest) -> (
-      let holding x =
-        List.filter (fun (f : field) -> List.mem x f.words) t.fields
+(** [Fitting parts is half of the minutes]: exactly that share of the whole. *)
+let share (t : table) m : (unit, string) result option =
+  let shares =
+    [
+      ("half", 1., 2.);
+      ("a third", 1., 3.);
+      ("two thirds", 2., 3.);
+      ("a quarter", 1., 4.);
+      ("three quarters", 3., 4.);
+      ("a fifth", 1., 5.);
+      ("a tenth", 1., 10.);
+    ]
+  in
+  let read =
+    match Words.cut " is " m with
+    | None -> None
+    | Some (a, rest) ->
+        Option.bind (Words.cut " of the " rest) (fun (s, f) ->
+            match
+              ( List.find_opt (fun (x, _, _) -> x = s) shares,
+                List.find_opt
+                  (fun (g : field) -> g.name = f && g.number)
+                  t.fields )
+            with
+            | Some s, Some f -> Some (a, s, f)
+            | _ -> None)
+  in
+  Option.map
+    (fun (a, (words, part, whole), (f : field)) ->
+      let sum records =
+        List.fold_left
+          (fun n r ->
+            match get r f.name with Some (Number x) -> n +. x | _ -> n)
+          0. records
       in
-      match
-        ( Words.cut " passes " rest,
-          holding w,
-          List.filter (fun (f : field) -> f.number) t.fields )
-      with
-      | Some (a, b), [ time ], [ measure ] when time.ordered -> (
-          match (holding a, holding b) with
-          | [ f ], [ g ] when f.name = g.name ->
-              let at w x =
-                List.find_map
-                  (fun r ->
-                    if
-                      get r time.name = Some (Word w)
-                      && get r f.name = Some (Word x)
-                    then
-                      match get r measure.name with
-                      | Some (Number n) -> Some n
-                      | _ -> None
-                    else None)
-                  t.records
-              in
-              let rec before = function
-                | x :: y :: _ when y = w -> Some x
-                | _ :: r -> before r
-                | [] -> None
-              in
-              Some
-                (match (at w a, at w b, before time.words) with
-                | Some x, Some y, _ when x <= y ->
-                    Error
-                      (Printf.sprintf "in %s %s is %s and %s is %s" w a
-                         (show (Number x)) b (show (Number y)))
-                | Some _, Some _, None ->
-                    Error
-                      (Printf.sprintf
-                         "%s is the first %s, so nothing is passed in it" w
-                         time.name)
-                | Some _, Some _, Some p -> (
-                    match (at p a, at p b) with
-                    | Some x, Some y when x <= y -> Ok ()
-                    | Some _, Some _ ->
+      match List.filter (fun (g : field) -> List.mem a g.words) t.fields with
+      | [ g ] ->
+          let some =
+            sum (List.filter (fun r -> get r g.name = Some (Word a)) t.records)
+          and all = sum t.records in
+          if
+            all > 0.
+            && Float.abs ((some *. whole) -. (all *. part)) <= 1e-9 *. all
+          then Ok ()
+          else
+            Error
+              (Printf.sprintf "%s is %s of %s %s, which is not %s" a
+                 (show (Number some)) (show (Number all)) f.name words)
+      | [] -> Error (Printf.sprintf "there is no \"%s\" in the subject" a)
+      | l ->
+          Error
+            (Printf.sprintf "\"%s\" could be any of these: %s" a
+               (Words.list (List.map (fun (g : field) -> g.name) l))))
+    read
+
+(** [in Q3, cargo passes city]: above it there, and not before; or
+    [Fitting parts is half of the minutes]. [None] when the message is not of a
+    form this version can check. *)
+let message (t : table) m : (unit, string) result option =
+  match share t m with
+  | Some r -> Some r
+  | None -> (
+      match Option.bind (Words.drop "in " m) (Words.cut ", ") with
+      | None -> None
+      | Some (w, rest) -> (
+          let holding x =
+            List.filter (fun (f : field) -> List.mem x f.words) t.fields
+          in
+          match
+            ( Words.cut " passes " rest,
+              holding w,
+              List.filter (fun (f : field) -> f.number) t.fields )
+          with
+          | Some (a, b), [ time ], [ measure ] when time.ordered -> (
+              match (holding a, holding b) with
+              | [ f ], [ g ] when f.name = g.name ->
+                  let at w x =
+                    List.find_map
+                      (fun r ->
+                        if
+                          get r time.name = Some (Word w)
+                          && get r f.name = Some (Word x)
+                        then
+                          match get r measure.name with
+                          | Some (Number n) -> Some n
+                          | _ -> None
+                        else None)
+                      t.records
+                  in
+                  let rec before = function
+                    | x :: y :: _ when y = w -> Some x
+                    | _ :: r -> before r
+                    | [] -> None
+                  in
+                  Some
+                    (match (at w a, at w b, before time.words) with
+                    | Some x, Some y, _ when x <= y ->
                         Error
-                          (Printf.sprintf "%s was above %s already in %s" a b p)
+                          (Printf.sprintf "in %s %s is %s and %s is %s" w a
+                             (show (Number x)) b (show (Number y)))
+                    | Some _, Some _, None ->
+                        Error
+                          (Printf.sprintf
+                             "%s is the first %s, so nothing is passed in it" w
+                             time.name)
+                    | Some _, Some _, Some p -> (
+                        match (at p a, at p b) with
+                        | Some x, Some y when x <= y -> Ok ()
+                        | Some _, Some _ ->
+                            Error
+                              (Printf.sprintf "%s was above %s already in %s" a
+                                 b p)
+                        | _ ->
+                            Error
+                              (Printf.sprintf "%s is not given for both in %s"
+                                 measure.name p))
                     | _ ->
                         Error
                           (Printf.sprintf "%s is not given for both in %s"
-                             measure.name p))
-                | _ ->
-                    Error
-                      (Printf.sprintf "%s is not given for both in %s"
-                         measure.name w))
-          | _ -> None)
-      | _ -> None)
+                             measure.name w))
+              | _ -> None)
+          | _ -> None))
 
 let plural n one = Printf.sprintf "%d %s%s" n one (if n = 1 then "" else "s")
 
@@ -180,7 +240,7 @@ let sound ctx (d : t) =
                 [
                   Printf.sprintf
                     "The message \"%s\" is not checked. This version checks \
-                     \"in WHEN, A passes B\"."
+                     \"in WHEN, A passes B\" and \"A is half of the F\"."
                     m;
                 ]))
   in
@@ -552,7 +612,8 @@ let unsaid (ps : part list) =
               (fun m ->
                 match m.key with
                 | Some (f, v)
-                  when ((m.shape = Line && m.ends = None) || m.shape = Bar)
+                  when ((m.shape = Line && m.ends = None)
+                       || m.shape = Bar || m.shape = Note)
                        && (not (List.exists (fun (_, g, _) -> g = f) m.shows))
                        && not
                             (List.exists
@@ -706,7 +767,7 @@ let chosen (d : t) (ps : part list) =
        ps
     @ key @ layout @ colours
     @
-    if d.emphasis = [] then []
+    if d.emphasis = [] || List.exists Ring.is_ring ps then []
     else [ "strong is a thicker line and a bold label, quiet a thinner line" ])
 
 let shared ctx (d : t) ps =
@@ -771,7 +832,12 @@ let template ctx (d : t) =
         name line b
   in
   let rec go (e : element) =
-    (match e.each with Some (Each n) -> name e.line n | _ -> ());
+    (match e.each with
+    | Some (Each n) -> name e.line n
+    | Some (Each_unit (u, n)) ->
+        name e.line (u ^ "s");
+        name e.line n
+    | _ -> ());
     Option.iter (fun (t, _) -> term e.line t) e.order;
     List.iter (fun (s : showing) -> term s.at s.term) e.showings;
     List.iter (term e.line) e.says;
@@ -970,6 +1036,9 @@ let drawable ctx (d : t) =
     let cannot file line what =
       say ctx file line "This version cannot draw %s." what
     in
+    let ring = List.exists (fun (_, (e : element)) -> e.shape = Ring) in
+    if List.length parts > 1 && List.exists ring parts then
+      cannot d.file d.line "a ring beside another visualization";
     List.iter
       (fun part ->
         List.iter
@@ -988,9 +1057,9 @@ let drawable ctx (d : t) =
     end;
     List.iter
       (fun (shape, _, _, line) ->
-        if shape <> Line then
+        if not (List.mem shape [ Line; Tick; Note ]) then
           cannot d.file line
-            (Printf.sprintf "emphasis on a %s, only on a line"
+            (Printf.sprintf "emphasis on a %s, only on a line, ticks or a note"
                (shape_name shape)))
       d.emphasis
   with Told -> ()
@@ -1031,6 +1100,75 @@ let unsaid_steps ctx (d : t) =
             else Some (Printf.sprintf "Nothing says the step's %s." k))
         |> distinct
 
+(** What of [style:] is not followed. It is a wish, and never a problem. *)
+let unstyled (d : t) (ps : part list) =
+  let ring = List.exists Ring.is_ring ps in
+  List.filter_map
+    (fun (s, _) ->
+      if not (List.mem s Ring.styles) then
+        Some
+          (Printf.sprintf
+             "The style \"%s\" is not followed: this version does not know it. \
+              It knows: %s."
+             s (Words.list Ring.styles))
+      else if not ring then
+        Some
+          (Printf.sprintf
+             "The style \"%s\" is not followed: this version draws so only \
+              around a ring."
+             s)
+      else None)
+    d.styles
+
+(** What a ring, its notes and its pictures must be to be drawn. *)
+let ringed ctx (d : t) (views : part list list) =
+  match try drawn_by ctx d with Told -> [] with
+  | [ part ] ->
+      List.iter
+        (fun (file, (e : element)) ->
+          let say fmt = say ctx file e.line fmt in
+          List.iter
+            (function
+              | [ (p : part) ] when Ring.is_ring p -> (
+                  let ticks = of_shape Tick p.marks in
+                  let n = List.length ticks in
+                  match e.shape with
+                  | Ring when n = 0 -> say "There are no ticks in the ring."
+                  | Ring when List.mem "like a clock face" e.arranged && n <> 60
+                    ->
+                      say "A clock face has 60 ticks, and there are %d." n
+                  | Ring when n > 200 ->
+                      say "This version cannot draw %d ticks in a ring." n
+                  | Note ->
+                      List.iter
+                        (fun m ->
+                          (match m.key with
+                          | Some (_, v)
+                            when not
+                                   (List.exists (fun t -> t.key = m.key) ticks)
+                            ->
+                              say "The note of %s has no ticks to be beside."
+                                (show v)
+                          | _ -> ());
+                          List.iter
+                            (fun c ->
+                              if
+                                c.text <> ""
+                                && not (List.mem_assoc c.text Pictures.all)
+                              then
+                                say
+                                  "This version cannot draw a picture of \
+                                   \"%s\". It can draw: %s."
+                                  c.text
+                                  (Words.list (List.map fst Pictures.all)))
+                            (of_shape Picture m.children))
+                        (of_shape Note p.marks)
+                  | _ -> ())
+              | _ -> ())
+            views)
+        part
+  | _ -> ()
+
 (** The rules of a diagram that this version reads, for the layout. *)
 let rules (d : t) =
   let read l = List.filter_map (fun (s, _) -> Layout.rule s) l in
@@ -1040,11 +1178,21 @@ let rules (d : t) =
     against each: one required and not met stops the drawing, and one wanted and
     not met is remarked on. *)
 let arranged ctx (d : t) (views : part list list) : string list =
-  let diagrams = List.exists (List.exists Layout.is_diagram) views in
+  let rings = List.exists (List.exists Ring.is_ring) views in
+  let diagrams = rings || List.exists (List.exists Layout.is_diagram) views in
+  let applies p r = if rings then Ring.applies p r else Layout.applies p r in
+  let placed (p : part) =
+    if rings then
+      let l = Ring.make p in
+      Ring.broken l
+    else
+      let l = Layout.make (rules d) p in
+      Layout.broken l
+  in
   let first = match views with (p :: _) :: _ -> Some p | _ -> None in
   let read required (s, line) =
     match (Layout.rule s, first) with
-    | Some r, Some p when diagrams && Layout.applies p r ->
+    | Some r, Some p when diagrams && applies p r ->
         if required && Layout.by_degree r then begin
           say ctx d.file line
             "\"%s\" is a matter of more and less. It can be wanted, under \
@@ -1054,8 +1202,8 @@ let arranged ctx (d : t) (views : part list list) : string list =
         end
         else Some (s, r, line)
     | Some _, _ when diagrams ->
-        say ctx d.file line "\"%s\" speaks of what this diagram does not have."
-          s;
+        say ctx d.file line "\"%s\" speaks of what this %s does not have." s
+          (if rings then "drawing" else "diagram");
         None
     (* Without marks there is nothing to say it of, and why is said already. *)
     | Some _, None -> None
@@ -1074,14 +1222,14 @@ let arranged ctx (d : t) (views : part list list) : string list =
   else
     List.concat_map
       (fun ps ->
-        match Layout.make (rules d) (List.hd ps) with
+        match placed (List.hd ps) with
         | exception Layout.Cannot what ->
             say ctx d.file d.line "This version cannot draw %s." what;
             []
-        | l ->
+        | broken ->
             List.iter
               (fun (s, r, line) ->
-                match Layout.broken l r with
+                match broken r with
                 | [] -> ()
                 | b :: _ ->
                     say ctx d.file line
@@ -1089,7 +1237,7 @@ let arranged ctx (d : t) (views : part list list) : string list =
               must;
             List.concat_map
               (fun (s, r, line) ->
-                match Layout.broken l r with
+                match broken r with
                 | [] -> []
                 | b :: more ->
                     [
@@ -1110,6 +1258,7 @@ let arranged ctx (d : t) (views : part list list) : string list =
 (** The places the layout settled, for what the tool chose. *)
 let places (d : t) (ps : part list) =
   match ps with
+  | [ p ] when Ring.is_ring p -> Ring.chosen d p
   | [ p ] when Layout.is_diagram p -> (
       match Layout.make (rules d) p with
       | exception Layout.Cannot _ -> []
@@ -1220,6 +1369,7 @@ let run (library : Library.t) (e : Library.entry) :
         musts ctx d first;
         (* Only of a sound body, which cannot contain itself. *)
         if ctx.sink.problems = [] then drawable ctx d;
+        if ctx.sink.problems = [] then ringed ctx d views;
         let wanted = arranged ctx d views in
         (* What rests on the body is tried only when the body is sound. *)
         let tried = ctx.sink.problems = [] in
@@ -1243,7 +1393,7 @@ let run (library : Library.t) (e : Library.entry) :
         result d.name what
           (unchecked
           @ (if tried then
-               wanted @ unsaid first @ unsaid_things first
+               wanted @ unstyled d first @ unsaid first @ unsaid_things first
                @ no_such_guide d first @ unsaid_steps ctx d
              else if d.expect <> [] || d.refused <> [] then
                [

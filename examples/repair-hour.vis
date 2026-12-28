@@ -1,7 +1,7 @@
 # An infographic. Its content is written here and has no other model.
 
 visualization Where a repair hour goes
-  message: half the hour is spent fitting parts
+  message: Fitting parts is half of the minutes
 
   subject:
     activities, in order:
@@ -23,10 +23,10 @@ visualization Where a repair hour goes
     beside its ticks, outside the ring
     its picture
     a text
-      says activity, and minutes, as "30 min"
+      says activity and minutes and "min"
 
   a text in the centre of the ring
-    says "30 of 60 minutes are fitting parts"
+    says the minutes of Fitting parts and "of" and the sum of minutes and "minutes are fitting parts"
 
   emphasis:
     the ticks and note of Fitting parts, strong

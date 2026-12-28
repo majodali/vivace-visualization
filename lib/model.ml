@@ -71,6 +71,10 @@ type shape =
   | Arrow
   | Frame
   | Box
+  | Ring
+  | Tick
+  | Note
+  | Picture
 
 (** Where a mark goes, by other marks. *)
 type relation =
@@ -79,6 +83,7 @@ type relation =
   | Around  (** [around the arrows of the branch's steps] *)
   | Joins  (** [joins their two boxes] *)
   | Beneath  (** [beneath the arrow of the branch's step] *)
+  | Its_ticks  (** [beside its ticks, outside the ring] *)
 
 type showing = {
   property : property;
@@ -96,6 +101,7 @@ type each =
   | Each_record
   | Each_item of string
   | Each_step
+  | Each_unit of string * string  (** [each minute of each activity] *)
   | Each_thing of string * which  (** of a subject in another model *)
 
 type place =
@@ -108,6 +114,7 @@ type place =
   | Along
   | Corner
   | Foot
+  | Centre
 
 type element = {
   shape : shape;
@@ -117,7 +124,7 @@ type element = {
   says : term list;
   place : place option;
   title : bool;
-  arranged : string list;  (** [left to right], [wrapping] *)
+  arranged : string list;  (** [left to right], [wrapping], [large] *)
   relations : (relation * int) list;
   children : element list;
   line : int;
@@ -189,6 +196,7 @@ type t = {
   elements : element list;
   emphasis : (shape * string option * weight * int) list;
       (** a mark by its value, or with [None] the others *)
+  styles : (string * int) list;  (** wishes about looks *)
   no_guide : property list;
   states : state_decl list;
   steps : step list;
@@ -242,10 +250,28 @@ let shape_name = function
   | Arrow -> "arrow"
   | Frame -> "frame"
   | Box -> "box"
+  | Ring -> "ring"
+  | Tick -> "tick"
+  | Note -> "note"
+  | Picture -> "picture"
 
 let shapes =
   [
-    Line; Point; Bar; Text; Upright_line; Cell; Panel; Column; Arrow; Frame; Box;
+    Line;
+    Point;
+    Bar;
+    Text;
+    Upright_line;
+    Cell;
+    Panel;
+    Column;
+    Arrow;
+    Frame;
+    Box;
+    Ring;
+    Tick;
+    Note;
+    Picture;
   ]
 
 let shape_named s = List.find_opt (fun x -> shape_name x = s) shapes
