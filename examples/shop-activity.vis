@@ -5,7 +5,7 @@ subject: activity Bring a first bicycle in, of system Repair shop
 visualization Who does what, in order
   reader can:
     follow the steps in order
-    see who acts in each step
+    tell who acts in each step
 
   a column for each participant
     a text at the top
@@ -42,7 +42,7 @@ visualization Who does what, in order
     frames: 1, around 1 arrow
 
 visualization Who deals with whom
-  reader can: see which participants deal with each other
+  reader can: tell which participants have a step between them
 
   a box for each participant
     a text inside

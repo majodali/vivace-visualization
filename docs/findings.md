@@ -141,3 +141,19 @@ two of the three by a ruling (V10).
 *So.* What readers hedge on is a good list of what to ask before building.
 "Half the hour is spent fitting parts" became plainer and duller to be
 checked. Whether an author would accept that is for a trial with people.
+
+### B16. Eleven reader tasks, and seven had to be reworded to be checked
+
+*Found.* The reading trial's readers called most of `reader can:` a
+restatement. As words, nothing could go wrong with it. "See how the work of
+each kind changes" did not say what is seen, or by what. Four of the eleven
+could be checked as they stood. Once they were, taking the labels off the
+lines of Repairs by quarter became a problem and not a remark: its
+template promises that series can be compared, and nothing said which line is
+which.
+*Also found,* by trying to break it: the first version refused "compare loans
+between months" of a line chart, whose points show just that. A check of what
+a reader can do may be wrong in both directions, and only the examples and
+some changes to them have been tried.
+*So.* The forms are few and exact, and other words are remarked on (V13). They
+are plainer than what they replace, as in B15.

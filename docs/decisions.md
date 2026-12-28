@@ -180,3 +180,19 @@ Accepted as they stand: the results in
 and what each would lead to. They are not changed once anyone has taken part.
 
 Still open: who takes part, how many, and who runs it.
+
+## V13. What a reader can do is checked (2026-12-28)
+
+Ruled:
+
+1. Tasks about data, diagrams and forms are all checked, in a few exact forms.
+   (Recommended was data alone, the rules for the others being less certain.)
+2. A task in other words is remarked on as not checked, as recommended.
+3. A task that nothing serves is a problem, and one served poorly a remark, as
+   recommended.
+
+*Chosen in building, open to correction:* the forms and what serves each
+([reference.md §5](reference.md#what-a-reader-can-do), and §7, items 44 to
+46); the new wording of seven of the examples' eleven tasks; and the
+parameter `when` of Change over time, now `time`, so that its task reads "over
+time".

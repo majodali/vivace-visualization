@@ -3,9 +3,9 @@
 visualization Book a repair
   subject: data Shop records
   reader can:
-    choose a customer's bicycle
-    book a job for it
-    see whether the booking was made
+    choose a bicycle of the customer
+    book a job for the bicycle
+    tell how the booking ended
 
   view state:
     customer: a customer, if any

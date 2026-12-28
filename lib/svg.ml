@@ -227,6 +227,8 @@ let cells name controls (ps : part list) =
           arranged = [];
           children = [];
           added = false;
+          tells = [];
+          fixed = [];
         }
       in
       cell 20. (y +. 2.) 16. m;

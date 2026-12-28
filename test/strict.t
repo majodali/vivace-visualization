@@ -5,17 +5,17 @@ one such thing in a copy of the examples.
 
 A line beneath one that takes nothing beneath it:
 
-  $ try repairs-by-quarter.vis 's/^      across shows when/&\n        nonsense/'
-    - "nonsense" cannot be read beneath "across shows when" by this version. [line 18]
+  $ try repairs-by-quarter.vis 's/^      across shows time/&\n        nonsense/'
+    - "nonsense" cannot be read beneath "across shows time" by this version. [line 18]
   exit 2
   $ try repairs-by-quarter.vis 's/^      says series/&\n        nonsense/'
     - "nonsense" cannot be read beneath "says series" by this version. [line 22]
   exit 2
-  $ try repairs-by-quarter.vis 's/^    when: an ordered field of the records/&\n      nonsense/'
-    - "nonsense" cannot be read beneath "when: an ordered field of the records" by this version. [line 8]
+  $ try repairs-by-quarter.vis 's/^    time: an ordered field of the records/&\n      nonsense/'
+    - "nonsense" cannot be read beneath "time: an ordered field of the records" by this version. [line 8]
   exit 2
-  $ try repairs-by-quarter.vis 's/^    when: quarter/&\n      nonsense/'
-    - "nonsense" cannot be read beneath "when: quarter" by this version. [line 27]
+  $ try repairs-by-quarter.vis 's/^    time: quarter/&\n      nonsense/'
+    - "nonsense" cannot be read beneath "time: quarter" by this version. [line 27]
   exit 2
   $ try repairs-by-quarter.vis 's/^    other lines, quiet/&\n      nonsense/'
     - "nonsense" cannot be read beneath "other lines, quiet" by this version. [line 36]
@@ -114,7 +114,7 @@ What can be read and cannot be drawn:
   $ try repairs-by-quarter.vis 's/^  intent: see how.*/&\n  an upright line/'
     - This version cannot draw an upright line when nothing says what its place across shows. [line 31]
   exit 2
-  $ try repairs-by-quarter.vis '/^      across shows when/d'
+  $ try repairs-by-quarter.vis '/^      across shows time/d'
     - This version cannot draw a point when nothing says what its place across shows. [line 16]
   exit 2
   $ try repairs-by-quarter.vis 's/^  intent: see how.*/&\n  a bar for each kind, top to bottom\n    length shows the sum of repairs/'

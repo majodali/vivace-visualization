@@ -4,7 +4,7 @@ template Change over time
   about: One line for each series, so that their courses can be compared.
   parameters:
     records: a list of records
-    when: an ordered field of the records
+    time: an ordered field of the records
     measure: a number field of the records
     series: a field of the records
 
@@ -13,8 +13,8 @@ template Change over time
     compare the measure between series at one time
 
   a line for each series
-    through a point for each record of the series, in order of when
-      across shows when
+    through a point for each record of the series, in order of time
+      across shows time
       up shows measure, from 0
     colour shows series
     a text at the last point
@@ -23,7 +23,7 @@ template Change over time
 visualization Repairs by quarter
   uses: Change over time
     records: repairs done
-    when: quarter
+    time: quarter
     measure: repairs
     series: kind
 

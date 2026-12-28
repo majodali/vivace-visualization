@@ -52,10 +52,10 @@ built, and it reads and draws all seven examples.
 | File | Holds |
 |---|---|
 | [charter.md](charter.md) | Purpose, scope, requirements R1 to R12, approach |
-| [decisions.md](decisions.md) | Rulings V1 to V12 |
+| [decisions.md](decisions.md) | Rulings V1 to V13 |
 | [model.md](model.md) | The core model, its rules (§3.1), the three forms of intent (§4), open questions (§5), patterns tracked (§6), layers proposed (§7) |
 | [reference.md](reference.md) | Exactly what the prototype reads and checks, the commands, choices made in building (§7), what is not built (§8) |
-| [findings.md](findings.md) | What building taught, B1 to B15 |
+| [findings.md](findings.md) | What building taught, B1 to B16 |
 | [../examples/](../examples/README.md) | Seven example descriptions (`.vis`) |
 | [../trials/](../trials/) | Three trials with agents: `reading-1`, `drawing-1`, `intent-1`; each has `task.md`, `results.md` and the raw reports. `people-1` is a draft of the first with people |
 
@@ -178,15 +178,14 @@ Ask before building on any of these.
    M8, M9 ([trials/reading-1/results.md](../trials/reading-1/results.md)
    §3). M5 is ruled (V9). The prototype assumes M6 (`guides: colour: none`
    means no key).
-4. Reference §7, items 1 to 43: choices made in building, open to
+4. Reference §7, items 1 to 46: choices made in building, open to
    correction.
 
 ## 6. Next steps
 
 Recommended order. Propose each to the maintainer before starting it.
 
-1. Check `reader can:`, which is read but not checked. Widen what
-   `message:` can check beyond its two forms.
+1. Widen what `message:` can check beyond its two forms.
 2. Trials with people, not only agents. The agent trials could not tell how
    efficient the language is for people, which is the main purpose. The first
    is drafted and not run ([people-1](../trials/people-1/plan.md)). It
@@ -218,3 +217,5 @@ standards (V2), and presses inside a drawing (now simulated with
    form, after three rulings (V9).
 10. Fifth slice: the infographic, after four rulings (V10). All seven examples
     are read.
+11. What a reader can do is checked (V13, B16). First trial with people drafted
+    (V11, V12).

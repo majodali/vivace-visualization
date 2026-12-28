@@ -64,7 +64,7 @@ Before the third slice (V7):
 | Form | Example | Could support |
 |---|---|---|
 | Words | `intent: see how the mix of work is changing` | Reading only |
-| Reader tasks, naming parts of the subject | `reader can: compare repairs between kinds` | Checking that the representation suits the task; suggesting one |
+| Reader tasks, naming parts of the subject | `reader can: compare repairs between kinds` | Checking that the representation suits the task (built, V13); suggesting one |
 | A message that is a claim about the subject | `message: in Q3, cargo passes city` | Checking that the claim is true; deciding emphasis |
 
 The examples use all three between them. In

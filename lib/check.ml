@@ -843,7 +843,13 @@ let template ctx (d : t) =
     List.iter (term e.line) e.says;
     List.iter go e.children
   in
-  List.iter go d.elements
+  List.iter go d.elements;
+  List.iter
+    (fun (s, line) ->
+      List.iter
+        (fun n -> if Tasks.among known n = None then name line n)
+        (match Tasks.read s with Some t -> Tasks.names t | None -> []))
+    d.tasks
 
 (** Steps, and how the viewer goes from one to the next. *)
 let stepping ctx (d : t) =
@@ -1334,6 +1340,71 @@ let unsaid_things (ps : part list) =
     ps
   |> distinct
 
+(** What [reader can:] says, of the visualization and of the template it uses. A
+    task that nothing serves is a problem, and one served poorly a remark. *)
+let tasks ctx (d : t) (views : part list list) : string list =
+  match (subject ctx [] d, views) with
+  | exception Told -> []
+  | t, _ ->
+      let own =
+        List.filter_map
+          (fun (n, a, _) ->
+            match a with
+            | Value_of f -> Option.map (fun f -> (n, f)) (field_of t f)
+            | _ -> None)
+          d.parameters
+        @ List.filter_map
+            (fun (s : state_decl) ->
+              Option.map (fun f -> (s.state, f)) (state_field t s))
+            d.states
+      in
+      let outer = match fillings ctx d with n :: _ -> n | [] -> [] in
+      let from_template =
+        match d.uses with
+        | None -> []
+        | Some (name, args, line) -> (
+            match find ctx d.file line Template name with
+            | exception Told -> []
+            | tpl ->
+                let names =
+                  bind ctx ~from:d ~line ~into:tpl
+                    ~outer:(outer @ (at_first ctx d).held)
+                    t args
+                  |> List.filter_map (fun (n, b) ->
+                      match b with
+                      | Field f | Value (f, _) | Unset f | Span (f, _, _) ->
+                          Some (n, f)
+                      | Absent -> None)
+                in
+                List.map (fun x -> (tpl.file, names, x)) tpl.tasks)
+      in
+      let all = from_template @ List.map (fun x -> (d.file, own, x)) d.tasks in
+      let stepped = d.steps <> [] || d.made <> None in
+      let unread = ref [] in
+      let remarks =
+        List.filter_map
+          (fun (file, names, (s, line)) ->
+            match Tasks.read s with
+            | None ->
+                unread := !unread @ [ s ];
+                None
+            | Some task -> (
+                match Tasks.served ~stepped t names views task with
+                | Tasks.Well -> None
+                | Not why ->
+                    say ctx file line "A reader cannot %s: %s." s why;
+                    None
+                | Poorly why ->
+                    Some
+                      (Printf.sprintf
+                         "A reader can %s, and not easily: %s. [%sline %d]" s
+                         why
+                         (if file = d.file then "" else file ^ ", ")
+                         line)))
+          all
+      in
+      remarks @ Tasks.unchecked Tasks.of_marks !unread
+
 let run (library : Library.t) (e : Library.entry) :
     report * (context * t) option =
   let ctx =
@@ -1353,10 +1424,12 @@ let run (library : Library.t) (e : Library.entry) :
           (Some (ctx, d))
     | Transformation ->
         transformation ctx d;
+        let unread = Tasks.unchecked [] (List.map fst d.tasks) in
         let tried = ctx.sink.problems = [] in
         let refusals = if tried then refusals ctx d else [] in
         result d.name "a transformation"
-          ("Checked in full only where it is used." :: List.concat refusals)
+          (("Checked in full only where it is used." :: unread)
+          @ List.concat refusals)
           [] (List.length refusals)
           (Some (ctx, d))
     | Visualization ->
@@ -1371,6 +1444,7 @@ let run (library : Library.t) (e : Library.entry) :
         if ctx.sink.problems = [] then drawable ctx d;
         if ctx.sink.problems = [] then ringed ctx d views;
         let wanted = arranged ctx d views in
+        let read = if ctx.sink.problems = [] then tasks ctx d views else [] in
         (* What rests on the body is tried only when the body is sound. *)
         let tried = ctx.sink.problems = [] in
         let refusals = if tried then refusals ctx d else [] in
@@ -1393,8 +1467,9 @@ let run (library : Library.t) (e : Library.entry) :
         result d.name what
           (unchecked
           @ (if tried then
-               wanted @ unstyled d first @ unsaid first @ unsaid_things first
-               @ no_such_guide d first @ unsaid_steps ctx d
+               read @ wanted @ unstyled d first @ unsaid first
+               @ unsaid_things first @ no_such_guide d first
+               @ unsaid_steps ctx d
              else if d.expect <> [] || d.refused <> [] then
                [
                  "What is expected and refused was not tried, as there are \

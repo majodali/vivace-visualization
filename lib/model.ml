@@ -203,6 +203,7 @@ type t = {
   controls : (string list * int) option;  (** [viewer can:] *)
   made : (string * string * int) option;  (** [from:] and [by:] *)
   intent : string option;
+  tasks : (string * int) list;  (** [reader can:] *)
   takes : (string * int) option;  (** a transformation's [from:] *)
   gives : (string * int) option;  (** its [to:] *)
   kept : (string * int) list;

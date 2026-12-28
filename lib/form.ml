@@ -10,7 +10,7 @@ open Words
 type holds =
   | A_record of string * string option
       (** of a type; and, for [a bicycle of the customer], that view state *)
-  | An_ending
+  | An_ending of string  (** of what, in words *)
   | Given of string  (** a record the operation gives, of a type *)
 
 type state = { state : string; holds : holds; at : int }
@@ -50,6 +50,7 @@ type t = {
   clears : (string * string list * int) list;
   with_set : (string * int) option;
   expect : Source.node list;
+  tasks : (string * int) list;  (** [reader can:] *)
 }
 
 let is_form (n : Source.node) =
@@ -246,7 +247,10 @@ let control sink (n : Source.node) : control option =
 
 let read sink file name (n : Source.node) : t =
   let data = ref None and states = ref [] and controls = ref [] in
-  let clears = ref [] and with_set = ref None and expect = ref [] in
+  let clears = ref []
+  and with_set = ref None
+  and expect = ref []
+  and tasks = ref [] in
   let seen = ref [] in
   List.iter
     (fun (c : Source.node) ->
@@ -263,7 +267,15 @@ let read sink file name (n : Source.node) : t =
         k;
       match key c.text with
       | Some (("intent" | "about"), r) when r <> "" -> Reader.leaf sink c
-      | Some ("reader can", _) -> ()
+      | Some ("reader can", r) when r = "" <> (c.children = []) ->
+          tasks :=
+            if r <> "" then [ (r, c.line) ]
+            else
+              List.map
+                (fun (x : Source.node) ->
+                  Reader.leaf sink x;
+                  (x.text, x.line))
+                c.children
       | Some ("subject", r) when drop "data " r <> None ->
           Reader.leaf sink c;
           data := Some (Option.get (drop "data " r), c.line)
@@ -277,7 +289,7 @@ let read sink file name (n : Source.node) : t =
                     let r = Option.get (drop_end ", if any" r) in
                     let d holds = Some { state = k; holds; at = s.line } in
                     match (drop "an ending of the " r, drop "the " r) with
-                    | Some _, _ -> d An_ending
+                    | Some what, _ -> d (An_ending what)
                     | _, Some g -> d (Given g)
                     | _ -> (
                         let r = without_article r in
@@ -330,6 +342,7 @@ let read sink file name (n : Source.node) : t =
     clears = List.rev !clears;
     with_set = !with_set;
     expect = !expect;
+    tasks = !tasks;
   }
 
 (* ---- The form as it stands at one moment ---- *)
@@ -690,7 +703,7 @@ let check sink (f : t) (m : Records.t) : Records.operation option * string list
           | _ -> ());
           if not (controls_of s.state) then
             say s.at "Nothing lets the viewer choose %s." s.state
-      | An_ending ->
+      | An_ending _ ->
           if Option.bind asks (fun a -> a.result) <> Some s.state then
             say s.at "Nothing makes %s how an operation ended." s.state
       | Given g -> (
@@ -724,7 +737,7 @@ let check sink (f : t) (m : Records.t) : Records.operation option * string list
       Option.iter (known a.ask_line) a.result;
       Option.iter (known a.ask_line) a.gives_to;
       (match Option.bind a.result state with
-      | Some { holds = An_ending; _ } | None -> ()
+      | Some { holds = An_ending _; _ } | None -> ()
       | Some s -> say a.ask_line "%s does not hold how something ended." s.state);
       (match Option.bind a.gives_to state with
       | Some { holds = Given _; _ } | None -> ()
@@ -835,7 +848,7 @@ let check sink (f : t) (m : Records.t) : Records.operation option * string list
                                 s x s)
                           (kind_of m k)
                     | None -> ())
-                | Some { holds = An_ending; _ } ->
+                | Some { holds = An_ending _; _ } ->
                     say line "%s is an ending, and has no %s." s x
                 | None -> ())
             | _ ->
@@ -904,7 +917,7 @@ let check sink (f : t) (m : Records.t) : Records.operation option * string list
                \"present when there is a %s\"."
               s s;
           (match state s with
-          | Some { holds = An_ending; _ } | None -> ()
+          | Some { holds = An_ending _; _ } | None -> ()
           | Some _ -> say c.line "%s is not how something ended." s);
           Reader.named_twice sink "endings"
             (List.map (fun (e, _, l) -> (e, l)) l);
@@ -920,6 +933,93 @@ let check sink (f : t) (m : Records.t) : Records.operation option * string list
     f.controls;
   List.iter (fun (s, l, line) -> List.iter (known line) (s :: l)) f.clears;
   (operation, List.rev !remarks)
+
+(** What [reader can:] says, against the controls. What cannot be read as a task
+    is given back. *)
+let tasks sink (f : t) (m : Records.t) (op : Records.operation option) =
+  let say line fmt = Reader.problem sink line fmt in
+  let asked =
+    List.filter_map
+      (fun c ->
+        match c.what with
+        | Button { asks = Some a; _ } -> Some a.sentence
+        | _ -> None)
+      f.controls
+  in
+  let chosen name =
+    List.exists
+      (fun s ->
+        (match s.holds with
+          | A_record (_, Some o) ->
+              name = s.state || name = s.state ^ " of the " ^ o
+          | _ -> name = s.state)
+        && List.exists
+             (fun c ->
+               match c.what with Choice (x, _) -> x = s.state | _ -> false)
+             f.controls)
+      f.states
+  in
+  let ended what line =
+    match List.find_opt (fun s -> s.holds = An_ending what) f.states with
+    | None ->
+        say line
+          "A reader cannot tell how the %s ended: no view state is \"an ending \
+           of the %s\"."
+          what what
+    | Some s ->
+        let rec same = function
+          | (e, t, _) :: rest -> (
+              match List.find_opt (fun (_, u, _) -> u = t) rest with
+              | Some (x, _, _) -> Some (e, x)
+              | None -> same rest)
+          | [] -> None
+        in
+        let told =
+          List.filter_map
+            (fun c ->
+              match c.what with
+              | Words (By_result (r, l)) when r = s.state -> Some (same l)
+              | _ -> None)
+            f.controls
+        in
+        let many =
+          match op with Some o -> List.length o.ends > 1 | None -> false
+        in
+        if told = [] && many then
+          say line
+            "A reader cannot tell how the %s ended: nothing says it by %s." what
+            s.state
+        else if told <> [] && not (List.mem None told) then
+          Option.iter
+            (fun (a, b) ->
+              say line
+                "A reader cannot tell how the %s ended: the text says the same \
+                 for \"%s\" and \"%s\"."
+                what a b)
+            (List.hd told)
+  in
+  List.filter
+    (fun (t, line) ->
+      match
+        ( drop "choose " t,
+          Option.bind (drop "tell how the " t) (drop_end " ended") )
+      with
+      | Some name, _ when without_article name <> name ->
+          if not (chosen (without_article name)) then
+            say line "A reader cannot choose %s: no control offers it." name;
+          false
+      | _, Some what ->
+          ended what line;
+          false
+      | _ ->
+          let is_operation =
+            List.exists (fun o -> fits o t <> None) m.operations
+          in
+          if is_operation && not (List.mem t asked) then
+            say line "A reader cannot %s: no button asks for it." t;
+          not is_operation)
+    f.tasks
+  |> List.map fst
 
 (* ---- Expectations ---- *)
 
@@ -1041,7 +1141,7 @@ let unsaid (f : t) (m : Records.t) (op : Records.operation option) =
                     | Given _ ->
                         Option.bind op (fun (o : Records.operation) ->
                             Option.map (fun k -> (k, x)) o.gives)
-                    | An_ending -> None)
+                    | An_ending _ -> None)
             | _ -> None)
         in
         match c.what with
@@ -1171,6 +1271,11 @@ let run (library : Library.t) (e : Library.entry) :
       (* what cannot be read is said, and not what would follow from it *)
       let readable = own.problems = [] && !theirs = [] in
       let operation, remarks = if readable then check own f m else (None, []) in
+      let unread =
+        if own.problems = [] && !theirs = [] then tasks own f m operation
+        else []
+      in
+      let remarks = remarks @ Tasks.unchecked Tasks.of_a_form unread in
       let set =
         match f.with_set with
         | Some (s, line) -> (

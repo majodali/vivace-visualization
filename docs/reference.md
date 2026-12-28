@@ -4,8 +4,7 @@ The part of the [core model](model.md) that is built, stated exactly.
 A line outside it is reported as one this version cannot read, and is
 never passed over. That includes a line beneath one that takes nothing
 beneath it, and a part of a description where it would have no effect,
-such as `expect:` in a template. Only what is beneath `reader can:` is
-read as words and not looked into.
+such as `expect:` in a template.
 
 ```bash
 eval $(opam env --switch=5.3.0)   # if dune is not on the PATH
@@ -34,6 +33,7 @@ diagrams of Shop activity, Book a repair, and Where a repair hour goes.
 | Scene | Every mark, with the values its properties show, for one view state. No positions or colours | `scene.ml` |
 | Check | Problems, remarks, the tool's choices, expectations | `check.ml` |
 | Layout | For a diagram, where each mark goes, looked for so as to meet `must:` and `should:` | `layout.ml` |
+| Tasks | Whether the marks let a reader do what `reader can:` says | `tasks.ml`, and `form.ml` for a form |
 | Drawing | Positions, colours, SVG | `svg.ml` |
 | Ring | Both of these for a ring with notes around it, with `pictures.ml` | `ring.ml` |
 
@@ -245,6 +245,7 @@ and `by: NAME`, and gets a panel for each step of its source.
   exactly that share of all the F; the shares are half, a third, two thirds,
   a quarter, three quarters, a fifth and a tenth. Another form is remarked on
   as not checked.
+- `reader can:`, as below.
 - `expect:`, in order, each press following from the view before.
 - `refused:`, by making the change. It must be a problem, and the
   reason is compared with `because:`. A transformation's `from:` is
@@ -297,6 +298,36 @@ Fitting parts, strong`.
 
 `style:` takes any words, with commas between. `hand-drawn` is followed around
 a ring. Every other wish is remarked on as not followed.
+
+### What a reader can do
+
+One line, or several beneath `reader can:`. Each is looked for in the views that
+can be reached. A template's are checked where it is used.
+
+| Form | Is so when | Poorly so when |
+|---|---|---|
+| `follow M of one S over T` | A line for each S goes through points with T across and M up | M is there for one T at a time |
+| `compare M between Ss` | Bars, points on lines or ticks show M for every S | M is only written, or shown in another way |
+| `compare the share of M between Ss` | The ticks of a ring do | |
+| `read M of each S` | A text says M for every S | M is only read off a scale, or written for one of several times |
+| `follow the steps in order` | Down shows the order, or the visualization has steps | The order is only written |
+| `tell F in each THING`, of a subject in another model | A text says F, or a property with a key shows it, or an arrow joins named columns | Only thickness shows it |
+| `tell which participants have a step between them` | Lines join named boxes | Arrows join named columns |
+
+The two that begin with `compare`, and `read`, may end in `in one T` or `in the
+T`. `read` may also end in `in any T`, for which every T must be reachable. `at` does as well
+as `in`. In all but the last three, a reader must also be able to know which S a
+mark is for, by a label or a key. In a form:
+
+| Form | Is so when |
+|---|---|
+| `choose a NAME`, `choose a NAME of the OTHER` | A choice offers it |
+| An operation, in the words the button asks for it | The button asks for it |
+| `tell how the ASKING ended` | A text says so, and no two endings alike |
+
+One that is not so is a problem, and one poorly so a remark. A line in another
+form is remarked on as not checked (V13). A line in one of these forms that
+names what is not there is a problem.
 
 ### Forms
 
@@ -369,7 +400,8 @@ words after `--after`.
 **Problems** make a description unsound. **Remarks** do not: a field that
 nothing shows, a mark or colour that nothing explains, a step's value that
 nothing says, a guide left out that there would not have been, a message
-not checked, a refusal for another reason. **Chosen by the tool** lists
+not checked, what a reader can do poorly or in words not checked, a refusal
+for another reason. **Chosen by the tool** lists
 guides, scales, colours and what emphasis looks like.
 
 A problem that is this version's and not the description's, a line it
@@ -451,6 +483,11 @@ Open to correction.
 42. Strong is a longer and thicker tick, a bold note and a thicker picture.
 43. Hand-drawn is uneven lines, the same each time, and the letters of whatever
     handwriting font the viewer's machine has.
+44. The forms of `reader can:` in §5, and what counts as poorly so. No reader
+    has been tried on them.
+45. A share is found only in a ring of ticks. Bars side by side do not show
+    their total.
+46. A field may be named in the plural: `between kinds`, `between activities`.
 
 ## 8. Not built
 
@@ -473,5 +510,6 @@ or what is given, a form beside another visualization, and an example set
 that changes another.
 Relations (`must:`, `should:`) other than those above. Subjects in other
 models but an activity of a system. Any transformation but the one above. Presses
-inside a drawing: a view is drawn with `--after`. Parts within parts. Checking `reader can:`. A remark on
-a message that emphasis does not serve.
+inside a drawing: a view is drawn with `--after`. Parts within parts. What a
+transformation makes of `reader can:`, which is not among the aspects it
+accounts for. A remark on a message that emphasis does not serve.

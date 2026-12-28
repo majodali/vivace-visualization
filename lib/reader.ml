@@ -851,6 +851,7 @@ let blank kind name file line : t =
     controls = None;
     made = None;
     intent = None;
+    tasks = [];
     takes = None;
     gives = None;
     kept = [];
@@ -997,7 +998,19 @@ let read sink kind name (n : Source.node) : t =
           | "steps", "", kids -> d := { !d with steps = each step kids }
           | "viewer can", r, [] when r <> "" ->
               d := { !d with controls = Some (split ", " r, c.line) }
-          | "reader can", r, kids when r <> "" || kids <> [] -> ()
+          | "reader can", r, [] when r <> "" ->
+              d := { !d with tasks = [ (r, c.line) ] }
+          | "reader can", "", kids when kids <> [] ->
+              d :=
+                {
+                  !d with
+                  tasks =
+                    List.map
+                      (fun (x : Source.node) ->
+                        leaf sink x;
+                        (x.text, x.line))
+                      kids;
+                }
           | "message", r, [] when r <> "" ->
               d := { !d with message = Some (r, c.line) }
           | "parameters", "", kids ->

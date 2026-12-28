@@ -18,6 +18,8 @@ type mark = {
   weight : weight;
   children : mark list;
   added : bool;
+  tells : string list;  (** the fields it shows, says or goes by itself *)
+  fixed : (string * value) list;  (** and for which one value of a field *)
 }
 
 (** How a showing is read back: by an axis or a key, by a label, or not. *)
@@ -53,6 +55,8 @@ type env = {
   names : (string * binding) list;
   table : table;
   mutable uses : string list;
+  mutable fixed : (string * value) list;
+      (** the one value of a field that what is used is for *)
   step : (int * string * (string * string * int) list) option;
       (** its number, name, and values of its own *)
   thing : string option;  (** the kind of thing the mark is for *)
@@ -61,7 +65,9 @@ type env = {
 (** The same names, among the fields of one kind of thing. What is used there is
     noted as that thing's. *)
 let among env thing (t : table) f =
-  let inner = { env with table = t; uses = []; thing = Some thing } in
+  let inner =
+    { env with table = t; uses = []; fixed = []; thing = Some thing }
+  in
   let r = f inner in
   env.uses <-
     List.map (fun u -> Printf.sprintf "the %s's %s" thing u) inner.uses
@@ -152,6 +158,7 @@ let one_value sink env line name =
   match resolve sink env line name with
   | Value (f, v) ->
       use env f.name;
+      env.fixed <- (f.name, v) :: env.fixed;
       (f, v)
   | Field _ | Absent | Unset _ | Span _ ->
       Reader.problem sink line
@@ -414,6 +421,9 @@ let level sink env (record : record) (s : showing) lv =
 
 let rec marks sink env ~added ~what ~key records (e : element) : mark list =
   let mark ?(record = []) ~what ~key records =
+    let uses, fixed = (env.uses, env.fixed) in
+    env.uses <- [];
+    env.fixed <- [];
     let shows =
       List.filter_map
         (fun (s : showing) ->
@@ -449,7 +459,15 @@ let rec marks sink env ~added ~what ~key records (e : element) : mark list =
       | _, _, (Some a, Some b) -> Some (show a, show b)
       | _ -> None
     in
+    let tells = env.uses and here = env.fixed in
+    env.uses <- uses @ List.filter (fun u -> not (List.mem u uses)) tells;
+    env.fixed <- fixed;
     {
+      tells;
+      fixed =
+        (match records with
+        | [ r ] -> here @ List.filter (fun (_, v) -> v <> Word "") r
+        | _ -> here);
       shape = e.shape;
       ends;
       key;
@@ -613,7 +631,12 @@ let rec marks sink env ~added ~what ~key records (e : element) : mark list =
                 records
         in
         List.map
-          (fun (what, key, records, record) -> mark ~record ~what ~key records)
+          (fun (what, key, records, record) ->
+            let m = mark ~record ~what ~key records in
+            match e.each with
+            | Some (Each_unit (unit, _)) ->
+                { m with tells = (unit ^ "s") :: m.tells }
+            | _ -> m)
           (in_order items)
   with Told -> []
 
@@ -1086,6 +1109,7 @@ let rec parts ctx seen (d : t) (names : (string * binding) list) (state : state)
           names;
           table = t;
           uses = [];
+          fixed = [];
           step = step_env d state.step;
           thing = None;
         }
@@ -1304,6 +1328,7 @@ and made ctx seen (d : t) src by line : part list =
           names = [];
           table = t;
           uses = [];
+          fixed = [];
           thing = None;
           step =
             Some
