@@ -57,7 +57,7 @@ built, and it reads and draws all seven examples.
 | [reference.md](reference.md) | Exactly what the prototype reads and checks, the commands, choices made in building (§7), what is not built (§8) |
 | [findings.md](findings.md) | What building taught, B1 to B15 |
 | [../examples/](../examples/README.md) | Seven example descriptions (`.vis`) |
-| [../trials/](../trials/) | Three trials with agents: `reading-1`, `drawing-1`, `intent-1`; each has `task.md`, `results.md` and the raw reports |
+| [../trials/](../trials/) | Three trials with agents: `reading-1`, `drawing-1`, `intent-1`; each has `task.md`, `results.md` and the raw reports. `people-1` is a draft of the first with people |
 
 ## 4. The prototype
 
@@ -187,9 +187,10 @@ Recommended order. Propose each to the maintainer before starting it.
 
 1. Check `reader can:`, which is read but not checked. Widen what
    `message:` can check beyond its two forms.
-2. Trials with people, not only agents, when the notation settles. The
-   agent trials could not tell how efficient the language is for people,
-   which is the main purpose.
+2. Trials with people, not only agents. The agent trials could not tell how
+   efficient the language is for people, which is the main purpose. The first
+   is drafted and not run ([people-1](../trials/people-1/plan.md)). Its §6
+   lists what the maintainer is to decide first.
 
 Tracked for later, not to start without the maintainer: patterns and
 standards (V2), and presses inside a drawing (now simulated with

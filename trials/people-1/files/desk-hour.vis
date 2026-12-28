@@ -1,0 +1,26 @@
+visualization An hour at the desk
+  message: Lending is a third of the minutes
+
+  subject:
+    tasks, in order:
+      | task           | minutes |
+      | Lending        | 20      |
+      | Returns        | 14      |
+      | Finding things | 14      |
+      | Phone calls    | 7       |
+      | Tidying        | 5       |
+
+  a ring, like a clock face
+    a tick for each minute of each task, in order, clockwise from the top
+      colour shows task
+
+  a note for each task
+    beside its ticks, outside the ring
+    a text
+      says task and minutes and "min"
+
+  a text in the centre of the ring
+    says the minutes of Lending and "of" and the sum of minutes and "minutes are lending"
+
+  emphasis:
+    the ticks and note of Lending, strong

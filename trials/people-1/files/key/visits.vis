@@ -1,0 +1,21 @@
+visualization Visits in a week
+  subject:
+    visits made: visits for each group and day
+      | group \ day | Mon | Tue | Wed | Thu | Fri |
+      | adults      | 80  | 74  | 69  | 77  | 90  |
+      | children    | 20  | 28  | 64  | 31  | 45  |
+
+  a text at the top
+    says "Children come on Wednesdays"
+
+  a line for each group
+    through a point for each record of the group, in order of day
+      across shows day
+      up shows visits, from 0
+    colour shows group
+    a text at the last point
+      says group
+
+  emphasis:
+    the line of children, strong
+    other lines, quiet
