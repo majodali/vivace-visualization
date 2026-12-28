@@ -14,6 +14,7 @@ type system = { system : string; nodes : Source.node list; from : string }
 type t = {
   entries : entry list;
   systems : system list;
+  data : system list;  (** data models, in .data files *)
   unread : (string * string) list;
 }
 
@@ -42,6 +43,21 @@ let without_subject (n : Source.node) =
             || Words.drop "from: " c.text <> None)
           n.children)
 
+(** The models of one sort among the files read, by what begins them. *)
+let models suffix start files =
+  List.concat_map
+    (fun (from, r) ->
+      match r with
+      | Ok nodes when Filename.check_suffix from suffix ->
+          List.filter_map
+            (fun (n : Source.node) ->
+              Option.map
+                (fun system -> { system; nodes; from })
+                (Words.drop start n.text))
+            nodes
+      | _ -> [])
+    files
+
 let load path =
   match of_file path with
   | Error m -> Error m
@@ -51,11 +67,13 @@ let load path =
         Sys.readdir dir |> Array.to_list |> List.sort compare
         |> List.filter (fun f -> f <> base)
         |> List.filter (fun f ->
-            Filename.check_suffix f ".vis" || Filename.check_suffix f ".system")
+            List.exists (Filename.check_suffix f) [ ".vis"; ".system"; ".data" ])
         |> List.map (fun f -> (f, of_file (Filename.concat dir f)))
       in
       let systems, beside =
-        List.partition (fun (f, _) -> Filename.check_suffix f ".system") beside
+        List.partition
+          (fun (f, _) -> not (Filename.check_suffix f ".vis"))
+          beside
       in
       let entries file nodes =
         List.filter_map
@@ -80,19 +98,8 @@ let load path =
                   (fun (f, r) ->
                     match r with Ok n -> entries f n | Error _ -> [])
                   beside;
-            systems =
-              List.concat_map
-                (fun (from, r) ->
-                  match r with
-                  | Error _ -> []
-                  | Ok nodes ->
-                      List.filter_map
-                        (fun (n : Source.node) ->
-                          Option.map
-                            (fun system -> { system; nodes; from })
-                            (Words.drop "system " n.text))
-                        nodes)
-                systems;
+            systems = models ".system" "system " systems;
+            data = models ".data" "data " systems;
             unread =
               List.filter_map
                 (fun (f, r) ->
@@ -101,3 +108,14 @@ let load path =
           } )
 
 let find lib name = List.filter (fun e -> e.name = name) lib.entries
+
+(** The files of one sort that could not be read, for a name not found. *)
+let unread_among lib suffix =
+  match
+    List.filter (fun (f, _) -> Filename.check_suffix f suffix) lib.unread
+  with
+  | [] -> ""
+  | l ->
+      " These could not be read: "
+      ^ Words.list (List.map (fun (f, m) -> f ^ " (" ^ m ^ ")") l)
+      ^ "."

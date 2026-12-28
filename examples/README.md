@@ -2,8 +2,8 @@
 
 Seven descriptions in a sketched notation, chosen to pull the core
 model ([docs/model.md](../docs/model.md)) in different directions.
-The prototype reads all but Book a repair and Repair hour
-([docs/reference.md](../docs/reference.md)), which are still sketches.
+The prototype reads all but Repair hour
+([docs/reference.md](../docs/reference.md)), which is still a sketch.
 All data is invented.
 
 | Example | Kind | Tests |
@@ -18,4 +18,5 @@ All data is invented.
 
 The shop's system and records are Vivace's `repairs.system` and
 `repairs.data`, in `examples/systems/` of `majodali/vivace`. [repairs.system](repairs.system)
-is a copy, taken unchanged at commit `2bd2a46`, for Shop activity to read.
+and [repairs.data](repairs.data) are copies, taken unchanged at commit
+`2bd2a46`, for Shop activity and Book a repair to read.

@@ -6,7 +6,9 @@ let usage =
   \                         what it leaves unsaid, and what the tool chose\n\
   \  vis draw FILE NAME     the visualization as SVG, as it is at first\n\
   \       --after \"a point in Q3 is pressed\"\n\
-  \                         as it is after a press; may be given again\n\
+  \                         as it is after a press; may be given again.\n\
+  \                         For a form: \"customer is Ana Lima\", or \"the\n\
+  \                         button is pressed, ending booked, giving J-6\"\n\
   \       --step \"Drop the right\"\n\
   \                         as it is at a step; presses follow from it\n\
   \       -o OUT            write to a file\n\n\
@@ -46,7 +48,13 @@ let check file =
   in
   if mine = [] then
     fail 2 (file ^ ": there is no description here that this version reads.");
-  let reports = List.map (fun e -> fst (Check.run library e)) mine in
+  let reports =
+    List.map
+      (fun (e : Library.entry) ->
+        if Form.is_form e.node then fst (Form.run library e)
+        else fst (Check.run library e))
+      mine
+  in
   print_string (String.concat "\n" (List.map (Check.print base) reports));
   if
     stray <> []
@@ -55,12 +63,37 @@ let check file =
   if List.exists (fun (r : Check.report) -> r.problems <> []) reports then
     exit 1
 
+let write out svg =
+  match out with
+  | None -> print_string svg
+  | Some f -> (
+      try Out_channel.with_open_bin f (fun c -> output_string c svg)
+      with Sys_error m -> fail 2 m)
+
+(** A form, after what a viewer does. *)
+let draw_form library (e : Library.entry) after out =
+  match Form.run library e with
+  | _, Some ctx ->
+      let view =
+        List.fold_left
+          (fun v what ->
+            match Form.act ctx v what with Ok v -> v | Error m -> fail 1 m)
+          [] after
+      in
+      write out (Form.draw ctx view)
+  | r, None ->
+      prerr_string (Check.print e.file r);
+      exit (if Check.unread r then 2 else 1)
+
 let draw file name step after out =
   let _, library = load file in
   match Library.find library name with
+  | [ ({ kind = Visualization; _ } as e) ] when Form.is_form e.node ->
+      if step <> None then fail 1 (Printf.sprintf "\"%s\" has no steps." name);
+      draw_form library e after out
   | [ ({ kind = Visualization; _ } as e) ] -> (
       match Check.run library e with
-      | { problems = []; _ }, Some (ctx, d) -> (
+      | { problems = []; _ }, Some (ctx, d) ->
           if d.parameters <> [] then
             fail 1
               (Printf.sprintf
@@ -105,11 +138,7 @@ let draw file name step after out =
           let svg =
             Svg.draw ~controls ~rules:(Check.rules d) name (view state)
           in
-          match out with
-          | None -> print_string svg
-          | Some f -> (
-              try Out_channel.with_open_bin f (fun c -> output_string c svg)
-              with Sys_error m -> fail 2 m))
+          write out svg
       | r, _ ->
           prerr_string (Check.print e.file r);
           exit (if Check.unread r || Check.undrawn r then 2 else 1))

@@ -124,3 +124,21 @@ stop the activity and have no steps, as well as the one that has.
 *Chosen in building, open to correction:* `a text for each branch that has
 no steps`, `beneath the arrow of the branch's step`, saying "if already
 started: the activity stops".
+
+## V9. Three rulings before the booking form (2026-12-28)
+
+Ruled, as recommended:
+
+1. The prototype never runs an operation. An expectation says how it ends:
+   `the button is pressed, ending already in the workshop`. That every
+   ending is covered is checked against the data model (V4). A wrong claim
+   about which records end which way is not caught here.
+2. Each `when` in `expect:` follows from the view the one before it left,
+   beginning at first (M5 of the first reading trial).
+3. `present:` is the whole list of what is on the screen.
+
+Approved with them: the fourth slice, the booking form.
+
+*Chosen in building, open to correction:* `, giving J-6`, for what
+identifies the record the operation gives; and items 28 to 34 of
+[reference.md §7](reference.md#7-chosen-in-building).

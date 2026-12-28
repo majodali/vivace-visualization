@@ -21,9 +21,9 @@ dune exec vis -- draw examples/binary-search.vis "How binary search works" \
 dune exec vis -- draw examples/steps-to-strip.vis "Binary search, printed" -o strip.svg
 ```
 
-Five examples are read: Repairs by quarter, Shop overview, How binary
-search works, Steps to strip with Binary search, printed, and the two
-diagrams of Shop activity.
+Six examples are read: Repairs by quarter, Shop overview, How binary
+search works, Steps to strip with Binary search, printed, the two
+diagrams of Shop activity, and Book a repair.
 
 ## 1. From a description to a drawing
 
@@ -262,6 +262,72 @@ is full strength`, `the filled cell says 23`, `frames: 1, around 1 arrow`.
 
 `expect:` and `refused:` are tried only when there are no problems.
 
+### Forms
+
+```
+subject: data Shop records
+view state:
+  customer: a customer, if any
+  bicycle: a bicycle of the customer, if any
+  result: an ending of the booking, if any
+  job: the repair job booked, if any
+a column, top to bottom:
+  a choice of customer
+    offers customers, in order of name
+    each says name and phone
+  a button
+    says "Book a repair"
+    enabled when bicycle is chosen
+    when pressed:
+      ask for: book a job for the bicycle
+        gives: the job
+      result becomes how it ended
+when customer changes: bicycle, result and job are cleared
+```
+
+The subject is a `.data` file of Vivace's, beside this one, found by the name
+in its first line. Read from it: record types, their fields and
+`identified by:`; of each operation, its sentence, `ends:` and `gives:`; and
+example records in tables. The rest of the file is the model's own and is
+passed over without remark. The operation is never run (V9).
+
+| Line | Meaning |
+|---|---|
+| `NAME: a RECORD, if any` | A record the viewer chooses |
+| `NAME: a RECORD of the OTHER, if any` | One that a field ties to the record `OTHER` holds. One field must |
+| `NAME: an ending of the ..., if any` | How the operation ended. The words after `of the` are not looked into |
+| `NAME: the RECORD ENDING, if any` | What the operation gives when it ends the ordinary way, its first |
+| `a choice of NAME` | `offers RECORDS`, or `RECORDS of the OTHER`, and `, in order of FIELD`; `each says` fields and words in quotes |
+| `a button` | `says "..."`; `when pressed:` with `ask for:` one operation, `gives: the NAME`, `NAME becomes how it ended` |
+| `a text` | `says` words in quotes and `the NAME's FIELD`; or `says, by result:` with a line `ENDING: WORDS` for each |
+| `present when`, `enabled when` | `NAME is chosen`, or `there is a NAME`: the view state has a value |
+| `when NAME changes: ... are cleared` | View state taken away |
+
+In `ask for:`, `the NAME` stands in a slot, and the rest is the operation's
+sentence. A form is held to these, each a problem if not met:
+
+- every ending of the operation is covered (V4), and none it does not have;
+- the button is enabled only when what the operation takes is chosen, and it
+  is of the right type;
+- nothing speaks of, or offers from, what may not be there;
+- a choice within another is cleared when the other changes;
+- each view state has something that gives it a value.
+
+`expect, with EXAMPLES:` names the records, or the first set is used. Beneath:
+
+| Line | Holds when |
+|---|---|
+| `when NAME is VALUE:` | Chosen by what the choice says of it, or what identifies it. It must be offered |
+| `when the button is pressed, ending E, giving ID:` | `ending` is needed where there is more than one, `giving` never. `NAME is VALUE and the button is pressed, ...` does both |
+| `present: ...` | These controls and no others are there |
+| `choice of NAME offers: ...` | What identifies each record, or `nothing` |
+| `button is enabled`, `button is not enabled` | |
+| `the text says "..."` | |
+
+What a viewer cannot do, such as pressing a button that is not enabled, is a
+problem, and the lines after it are not tried. `vis draw` takes the same
+words after `--after`.
+
 ## 6. What is reported
 
 **Problems** make a description unsound. **Remarks** do not: a field that
@@ -288,8 +354,7 @@ Open to correction.
 5. A field has one colour for each value wherever it is shown, also
    without `shared:`.
 6. Emphasis is thickness and a bold label. It never fades a colour.
-7. Presses in `expect:` follow on from each other (M5 of the first
-   trial, proposed and not ruled).
+7. Presses in `expect:` follow on from each other. Ruled (V9).
 8. A pressable point does not look pressable.
 9. `guides: colour: none` is read as no key, as the example means it (M6,
    not ruled).
@@ -322,6 +387,20 @@ Open to correction.
     nothing here measures a font.
 27. Down, for the order of steps, gets a line beneath that says so, as V5
     gives every showing a guide.
+28. A visualization with `a column, top to bottom:` is a form. It is read
+    apart from charts and diagrams, by `form.ml`.
+29. A choice is drawn as a list, all of it in view, headed by its view
+    state's name.
+30. A choice offers in the order the records have, unless `in order of` says
+    otherwise, which is from least to greatest as text.
+31. Where a choice says no order, `offers:` in `expect:` is compared
+    without regard to order.
+32. Clearing carries on: what is cleared has changed. Choosing the same again
+    changes nothing. A press takes away what the press before it gave.
+33. A choice that must follow another and does not is a problem. An answer
+    that stays when what was asked about changes is a remark.
+34. An ending is covered by a line for it in `says, by result:`, or by a text
+    that says the same however it ends, `present when there is a result`.
 
 ## 8. Not built
 
@@ -336,7 +415,11 @@ itself.
 
 **Not read, or not checked:**
 
-The other two examples: controls and operations, one mark per unit, rings.
+The other example: one mark per unit, rings. In a form: more than one button
+or text, a second operation, a field that may be missing, a slot that takes a
+plain value or an optional part, view state that is not a record, an ending
+or what is given, a form beside another visualization, and an example set
+that changes another.
 Relations (`must:`, `should:`) other than those above. Subjects in other
 models but an activity of a system. Any transformation but the one above. Presses
 inside a drawing: a view is drawn with `--after`. Parts within parts. Checking `reader can:`. A remark on

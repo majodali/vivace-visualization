@@ -104,3 +104,22 @@ lost.
 *So.* The remark of V5 does the work it was proposed for. The
 maintainer had the example show those three as well, as a text beneath the
 arrow each belongs to, and the tool then no longer said so.
+
+### B12. What a form must cover can be checked without running anything
+
+*Found.* The endings of the operation, what it gives and what it takes are
+in the first lines of its definition. With them alone the tool finds an
+ending nobody is told of, a button that can be pressed with nothing chosen,
+a bicycle that stays chosen when its owner is changed, and a text that
+speaks of a job when none was made.
+*So.* A description of a user interface can be held to V4 while the
+operation stays the data model's (V9). Whether GX99817 really is in the
+workshop is a question for Vivace, which can run it.
+
+### B13. The booking form was read by ten agents and had a double space
+
+*Found.* The example said `"Booked. The job is " and the job's job number`.
+`and` puts a space there itself, so that is two. The tool refused it. The
+example also never tried the ending "booked".
+*So.* Both are put right in the example. That `and` adds the space
+is easy to forget when writing, as the words in quotes look complete.
