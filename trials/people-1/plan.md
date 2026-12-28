@@ -69,7 +69,8 @@ no form for the ring.
 
 ## 4. What would change the language
 
-Set now, so that results are not fitted to hopes.
+Accepted by the maintainer before anyone took part (V12), so that results are
+not fitted to hopes.
 
 | Result | Then |
 |---|---|
@@ -100,9 +101,9 @@ Anything between these is reported as it is, and settles nothing.
 
 1. Who takes part, how many, and who runs it. Recommended: 8, and 2 to try it
    out.
-2. The limits in §4: whether each result would be acted on as it says.
 
-Decided: the notation is compared with English (V11).
+Decided: the notation is compared with English (V11), and the limits in §4
+stand (V12).
 
 ## 7. Privacy
 

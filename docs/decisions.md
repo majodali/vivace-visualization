@@ -170,5 +170,13 @@ Ruled, as recommended: in [people trial 1](../trials/people-1/plan.md) the
 notation is compared with plain English, which people use now and need not
 learn.
 
-Still open: who takes part and who runs it, and the limits set beforehand
+Left open then: who takes part and who runs it, and the limits set beforehand
 (its §4 and §6).
+
+## V12. The limits of the first trial with people (2026-12-28)
+
+Accepted as they stand: the results in
+[people trial 1, §4](../trials/people-1/plan.md#4-what-would-change-the-language),
+and what each would lead to. They are not changed once anyone has taken part.
+
+Still open: who takes part, how many, and who runs it.
