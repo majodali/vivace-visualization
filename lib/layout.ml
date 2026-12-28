@@ -53,6 +53,7 @@ type item =
   | Life of float * float * float  (** the line beneath a column's top *)
   | Goes of float * float * float  (** an arrow: from, to, and how far down *)
   | Joining of (float * float) * (float * float) * float
+  | Note of rect  (** what stands behind a text beneath an arrow *)
   | Around of rect * rect  (** a frame, and the tab in its corner *)
 
 type t = {
@@ -313,6 +314,11 @@ let sequence rules (p : part) : t =
     of_shape Frame p.marks
     |> List.map (fun m -> (number "@first" m, number "@last" m, m))
   in
+  let notes =
+    List.filter
+      (fun m -> m.shape = Text && get m.record "@after" <> None)
+      p.marks
+  in
   let cols, crossed =
     order rules
       (List.map (fun m -> (word "name" m, sort_of m)) columns)
@@ -377,6 +383,23 @@ let sequence rules (p : part) : t =
           y := !y +. (line_height *. float_of_int (List.length lines)) +. 6.);
       add (Goes (from, into, !y));
       y := !y +. 18.;
+      List.iter
+        (fun note ->
+          if number "@after" note = n then begin
+            let lines = wrap 13 (room -. 16.) note.text in
+            let t = text (from +. (toward *. pitch /. 2.)) !y lines in
+            add
+              (Note
+                 {
+                   x = t.at.x -. 8.;
+                   y = t.at.y -. 4.;
+                   w = t.at.w +. 16.;
+                   h = t.at.h +. 8.;
+                 });
+            say t;
+            y := !y +. t.at.h +. 14.
+          end)
+        notes;
       let closing, still =
         List.partition (fun (last, _, _, _, _, _, _) -> last = n) !opened
       in

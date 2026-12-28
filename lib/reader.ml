@@ -157,17 +157,19 @@ let rec element sink ?(inside : string option) (n : Source.node) :
     | "a panel for each step" -> Some (Panel, Some Each_step, None)
     | "the source's elements" -> Some (Source_elements, None, None)
     | "a column for each participant" ->
-        Some (Column, Some (Each_thing ("participant", false)), None)
+        Some (Column, Some (Each_thing ("participant", All)), None)
     | "a box for each participant" ->
-        Some (Box, Some (Each_thing ("participant", false)), None)
+        Some (Box, Some (Each_thing ("participant", All)), None)
     | "an arrow for each step" ->
-        Some (Arrow, Some (Each_thing ("step", false)), None)
+        Some (Arrow, Some (Each_thing ("step", All)), None)
     | "a frame for each branch" ->
-        Some (Frame, Some (Each_thing ("branch", false)), None)
+        Some (Frame, Some (Each_thing ("branch", All)), None)
     | "a frame for each branch that has steps" ->
-        Some (Frame, Some (Each_thing ("branch", true)), None)
+        Some (Frame, Some (Each_thing ("branch", With_steps)), None)
     | "a line for each pair of participants with a step between them" ->
-        Some (Line, Some (Each_thing ("pair", false)), None)
+        Some (Line, Some (Each_thing ("pair", All)), None)
+    | "a text for each branch that has no steps" ->
+        Some (Text, Some (Each_thing ("branch", Without_steps)), None)
     | "a text along it" -> Some (Text, None, Some Along)
     | "a text in its corner" -> Some (Text, None, Some Corner)
     | "a text at its foot" -> Some (Text, None, Some Foot)
@@ -243,6 +245,7 @@ let rec element sink ?(inside : string option) (n : Source.node) :
         | Arrow, _, _, Some f -> Some (To f)
         | Frame, "around the arrows of the branch's steps", _, _ -> Some Around
         | Line, "joins their two boxes", _, _ -> Some Joins
+        | Text, "beneath the arrow of the branch's step", _, _ -> Some Beneath
         | _ -> None
       in
       let inner = match each with Some (Each f) -> Some f | _ -> None in
@@ -257,7 +260,7 @@ let rec element sink ?(inside : string option) (n : Source.node) :
               let sort = function
                 | From _ -> 0
                 | To _ -> 1
-                | Around | Joins -> 2
+                | Around | Joins | Beneath -> 2
               in
               if List.exists (fun (x, _) -> sort x = sort r) !relations then
                 problem sink c.line "Where the %s goes is given twice."

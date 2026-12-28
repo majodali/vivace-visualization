@@ -129,6 +129,7 @@ For an activity:
 | `a column for each participant` | A top, and a line down from it. `a text at the top` |
 | `an arrow for each step` | An arrow. `from the column of who acts`, `to the column of who is addressed`, `a text along it` |
 | `a frame for each branch that has steps` | A frame `around the arrows of the branch's steps`. `a text in its corner`, `a text at its foot` |
+| `a text for each branch that has no steps` | A note `beneath the arrow of the branch's step`, the step whose ending it is |
 | `a box for each participant` | A box. `a text inside` |
 | `a line for each pair of participants with a step between them` | A line that `joins their two boxes` |
 

@@ -97,9 +97,10 @@ refused. What is wanted and not met is a remark that names a case.
 ### B11. The remark on what nothing shows finds the drawing trial's fault
 
 *Found.* The trial's two drawings hid that four branches end the
-activity. The example now shows it for the one that has steps. For the
-rest the tool says "Nothing shows these branches: already in the workshop,
+activity. The example then showed it for the one that has steps. For the
+rest the tool said "Nothing shows these branches: already in the workshop,
 already started, nothing done", and that the step's verb and answer are
 lost.
-*So.* The remark of V5 does the work it was proposed for. Whether the
-example should show those three as well is open.
+*So.* The remark of V5 does the work it was proposed for. The
+maintainer had the example show those three as well, as a text beneath the
+arrow each belongs to, and the tool then no longer said so.

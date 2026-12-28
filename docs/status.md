@@ -51,7 +51,7 @@ examples. Three slices of the prototype are built.
 | File | Holds |
 |---|---|
 | [charter.md](charter.md) | Purpose, scope, requirements R1 to R12, approach |
-| [decisions.md](decisions.md) | Rulings V1 to V7 |
+| [decisions.md](decisions.md) | Rulings V1 to V8 |
 | [model.md](model.md) | The core model, its rules (§3.1), the three forms of intent (§4), open questions (§5), patterns tracked (§6), layers proposed (§7) |
 | [reference.md](reference.md) | Exactly what the prototype reads and checks, the commands, choices made in building (§7), what is not built (§8) |
 | [findings.md](findings.md) | What building taught, B1 to B11 |
@@ -178,9 +178,6 @@ Ask before building on any of these.
    each other) and M6 (`guides: colour: none` means no key).
 4. Reference §7, items 1 to 27: choices made in building, open to
    correction.
-5. Three branches of the shop's activity stop it and have no steps, so no
-   frame shows them. The tool remarks on it (B11). Should the example show
-   them?
 
 ## 6. Next steps
 

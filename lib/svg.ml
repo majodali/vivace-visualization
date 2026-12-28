@@ -287,8 +287,9 @@ let undrawn ~cells (part : (string * element) list) :
     let can =
       if diagram && not cells then
         match (network, parent, e.shape, e.place) with
-        | _, None, Text, Some Top
-        | false, None, (Column | Arrow | Frame), _
+        | _, None, Text, Some Top | false, None, (Column | Arrow | Frame), _ ->
+            true
+        | false, None, Text, None -> List.mem_assoc Beneath e.relations
         | false, Some Column, Text, Some Top
         | false, Some Arrow, Text, Some Along
         | false, Some Frame, Text, Some (Corner | Foot)
@@ -370,6 +371,8 @@ let undrawn ~cells (part : (string * element) list) :
           [ (e.line, "a frame when nothing says what it is around") ]
       | Frame when not (has Arrow es) ->
           [ (e.line, "a frame where there are no arrows") ]
+      | Text when List.mem_assoc Beneath e.relations && not (has Arrow es) ->
+          [ (e.line, "a text beneath arrows where there are none") ]
       | (Column | Box)
         when not (List.exists (fun (c : element) -> c.shape = Text) e.children)
         ->
@@ -490,6 +493,11 @@ let diagram name (p : part) (l : Layout.t) =
             (n (x1 +. (d *. 10.)))
             (n (y +. 5.))
       | Joining (a, b, w) -> line a b "#8092a6" w
+      | Note r ->
+          out
+            "<rect x=\"%s\" y=\"%s\" width=\"%s\" height=\"%s\" \
+             fill=\"#f6efdc\" stroke=\"#7a5c1e\"/>"
+            (n r.x) (n r.y) (n r.w) (n r.h)
       | Around (r, tab) ->
           out
             "<rect x=\"%s\" y=\"%s\" width=\"%s\" height=\"%s\" fill=\"none\" \

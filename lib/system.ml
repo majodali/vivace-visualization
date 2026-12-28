@@ -47,6 +47,7 @@ type step = {
 }
 
 type branch = {
+  after : int;  (** the step it is an ending of, by order *)
   condition : string;
   ending : string option;
   first : int;  (** its first step, by order *)
@@ -107,13 +108,14 @@ let read sink (nodes : Source.node list) (activity : Source.node) : table =
             | Some (("gives" | "ends" | "carries"), v) when v <> "" ->
                 Reader.leaf sink c
             | Some (k, "") when drop "when " k <> None ->
-                branch (Option.get (drop "when " k)) c.children
+                branch order (Option.get (drop "when " k)) c.children
             | _ -> unread c)
           n.children
-  and branch condition kids =
+  and branch after condition kids =
     let first = !count + 1 and place = List.length !branches in
     (* kept in the order they are written, though one may hold another *)
-    branches := !branches @ [ { condition; ending = None; first; last = 0 } ];
+    branches :=
+      !branches @ [ { after; condition; ending = None; first; last = 0 } ];
     let ending = ref None in
     List.iteri
       (fun i (c : Source.node) ->
@@ -216,7 +218,11 @@ let read sink (nodes : Source.node list) (activity : Source.node) : table =
           [ ("condition", Word b.condition) ]
           @ optional "ending" b.ending
           (* not fields: what the branch's steps are *)
-          @ [ ("@first", number b.first); ("@last", number b.last) ])
+          @ [
+              ("@after", number b.after);
+              ("@first", number b.first);
+              ("@last", number b.last);
+            ])
         branches
     in
     table "branch"

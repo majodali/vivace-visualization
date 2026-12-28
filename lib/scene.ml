@@ -560,9 +560,10 @@ and of_things sink env ~added (e : element) : mark list =
             Option.fold ~none:"" ~some:show (get r f)
       in
       match e.each with
-      | Some (Each_thing (_, true)) when not (has_steps r) -> []
+      | Some (Each_thing (_, With_steps)) when not (has_steps r) -> []
+      | Some (Each_thing (_, Without_steps)) when has_steps r -> []
       | _ ->
-          if thing = "branch" && not (has_steps r) then begin
+          if e.shape = Frame && not (has_steps r) then begin
             Reader.problem sink e.line
               "The branch \"%s\" has no steps to go around. Say \"for each \
                branch that has steps\"."

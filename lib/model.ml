@@ -78,6 +78,7 @@ type relation =
   | To of string
   | Around  (** [around the arrows of the branch's steps] *)
   | Joins  (** [joins their two boxes] *)
+  | Beneath  (** [beneath the arrow of the branch's step] *)
 
 type showing = {
   property : property;
@@ -87,13 +88,15 @@ type showing = {
   at : int;
 }
 
+(** Of branches: all, or by whether they have steps. *)
+type which = All | With_steps | Without_steps
+
 type each =
   | Each of string
   | Each_record
   | Each_item of string
   | Each_step
-  | Each_thing of string * bool
-      (** of a subject in another model; [true] for [that has steps] *)
+  | Each_thing of string * which  (** of a subject in another model *)
 
 type place =
   | Last_point

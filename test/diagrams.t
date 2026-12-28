@@ -4,11 +4,10 @@ written in another model.
   $ vis check ../examples/shop-activity.vis
   Who does what, in order (a visualization)
   
-  Remarks (4)
+  Remarks (3)
     - Nothing shows the participant's description.
     - Nothing shows the step's verb.
     - Nothing shows the step's answer.
-    - Nothing shows these branches: already in the workshop, already started, nothing done.
   
   Chosen by the tool (3)
     - a key to the shapes, for sort
@@ -32,7 +31,7 @@ written in another model.
   Sound. 2 expectations came out as written.
   $ words() { grep -o '>[^<>]*</text>' | sed 's/^>//; s/<.*//' | tr '\n' '|'; echo; }
   $ vis draw ../examples/shop-activity.vis "Who does what, in order" | words
-  my bicycle needs|repairing|is the phone known|known|welcome back|the activity stops|register the name with|the phone|enter the customer's|bicycle the frame|number, make the make,|kind the kind|book a job for the|bicycle|start the repair job|log 30 minutes of the|work on the repair job|finish the repair job|the job is finished|customer|mechanic|counter staff|customer book|job sheet|user|component|from the top down: order of the steps|
+  my bicycle needs|repairing|is the phone known|known|welcome back|the activity stops|register the name with|the phone|enter the customer's|bicycle the frame|number, make the make,|kind the kind|book a job for the|bicycle|if already in the|workshop: the activity|stops|start the repair job|if already started:|the activity stops|log 30 minutes of the|work on the repair job|finish the repair job|if nothing done: the|activity stops|the job is finished|customer|mechanic|counter staff|customer book|job sheet|user|component|from the top down: order of the steps|
   $ vis draw ../examples/shop-activity.vis "Who deals with whom" | words
   customer|mechanic|counter staff|customer book|job sheet|user|component|1|2|3|how many steps are between them|
 
@@ -50,7 +49,7 @@ The subject:
     - No system is called "Bakery" in the files beside this one. [line 3]
   exit 1
   $ try shop-activity.vis 's/^subject: .*/&\nsubject: that of Something else/'
-    - "Who deals with whom" has no subject. [line 41]
+    - "Who deals with whom" has no subject. [line 45]
     - "Who does what, in order" has no subject. [line 6]
   exit 2
   $ try repairs.system 's/^  mechanic tells counter staff: /  mechanic whistles to counter staff: /'
@@ -85,7 +84,7 @@ What the marks are for and go by:
     - The branch "already started" has no steps to go around. Say "for each branch that has steps". [line 22]
     - The branch "nothing done" has no steps to go around. Say "for each branch that has steps". [line 22]
   exit 1
-  $ try shop-activity.vis "s/says the branch's condition/says the step's words/"
+  $ try shop-activity.vis "s/^      says the branch's condition/      says the step's words/"
     - There are no steps here, so there is no step's words. [line 24]
   exit 1
   $ try shop-activity.vis "s/says the step's words/says the step's mood/"
@@ -93,48 +92,66 @@ What the marks are for and go by:
   exit 1
   $ try shop-activity.vis 's/user is rounded, component is square/user is rounded/'
     - Say what shape is for component. [line 13]
-    - Say what shape is for component. [line 46]
+    - Say what shape is for component. [line 50]
   exit 1
   $ try shop-activity.vis 's/user is rounded, component is square/user is rounded, component is square, robot is square/'
     - sort is one of user, component, and "robot" is none of these. [line 13]
-    - sort is one of user, component, and "robot" is none of these. [line 46]
+    - sort is one of user, component, and "robot" is none of these. [line 50]
   exit 1
   $ try shop-activity.vis 's/user is rounded, component is square/user is round, component is square/'
-    - shape is rounded or square, and "round" is none of these. [line 46]
+    - shape is rounded or square, and "round" is none of these. [line 50]
     - shape of the top is rounded or square, and "round" is none of these. [line 13]
   exit 1
   $ try shop-activity.vis '/^    joins their two boxes/d'
-    - This version cannot draw a line in a diagram of boxes. [line 48]
+    - This version cannot draw a line in a diagram of boxes. [line 52]
   exit 2
+
+A text for each branch that has no steps:
+
+  $ try shop-activity.vis "/^    beneath the arrow of the branch's step/d"
+    - This version cannot draw a text in a diagram of columns. [line 29]
+  exit 2
+  $ try shop-activity.vis "s/^    beneath the arrow of the branch's step/&\n&/"
+    - Where the text goes is given twice. [line 31]
+  exit 1
+  $ try shop-activity.vis "s/^  a box for each participant/  a text for each branch that has no steps\n    beneath the arrow of the branch's step\n    says the branch's condition\n\n&/"
+    - This version cannot draw a text in a diagram of boxes. [line 47]
+  exit 2
+
+Without it, what is lost is said:
+
+  $ sed '/^  a text for each branch that has no steps/,+2d' ../examples/shop-activity.vis > w/shop-activity.vis
+  $ vis check w/shop-activity.vis | grep 'these branches'
+    - Nothing shows these branches: already in the workshop, already started, nothing done.
 
 The rules. What is of more and less cannot be required; what the diagram does
 not have cannot be ruled on; and what cannot be met is said:
 
   $ try shop-activity.vis 's/^    arrows are short/    lines do not cross/'
-    - "lines do not cross" speaks of what this diagram does not have. [line 33]
+    - "lines do not cross" speaks of what this diagram does not have. [line 37]
   exit 1
   $ try shop-activity.vis 's/^    users are left of components/    arrows are short/'
-    - "arrows are short" is a matter of more and less. It can be wanted, under "should:", and not required. [line 30]
+    - "arrows are short" is a matter of more and less. It can be wanted, under "should:", and not required. [line 34]
   exit 1
   $ try shop-activity.vis 's/^    users are left of components/&\n    components are left of users/'
-    - This version cannot draw it so that components are left of users: a user is left of a component. [line 31]
-    - This version cannot draw it so that users are left of components: a component is left of a user. [line 30]
+    - This version cannot draw it so that components are left of users: a user is left of a component. [line 35]
+    - This version cannot draw it so that users are left of components: a component is left of a user. [line 34]
   exit 2
   $ try shop-activity.vis 's/^    users are left of components/    robots are left of users/'
-    - "robots are left of users" speaks of what this diagram does not have. [line 30]
+    - "robots are left of users" speaks of what this diagram does not have. [line 34]
   exit 1
   $ try shop-activity.vis 's/^    arrows are short/    components are left of users/'
-    - Wanted, and not met: components are left of users. For one, a user is left of a component. [line 33]
+    - Wanted, and not met: components are left of users. For one, a user is left of a component. [line 37]
   exit 0
   $ try shop-activity.vis 's/^    no text overlaps another/    everything is pretty/'
-    - "everything is pretty" cannot be read as a rule by this version. [line 31]
+    - "everything is pretty" cannot be read as a rule by this version. [line 35]
   exit 2
 
 The expectations:
 
   $ try shop-activity.vis 's/frames: 1, around 1 arrow/frames: 1, around 2 arrows/; s/    lines: 5/    lines: 6/'
-    - frames: expected 1, around 2 arrows, and there is 1, around 1 arrow. [line 38]
-    - lines: expected 6, and there is 5. [line 61]
+    - frames: expected 1, around 2 arrows, and there is 1, around 1 arrow. [line 42]
+    - lines: expected 6, and there is 5. [line 65]
   exit 1
 
 Five who all deal with each other: one crossing cannot be avoided.

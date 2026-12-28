@@ -115,3 +115,12 @@ Approved with them: the third slice, the activity diagrams.
 *Chosen in building, open to correction:* the words of the third ruling,
 `a text at its foot` that says `"the activity" and the branch's ending`;
 and items 18 to 27 of [reference.md §7](reference.md#7-chosen-in-building).
+
+## V8. Every ending of the shop's activity is shown (2026-12-28)
+
+Ruled, as recommended: `shop-activity.vis` shows the three branches that
+stop the activity and have no steps, as well as the one that has.
+
+*Chosen in building, open to correction:* `a text for each branch that has
+no steps`, `beneath the arrow of the branch's step`, saying "if already
+started: the activity stops".

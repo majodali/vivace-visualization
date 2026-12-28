@@ -26,6 +26,10 @@ visualization Who does what, in order
     a text at its foot
       says "the activity" and the branch's ending
 
+  a text for each branch that has no steps
+    beneath the arrow of the branch's step
+    says "if ", the branch's condition, ": the activity ", the branch's ending
+
   must:
     users are left of components
     no text overlaps another
