@@ -59,7 +59,10 @@ let term s =
       | None -> (
           match cut " in the " s with
           | Some (m, p) -> In (without_article m, p)
-          | None -> Name (without_article s)))
+          | None -> (
+              match Option.bind (drop "the " s) (cut "'s ") with
+              | Some (thing, f) -> Of_thing (thing, f)
+              | None -> Name (without_article s))))
 
 (** The terms of a text: after a comma they are run together, and [and] puts a
     space between two. *)
@@ -100,7 +103,16 @@ let property = function
   | "strength" -> Some Strength
   | "outline" -> Some Outline
   | "fill" -> Some Fill
+  | "down" -> Some Down
+  | "shape" | "shape of the top" -> Some Shape
+  | "thickness" -> Some Thickness
   | _ -> None
+
+(** [user is rounded, component is square]. *)
+let for_each s =
+  let parts = List.map (cut " is ") (split ", " s) in
+  if List.mem None parts then None
+  else Some (For_each (List.filter_map Fun.id parts))
 
 (** [inside is full, outside is faint], [that cell is heavy, others are thin],
     [the looked-at cell is filled when found is yes]. *)
@@ -144,6 +156,21 @@ let rec element sink ?(inside : string option) (n : Source.node) :
     | "a row of cells" -> Some (Cell, None, None)
     | "a panel for each step" -> Some (Panel, Some Each_step, None)
     | "the source's elements" -> Some (Source_elements, None, None)
+    | "a column for each participant" ->
+        Some (Column, Some (Each_thing ("participant", false)), None)
+    | "a box for each participant" ->
+        Some (Box, Some (Each_thing ("participant", false)), None)
+    | "an arrow for each step" ->
+        Some (Arrow, Some (Each_thing ("step", false)), None)
+    | "a frame for each branch" ->
+        Some (Frame, Some (Each_thing ("branch", false)), None)
+    | "a frame for each branch that has steps" ->
+        Some (Frame, Some (Each_thing ("branch", true)), None)
+    | "a line for each pair of participants with a step between them" ->
+        Some (Line, Some (Each_thing ("pair", false)), None)
+    | "a text along it" -> Some (Text, None, Some Along)
+    | "a text in its corner" -> Some (Text, None, Some Corner)
+    | "a text at its foot" -> Some (Text, None, Some Foot)
     | _ -> (
         match
           ( drop "a line for each " head,
@@ -204,12 +231,38 @@ let rec element sink ?(inside : string option) (n : Source.node) :
            reads \"with view state as it is at that step\".";
       let each = !each in
       let showings = ref [] and says = ref [] and children = ref [] in
+      let relations = ref [] in
+      let relation (c : Source.node) =
+        match
+          ( shape,
+            c.text,
+            drop "from the column of " c.text,
+            drop "to the column of " c.text )
+        with
+        | Arrow, _, Some f, _ -> Some (From f)
+        | Arrow, _, _, Some f -> Some (To f)
+        | Frame, "around the arrows of the branch's steps", _, _ -> Some Around
+        | Line, "joins their two boxes", _, _ -> Some Joins
+        | _ -> None
+      in
       let inner = match each with Some (Each f) -> Some f | _ -> None in
       List.iter
         (fun (c : Source.node) ->
           let shows = cut " shows " c.text and said = drop "says " c.text in
           if shows <> None || said <> None then leaf sink c;
           match (shows, said) with
+          | None, None when relation c <> None ->
+              leaf sink c;
+              let r = Option.get (relation c) in
+              let sort = function
+                | From _ -> 0
+                | To _ -> 1
+                | Around | Joins -> 2
+              in
+              if List.exists (fun (x, _) -> sort x = sort r) !relations then
+                problem sink c.line "Where the %s goes is given twice."
+                  (shape_name shape);
+              relations := !relations @ [ (r, c.line) ]
           | _, Some t ->
               if !says <> [] then
                 problem sink c.line "What the text says is given twice.";
@@ -234,14 +287,21 @@ let rec element sink ?(inside : string option) (n : Source.node) :
                     | [], _ -> (t, None)
                     | _, None ->
                         problem sink c.line
-                          "Say how %s shows %s, as in \"inside is %s, outside \
-                           is %s\"."
+                          (if property = Shape then
+                             "Say how %s shows %s, as in \"user is %s, \
+                              component is %s\"."
+                           else
+                             "Say how %s shows %s, as in \"inside is %s, \
+                              outside is %s\".")
                           p t
                           (List.nth (levels_of property) 0)
                           (List.nth (levels_of property) 1);
                         (t, None)
                     | known, Some (t, l) -> (
-                        match levels shape l with
+                        match
+                          if property = Shape then for_each l
+                          else levels shape l
+                        with
                         | None ->
                             unread sink c "as levels";
                             (t, None)
@@ -250,6 +310,7 @@ let rec element sink ?(inside : string option) (n : Source.node) :
                               match lv with
                               | Inside (a, b) | That (a, b) -> [ a; b ]
                               | When (_, a, _, _) -> [ a ]
+                              | For_each l -> List.map snd l
                             in
                             List.iter
                               (fun w ->
@@ -288,6 +349,7 @@ let rec element sink ?(inside : string option) (n : Source.node) :
           says = !says;
           title = !title;
           arranged = !arranged;
+          relations = !relations;
           children = !children;
           line = n.line;
         }
@@ -391,6 +453,7 @@ let table sink (n : Source.node) =
           records;
           values = [];
           items = None;
+          things = [];
         }
   | Some _, [] :: _ -> None
 
@@ -457,6 +520,7 @@ let subject sink (kids : Source.node list) =
                                vs;
                            values = [];
                            items = Some item;
+                           things = [];
                          })
                 | _ ->
                     problem sink n.line
@@ -471,7 +535,16 @@ let subject sink (kids : Source.node list) =
   match tables with
   | t :: rest -> { t with values } :: rest
   | [] when values <> [] ->
-      [ { table = ""; fields = []; records = []; values; items = None } ]
+      [
+        {
+          table = "";
+          fields = [];
+          records = [];
+          values;
+          items = None;
+          things = [];
+        };
+      ]
   | [] -> []
 
 let state_decl sink (s : Source.node) =
@@ -624,6 +697,7 @@ let blank kind name file line : t =
     kept = [];
     left_out = [];
     must = [];
+    should = [];
     parts = [];
     additions = [];
     shared = [];
@@ -749,17 +823,17 @@ let read sink kind name (n : Source.node) : t =
                   kids
               in
               d := { !d with left_out }
-          | "must", "", kids ->
+          | ("must" | "should"), "", kids ->
+              let rules =
+                List.map
+                  (fun (x : Source.node) ->
+                    leaf sink x;
+                    (x.text, x.line))
+                  kids
+              in
               d :=
-                {
-                  !d with
-                  must =
-                    List.map
-                      (fun (x : Source.node) ->
-                        leaf sink x;
-                        (x.text, x.line))
-                      kids;
-                }
+                if k = "must" then { !d with must = rules }
+                else { !d with should = rules }
           | "steps", "", kids -> d := { !d with steps = each step kids }
           | "viewer can", r, [] when r <> "" ->
               d := { !d with controls = Some (split ", " r, c.line) }
@@ -791,6 +865,14 @@ let read sink kind name (n : Source.node) : t =
                   !d with
                   subject = That_of (Option.get (drop "that of " r), c.line);
                 }
+          | "subject", r, []
+            when Option.bind (drop "activity " r) (cut ", of system ") <> None
+            ->
+              let a, s =
+                Option.get
+                  (Option.bind (drop "activity " r) (cut ", of system "))
+              in
+              d := { !d with subject = Activity (a, s, c.line) }
           | "emphasis", "", kids ->
               d := { !d with emphasis = each emphasis kids }
           | "guides", "", kids ->

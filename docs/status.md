@@ -1,6 +1,6 @@
 # Status and next steps
 
-Where the project stands on 2026-12-24, and what a new session needs in
+Where the project stands on 2026-12-28, and what a new session needs in
 order to carry on. Read this first, then the documents it points to.
 
 ## 1. What this is
@@ -24,7 +24,7 @@ The maintainer's purposes, in order (see [charter.md](charter.md)):
 
 The approach is specification and examples first, trials with agents as
 readers and drawers, then a prototype in OCaml that works for the
-examples. Two slices of the prototype are built.
+examples. Three slices of the prototype are built.
 
 ## 2. How the maintainer works
 
@@ -51,10 +51,10 @@ examples. Two slices of the prototype are built.
 | File | Holds |
 |---|---|
 | [charter.md](charter.md) | Purpose, scope, requirements R1 to R12, approach |
-| [decisions.md](decisions.md) | Rulings V1 to V6 |
+| [decisions.md](decisions.md) | Rulings V1 to V7 |
 | [model.md](model.md) | The core model, its rules (§3.1), the three forms of intent (§4), open questions (§5), patterns tracked (§6), layers proposed (§7) |
 | [reference.md](reference.md) | Exactly what the prototype reads and checks, the commands, choices made in building (§7), what is not built (§8) |
-| [findings.md](findings.md) | What building taught, B1 to B8 |
+| [findings.md](findings.md) | What building taught, B1 to B11 |
 | [../examples/](../examples/README.md) | Seven example descriptions (`.vis`) |
 | [../trials/](../trials/) | Three trials with agents: `reading-1`, `drawing-1`, `intent-1`; each has `task.md`, `results.md` and the raw reports |
 
@@ -109,9 +109,11 @@ A pipeline, each step in its own file under `lib/`:
 | Outline | `source.ml` (from Vivace) | Lines and what is indented under them |
 | Words | `words.ml` | Cutting lines into words, quotes kept whole |
 | Model | `model.ml`, `reader.ml` | Templates, visualizations, transformations |
+| Subject elsewhere | `system.ml` | One activity of a Vivace system, as things with fields |
 | Library | `library.ml` | Descriptions in the file and in the `.vis` files beside it, read when named |
 | Scene | `scene.ml` | Every mark and the values it shows, for one view state. No positions, no colours |
 | Check | `check.ml` | Problems, remarks, what the tool chose, expectations, refusals |
+| Layout | `layout.ml` | For a diagram, places that meet its rules, and what they break |
 | Drawing | `svg.ml` | Positions, colours, SVG |
 | Command | `bin/main.ml` | `vis check`, `vis draw` |
 
@@ -145,15 +147,15 @@ Cram tests in `test/`: `overview.t` and `steps.t` check the examples
 and the words of their drawings. `broken.t` and the end of `steps.t`
 break an example in one way each, with `sed` on a copy, and show what
 is reported. `strict.t` puts in what would have no effect, and shows that
-it is not passed over. Cram runs under `sh`, so there is no `<( )`. After a change,
+it is not passed over. `diagrams.t` is for the activity diagrams. Cram runs under `sh`, so there is no `<( )`. After a change,
 `dune test --auto-promote` and read the whole diff before accepting it.
 
 ### What it reads
 
-Four of the seven examples: Repairs by quarter, Shop overview, How binary
-search works, and Steps to strip with Binary search, printed. All four
-are sound, and every expectation in them comes out as written. The other
-three report the lines they cannot read.
+Five of the seven examples: Repairs by quarter, Shop overview, How binary
+search works, Steps to strip with Binary search, printed, and Shop activity.
+All five are sound, and every expectation in them comes out as written. The
+other two report the lines they cannot read.
 [reference.md](reference.md) is the exact statement of what is read.
 Keep it exact when extending.
 
@@ -161,51 +163,37 @@ Keep it exact when extending.
 
 Ask before building on any of these.
 
-1. **A transformation must account for each aspect of what it takes**
-   (kept, left out with a reason, or made into something). Built and
-   checked, but it is a rule, so it needs a ruling (reference §7, item 15).
-   Recommended: make it one.
-2. **B5.** View state carries over between steps (V4), so in Binary
-   search the cell last looked at keeps its heavy outline after it is
-   dropped. Should the example say `looked at: none` there, or should a
-   look end with its step?
-3. **Layers** ([model.md §7](model.md#7-proposed-layers)). The
+1. **Layers** ([model.md §7](model.md#7-proposed-layers)). The
    maintainer suggested that visualization has layers: explicit layout
    and representation at one level, inferred relationships at the next.
    A first cut is written up as a proposal. Open: whether inferred
    relations are one layer or several, whether interaction is a layer
    or cuts across the others, and whether checks and rules should be
    tagged by layer.
-4. **B6.** Should a narration count as a label, so that no key is added
+2. **B6.** Should a narration count as a label, so that no key is added
    beside it?
-5. Proposals from the first reading trial that were never put: M2, M5,
+3. Proposals from the first reading trial that were never put: M2, M5,
    M6, M8, M9 ([trials/reading-1/results.md](../trials/reading-1/results.md)
    §3). The prototype assumes M5 (presses in `expect:` follow on from
    each other) and M6 (`guides: colour: none` means no key).
-6. Reference §7, items 1 to 19: choices made in building, open to
+4. Reference §7, items 1 to 27: choices made in building, open to
    correction.
-7. From the drawing trial: both drawings of the activity diagrams
-   misled, because `shop-activity.vis` never says that a known customer
-   ends the activity (`stops`). The example has not been changed.
+5. Three branches of the shop's activity stop it and have no steps, so no
+   frame shows them. The tool remarks on it (B11). Should the example show
+   them?
 
 ## 6. Next steps
 
 Recommended order. Propose each to the maintainer before starting it.
 
-1. **Activity diagrams** (`shop-activity.vis`). Two diagrams of one
-   subject, taken from another model (Vivace's shop system), arranged
-   by relations under `must:` and `should:`. This is the test of
-   finding B3: can checks such as "no box overlaps another" do without
-   positions, or must the scene get them? It also needs a reader for a
-   subject in another model. First settle question 7 above.
-2. **The booking form** (`book-a-repair.vis`). Controls, view state,
+1. **The booking form** (`book-a-repair.vis`). Controls, view state,
    asking for an operation, and V4's rule that a form covers every ending
    of its operation.
-3. **The infographic** (`repair-hour.vis`). Authored content, one mark
+2. **The infographic** (`repair-hour.vis`). Authored content, one mark
    per unit, emphasis.
-4. Check `reader can:`, which is read but not checked. Widen what
+3. Check `reader can:`, which is read but not checked. Widen what
    `message:` can check beyond "in WHEN, A passes B".
-5. Trials with people, not only agents, when the notation settles. The
+4. Trials with people, not only agents, when the notation settles. The
    agent trials could not tell how efficient the language is for people,
    which is the main purpose.
 
@@ -228,3 +216,5 @@ standards (V2), and presses inside a drawing (now simulated with
    suggested layers, written up as a proposal in model.md §7.
 7. Moved to cloud sessions. A review found lines passed over and called
    sound; closed (B8).
+8. Third slice: the activity diagrams, after three rulings (V7). Places are
+   found by a layout and checked, apart from the scene (B9).

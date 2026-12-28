@@ -10,6 +10,8 @@ type mark = {
   record : record;  (** for a point *)
   shows : (property * string * value) list;  (** with the field shown *)
   text : string;
+  ends : (string * string) option;
+      (** for an arrow or a line that joins: what it goes from and to *)
   place : place option;
   title : bool;
   weight : weight;
@@ -52,7 +54,18 @@ type env = {
   mutable uses : string list;
   step : (int * string * (string * string * int) list) option;
       (** its number, name, and values of its own *)
+  thing : string option;  (** the kind of thing the mark is for *)
 }
+
+(** The same names, among the fields of one kind of thing. What is used there is
+    noted as that thing's. *)
+let among env thing (t : table) f =
+  let inner = { env with table = t; uses = []; thing = Some thing } in
+  let r = f inner in
+  env.uses <-
+    List.map (fun u -> Printf.sprintf "the %s's %s" thing u) inner.uses
+    @ env.uses;
+  r
 
 let field_of (t : table) name =
   List.find_opt (fun (f : field) -> f.name = name) t.fields
@@ -155,6 +168,22 @@ let rec value sink env line ~what records term : field * value =
           Reader.problem sink line "%s is a range, and one value is needed." n;
           raise Told
       | Absent -> raise Told)
+  | Of_step (v, _) when env.thing = Some "step" ->
+      if env.step <> None then begin
+        Reader.problem sink line
+          "\"the step's %s\" could be the activity's step or the step being \
+           viewed. This version cannot tell them apart."
+          v;
+        raise Told
+      end;
+      value sink env line ~what records (Name v)
+  | Of_thing (thing, f) ->
+      if env.thing <> Some thing then begin
+        Reader.problem sink line "There is no %s here for \"the %s's %s\"."
+          thing thing f;
+        raise Told
+      end;
+      value sink env line ~what records (Name f)
   | Of_step (v, carried) -> (
       match env.step with
       | None ->
@@ -221,6 +250,7 @@ and shown sink env ~what records (s : showing) =
           | Field f | Value (f, _) | Unset f | Span (f, _, _) -> Some f
           | Absent -> raise Told)
       | In (m, _) | Sum (m, _) -> Some (field sink env s.at m)
+      | Of_thing (_, n) -> field_of env.table n
       | Literal _ | Of_step _ -> None
     in
     let refuse needs f =
@@ -230,13 +260,13 @@ and shown sink env ~what records (s : showing) =
       raise Told
     in
     (match (s.property, f) with
-    | (Up | Length), Some { number = true; _ } -> ()
-    | (Up | Length), f -> refuse "a number" f
+    | (Up | Length | Down | Thickness), Some { number = true; _ } -> ()
+    | (Up | Length | Down | Thickness), f -> refuse "a number" f
     | Across, Some { ordered = true; number = false; _ } -> ()
     | Across, f -> refuse "words that have an order" f
     | Colour, Some { number = false; _ } -> ()
     | Colour, f -> refuse "one of a list of words" f
-    | (Strength | Outline | Fill), _ ->
+    | (Strength | Outline | Fill | Shape), _ ->
         Reader.problem sink s.at "Say how %s shows it, in levels."
           (property_name s.property);
         raise Told);
@@ -252,6 +282,31 @@ and shown sink env ~what records (s : showing) =
         raise Told
     | _ -> ());
     Some (s.property, f.name, v)
+  with Told -> None
+
+(** The level a property shows for one of a list of words, where each word is
+    given one. *)
+let level_for sink env ~what records (s : showing) given =
+  try
+    let f, v = value sink env s.at ~what records s.term in
+    let p = property_name s.property in
+    if f.number then begin
+      Reader.problem sink s.at "%s shows one of a list of words, and %s." p
+        (describe f);
+      raise Told
+    end;
+    List.iter
+      (fun (w, _) ->
+        if not (List.mem w f.words) then
+          Reader.problem sink s.at "%s, and \"%s\" is none of these."
+            (describe f) w)
+      given;
+    match v with
+    | Word w when List.mem_assoc w given ->
+        Some (s.property, f.name, Word (List.assoc w given))
+    | v ->
+        Reader.problem sink s.at "Say what %s is for %s." p (show v);
+        raise Told
   with Told -> None
 
 let rank (f : field) v =
@@ -295,6 +350,7 @@ let level sink env (record : record) (s : showing) lv =
     in
     let w =
       match lv with
+      | For_each _ -> raise Told
       | Inside (a, b) -> (
           match resolve sink env s.at state with
           | Span (f, lo, hi) -> (
@@ -328,6 +384,7 @@ let rec marks sink env ~added ~what ~key records (e : element) : mark list =
       List.filter_map
         (fun (s : showing) ->
           match s.levels with
+          | Some (For_each given) -> level_for sink env ~what records s given
           | Some lv -> level sink env record s lv
           | None -> shown sink env ~what records s)
         e.showings
@@ -340,8 +397,27 @@ let rec marks sink env ~added ~what ~key records (e : element) : mark list =
              e.says)
       with Told -> ""
     in
+    let ends =
+      let named line f =
+        try Some (show (snd (value sink env line ~what records (Name f))))
+        with Told -> None
+      in
+      let find g = List.find_map g e.relations in
+      match
+        ( find (function From f, l -> named l f | _ -> None),
+          find (function To f, l -> named l f | _ -> None),
+          match records with
+          | [ r ] when List.mem_assoc Joins e.relations ->
+              (get r "@one", get r "@other")
+          | _ -> (None, None) )
+      with
+      | Some a, Some b, _ -> Some (a, b)
+      | _, _, (Some a, Some b) -> Some (show a, show b)
+      | _ -> None
+    in
     {
       shape = e.shape;
+      ends;
       key;
       record;
       shows;
@@ -384,72 +460,141 @@ let rec marks sink env ~added ~what ~key records (e : element) : mark list =
         "A panel and the source's elements belong in a transformation.";
       raise Told
     end;
-    let items =
-      match e.each with
-      | None -> [ (what, key, records, []) ]
-      | Some Each_step ->
-          Reader.problem sink e.line
-            "\"for each step\" belongs in a transformation.";
-          raise Told
-      | Some (Each_item name) -> (
-          match env.table.items with
-          | Some i when i = name ->
-              use env "position";
-              List.filter_map
-                (fun r ->
-                  Option.map
-                    (fun v ->
-                      use env i;
-                      (show v, Some (i, v), [ r ], r))
-                    (get r i))
-                records
-          | Some i ->
-              Reader.problem sink e.line "Each item of %s is a %s, not a %s."
-                env.table.table i name;
-              raise Told
-          | None ->
-              Reader.problem sink e.line
-                "\"one for each %s\" is for a list, and the subject is a table."
-                name;
-              raise Told)
-      | Some (Each name) ->
-          let f = field sink env e.line name in
-          if f.number then begin
+    match e.each with
+    | Some (Each_thing (thing, _)) when env.thing = None -> (
+        match List.assoc_opt thing env.table.things with
+        | None ->
             Reader.problem sink e.line
-              "\"for each\" is for a field of words, and %s." (describe f);
+              "\"for each %s\" is for an activity of a system, and the subject \
+               is not one."
+              thing;
             raise Told
-          end;
-          List.filter_map
-            (fun w ->
-              match
-                List.filter (fun r -> get r f.name = Some (Word w)) records
-              with
-              | [] -> None
-              | rs -> Some (w, Some (f.name, Word w), rs, []))
-            f.words
-      | Some Each_record ->
-          List.map
-            (fun r ->
-              let what =
-                Words.list
-                  (List.filter_map
-                     (function _, Word w -> Some w | _, Number _ -> None)
-                     r)
-              in
-              (what, key, [ r ], r))
-            records
-    in
-    List.map
-      (fun (what, key, records, record) -> mark ~record ~what ~key records)
-      (in_order items)
+        | Some t -> among env thing t (fun env -> of_things sink env ~added e))
+    | _ ->
+        let items =
+          match e.each with
+          | Some (Each_thing (thing, _)) ->
+              Reader.problem sink e.line
+                "\"for each %s\" cannot be read inside another mark by this \
+                 version."
+                thing;
+              raise Told
+          | None -> [ (what, key, records, []) ]
+          | Some Each_step ->
+              Reader.problem sink e.line
+                "\"for each step\" belongs in a transformation.";
+              raise Told
+          | Some (Each_item name) -> (
+              match env.table.items with
+              | Some i when i = name ->
+                  use env "position";
+                  List.filter_map
+                    (fun r ->
+                      Option.map
+                        (fun v ->
+                          use env i;
+                          (show v, Some (i, v), [ r ], r))
+                        (get r i))
+                    records
+              | Some i ->
+                  Reader.problem sink e.line
+                    "Each item of %s is a %s, not a %s." env.table.table i name;
+                  raise Told
+              | None ->
+                  Reader.problem sink e.line
+                    "\"one for each %s\" is for a list, and the subject is a \
+                     table."
+                    name;
+                  raise Told)
+          | Some (Each name) ->
+              let f = field sink env e.line name in
+              if f.number then begin
+                Reader.problem sink e.line
+                  "\"for each\" is for a field of words, and %s." (describe f);
+                raise Told
+              end;
+              List.filter_map
+                (fun w ->
+                  match
+                    List.filter (fun r -> get r f.name = Some (Word w)) records
+                  with
+                  | [] -> None
+                  | rs -> Some (w, Some (f.name, Word w), rs, []))
+                f.words
+          | Some Each_record ->
+              List.map
+                (fun r ->
+                  let what =
+                    Words.list
+                      (List.filter_map
+                         (function _, Word w -> Some w | _, Number _ -> None)
+                         r)
+                  in
+                  (what, key, [ r ], r))
+                records
+        in
+        List.map
+          (fun (what, key, records, record) -> mark ~record ~what ~key records)
+          (in_order items)
   with Told -> []
+
+(** A mark for each thing of one kind, which [env] is among. *)
+and of_things sink env ~added (e : element) : mark list =
+  let thing = Option.get env.thing in
+  let number r f =
+    match get r f with Some (Number n) -> int_of_float n | _ -> 0
+  in
+  let has_steps r = number r "@last" >= number r "@first" in
+  List.concat_map
+    (fun r ->
+      let name =
+        match (thing, get r "@one", get r "@other") with
+        | "pair", Some a, Some b -> show a ^ " and " ^ show b
+        | _ ->
+            let f =
+              match thing with
+              | "participant" -> "name"
+              | "step" -> "words"
+              | _ -> "condition"
+            in
+            Option.fold ~none:"" ~some:show (get r f)
+      in
+      match e.each with
+      | Some (Each_thing (_, true)) when not (has_steps r) -> []
+      | _ ->
+          if thing = "branch" && not (has_steps r) then begin
+            Reader.problem sink e.line
+              "The branch \"%s\" has no steps to go around. Say \"for each \
+               branch that has steps\"."
+              name;
+            []
+          end
+          else
+            marks sink env ~added ~what:name
+              ~key:(Some (thing, Word name))
+              [ r ] { e with each = None }
+            |> List.map (fun m -> { m with record = r }))
+    env.table.records
 
 (** One guide for each property shown: a label that says the same term does the
     work of a key or an axis. *)
 let rec guides env out (es : element list) =
   List.concat_map
     (fun (e : element) ->
-      let said = List.concat_map (fun (c : element) -> c.says) e.children in
+      let env =
+        match e.each with
+        | Some (Each_thing (thing, _)) -> (
+            match List.assoc_opt thing env.table.things with
+            | Some t -> { env with table = t; thing = Some thing }
+            | None -> env)
+        | _ -> env
+      in
+      let said =
+        List.concat_map (fun (c : element) -> c.says) e.children
+        |> List.map (function
+          | (Of_thing (_, f) | Of_step (f, _)) when env.thing <> None -> Name f
+          | t -> t)
+      in
       List.filter_map
         (fun (s : showing) ->
           let field =
@@ -467,6 +612,7 @@ let rec guides env out (es : element list) =
                     Option.map
                       (fun (f : field) -> f.name)
                       (field_of env.table n))
+            | Of_thing (_, f) -> Some f
             | Literal _ | Of_step _ -> None
           in
           Option.map
@@ -571,6 +717,45 @@ let find ctx (from : string) line kind name : t =
                 (Words.list (List.map (fun (e : Library.entry) -> e.file) l)));
       raise Told
 
+(** The subject that is an activity of a system in a file beside this one. *)
+let activity ctx (d : t) name system line : table =
+  let say fmt =
+    Printf.ksprintf
+      (fun m ->
+        in_file ctx d.file (fun s -> Reader.problem s line "%s" m);
+        raise Told)
+      fmt
+  in
+  match
+    List.filter
+      (fun (s : Library.system) -> s.system = system)
+      ctx.library.systems
+  with
+  | [ s ] -> (
+      match
+        List.filter
+          (fun (n : Source.node) -> n.text = "activity " ^ name)
+          s.nodes
+      with
+      | [ n ] -> in_file ctx s.from (fun sink -> System.read sink s.nodes n)
+      | [] -> say "The system \"%s\" has no activity \"%s\"." system name
+      | _ -> say "The system \"%s\" has two activities \"%s\"." system name)
+  | [] ->
+      say "No system is called \"%s\" in the files beside this one.%s" system
+        (match
+           List.filter
+             (fun (f, _) -> Filename.check_suffix f ".system")
+             ctx.library.unread
+         with
+        | [] -> ""
+        | l ->
+            " These could not be read: "
+            ^ Words.list (List.map (fun (f, m) -> f ^ " (" ^ m ^ ")") l)
+            ^ ".")
+  | l ->
+      say "\"%s\" is the name of more than one system, in %s." system
+        (Words.list (List.map (fun (s : Library.system) -> s.from) l))
+
 let rec subject ctx seen (d : t) : table =
   let say line fmt =
     Printf.ksprintf
@@ -594,6 +779,7 @@ let rec subject ctx seen (d : t) : table =
       | No_subject ->
           say d.line "\"%s\" has no subject." d.name;
           raise Told
+      | Activity (a, system, line) -> activity ctx d a system line
       | That_of (name, line) ->
           if List.mem name (d.name :: seen) then begin
             say line "The subject of \"%s\" comes round to itself." d.name;
@@ -801,7 +987,13 @@ let rec parts ctx seen (d : t) (names : (string * binding) list) (state : state)
       let t = subject ctx [] d in
       let names = names @ state.held in
       let env names =
-        { names; table = t; uses = []; step = step_env d state.step }
+        {
+          names;
+          table = t;
+          uses = [];
+          step = step_env d state.step;
+          thing = None;
+        }
       in
       let simple () =
         let own_env = env names in
@@ -1017,6 +1209,7 @@ and made ctx seen (d : t) src by line : part list =
           names = [];
           table = t;
           uses = [];
+          thing = None;
           step =
             Some
               ( k,

@@ -19,6 +19,8 @@ type table = {
   records : record list;
   values : (string * value) list;  (** single values, as [target: 23] *)
   items : string option;  (** for a list, the field that holds each item *)
+  things : (string * table) list;
+      (** for a subject in another model: each kind of thing in it, by name *)
 }
 
 (** What a property shows, a text says, or an order goes by. *)
@@ -30,11 +32,26 @@ type term =
   | Of_step of string * bool
       (** [the step's narration]; [true] when [the step's] is carried over from
           the term before, as in [the step's number and name] *)
+  | Of_thing of string * string
+      (** [the participant's name]: of what the mark is for *)
 
-type property = Across | Up | Length | Colour | Strength | Outline | Fill
+type property =
+  | Across
+  | Up
+  | Length
+  | Colour
+  | Strength
+  | Outline
+  | Fill
+  | Down
+  | Shape
+  | Thickness
 
-(** How a property shows a view state, in words, on each mark. *)
+(** How a property shows a view state, or one of a list of words, on each mark.
+*)
 type levels =
+  | For_each of (string * string) list
+      (** [user is rounded, component is square] *)
   | Inside of string * string  (** [inside is full, outside is faint] *)
   | That of string * string  (** [that cell is heavy, others are thin] *)
   | When of string * string * string * string
@@ -50,6 +67,17 @@ type shape =
   | Cell
   | Panel
   | Source_elements
+  | Column
+  | Arrow
+  | Frame
+  | Box
+
+(** Where a mark goes, by other marks. *)
+type relation =
+  | From of string  (** [from the column of who acts]: a field naming it *)
+  | To of string
+  | Around  (** [around the arrows of the branch's steps] *)
+  | Joins  (** [joins their two boxes] *)
 
 type showing = {
   property : property;
@@ -59,8 +87,24 @@ type showing = {
   at : int;
 }
 
-type each = Each of string | Each_record | Each_item of string | Each_step
-type place = Last_point | Beside | Top | Above | Below | Within
+type each =
+  | Each of string
+  | Each_record
+  | Each_item of string
+  | Each_step
+  | Each_thing of string * bool
+      (** of a subject in another model; [true] for [that has steps] *)
+
+type place =
+  | Last_point
+  | Beside
+  | Top
+  | Above
+  | Below
+  | Within
+  | Along
+  | Corner
+  | Foot
 
 type element = {
   shape : shape;
@@ -71,6 +115,7 @@ type element = {
   place : place option;
   title : bool;
   arranged : string list;  (** [left to right], [wrapping] *)
+  relations : (relation * int) list;
   children : element list;
   line : int;
 }
@@ -84,7 +129,13 @@ type accepts =
 
 type weight = Strong | Plain | Quiet
 type argument = { name : string; given : string; at : int }
-type subject = Own of table list | That_of of string * int | No_subject
+
+type subject =
+  | Own of table list
+  | That_of of string * int
+  | Activity of string * string * int
+      (** [activity NAME, of system NAME], in a .system file beside this one *)
+  | No_subject
 
 type response = {
   pressed : shape;
@@ -146,6 +197,7 @@ type t = {
   kept : (string * int) list;
   left_out : (string * string * int) list;  (** what, and because *)
   must : (string * int) list;
+  should : (string * int) list;
   parts : (string * string * argument list * int) list;
   additions : addition list;
   shared : (string * string list * int) list;
@@ -162,13 +214,17 @@ let property_name = function
   | Strength -> "strength"
   | Outline -> "outline"
   | Fill -> "fill"
+  | Down -> "down"
+  | Shape -> "shape"
+  | Thickness -> "thickness"
 
 (** The levels a property can show, in words. *)
 let levels_of = function
   | Strength -> [ "full"; "faint" ]
   | Outline -> [ "heavy"; "thin" ]
   | Fill -> [ "filled"; "empty" ]
-  | Across | Up | Length | Colour -> []
+  | Shape -> [ "rounded"; "square" ]
+  | Across | Up | Length | Colour | Down | Thickness -> []
 
 let shape_name = function
   | Line -> "line"
@@ -179,10 +235,19 @@ let shape_name = function
   | Cell -> "cell"
   | Panel -> "panel"
   | Source_elements -> "source's elements"
+  | Column -> "column"
+  | Arrow -> "arrow"
+  | Frame -> "frame"
+  | Box -> "box"
 
-let shapes = [ Line; Point; Bar; Text; Upright_line; Cell; Panel ]
+let shapes =
+  [
+    Line; Point; Bar; Text; Upright_line; Cell; Panel; Column; Arrow; Frame; Box;
+  ]
+
 let shape_named s = List.find_opt (fun x -> shape_name x = s) shapes
-let shapes_named s = List.find_opt (fun x -> shape_name x ^ "s" = s) shapes
+let plural_name = function Box -> "boxes" | s -> shape_name s ^ "s"
+let shapes_named s = List.find_opt (fun x -> plural_name x = s) shapes
 
 let show = function
   | Word w -> w

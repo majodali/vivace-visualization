@@ -75,6 +75,8 @@ let message (t : table) m : (unit, string) result option =
           | _ -> None)
       | _ -> None)
 
+let plural n one = Printf.sprintf "%d %s%s" n one (if n = 1 then "" else "s")
+
 let push (ctx : context) p =
   if not (List.mem p ctx.sink.problems) then
     ctx.sink.problems <- ctx.sink.problems @ [ p ]
@@ -448,6 +450,27 @@ let expectations ctx (d : t) =
                  (List.length
                     (List.concat_map (fun p -> of_shape s p.marks) ps)))
               v
+        | _, Some ("frames", v), _
+          when Option.bind (Words.cut ", around " v) (fun (_, a) ->
+                   Words.drop_end
+                     (if a = "1 arrow" then " arrow" else " arrows")
+                     a)
+               <> None ->
+            let frames = List.concat_map (fun p -> of_shape Frame p.marks) ps in
+            let number f m =
+              match get m.record f with
+              | Some (Number n) -> int_of_float n
+              | _ -> 0
+            in
+            let around =
+              List.fold_left
+                (fun n m -> n + number "@last" m - number "@first" m + 1)
+                0 frames
+            in
+            same "frames"
+              (Printf.sprintf "%d, around %s" (List.length frames)
+                 (plural around "arrow"))
+              v
         | _ when t = "the message holds" -> (
             match d.message with
             | None -> Error "There is no message to hold."
@@ -529,7 +552,7 @@ let unsaid (ps : part list) =
               (fun m ->
                 match m.key with
                 | Some (f, v)
-                  when (m.shape = Line || m.shape = Bar)
+                  when ((m.shape = Line && m.ends = None) || m.shape = Bar)
                        && (not (List.exists (fun (_, g, _) -> g = f) m.shows))
                        && not
                             (List.exists
@@ -591,12 +614,25 @@ let chosen (d : t) (ps : part list) =
         Some
           (Printf.sprintf "no scale for %s: the labels say %s"
              (property_name g.property) g.field)
+    | Shape, Drawn ->
+        Some (Printf.sprintf "a key to the shapes, for %s" g.field)
+    | Thickness, Drawn ->
+        Some (Printf.sprintf "a key to the thickness, for %s" g.field)
+    | Down, Drawn ->
+        Some
+          (Printf.sprintf "a line beneath, saying that down is the %s" g.field)
+    | (Shape | Thickness | Down), Labelled ->
+        Some
+          (Printf.sprintf "no key for %s: the labels say %s"
+             (property_name g.property) g.field)
     | (Strength | Outline | Fill), _ | _, Left_out -> None
   in
   let keyed =
     List.concat_map
       (fun (p : part) ->
-        List.filter (fun g -> g.levels <> None && g.by = Drawn) p.guides)
+        List.filter
+          (fun g -> g.levels <> None && g.by = Drawn && g.property <> Shape)
+          p.guides)
       ps
   in
   let key =
@@ -728,8 +764,7 @@ let template ctx (d : t) =
         (Words.list known)
   in
   let term line = function
-    | Literal _ -> ()
-    | Of_step _ -> ()
+    | Literal _ | Of_step _ | Of_thing _ -> ()
     | Name n | Sum (n, None) -> name line n
     | In (a, b) | Sum (a, Some b) ->
         name line a;
@@ -743,8 +778,6 @@ let template ctx (d : t) =
     List.iter go e.children
   in
   List.iter go d.elements
-
-let plural n one = Printf.sprintf "%d %s%s" n one (if n = 1 then "" else "s")
 
 (** Steps, and how the viewer goes from one to the next. *)
 let stepping ctx (d : t) =
@@ -874,7 +907,8 @@ let musts ctx (d : t) (ps : part list) =
         match find ctx d.file line Transformation by with
         | tr -> (tr.must, Some tr)
         | exception Told -> ([], None))
-    | None -> (d.must, None)
+    (* Its own rules, of a diagram, are read in [arranged]. *)
+    | None -> ([], None)
   in
   List.iter
     (fun (m, l) ->
@@ -890,9 +924,7 @@ let musts ctx (d : t) (ps : part list) =
                      have the same layout. [rule at %s, line %d]"
                     (i + 2) file l)
               rest
-        | [] -> ()
-      else if by = None then
-        say ctx d.file l "\"%s\" cannot be read as a rule by this version." m)
+        | [] -> ())
     rules
 
 (** What each part draws, as the elements that say it, each with its file. *)
@@ -999,6 +1031,160 @@ let unsaid_steps ctx (d : t) =
             else Some (Printf.sprintf "Nothing says the step's %s." k))
         |> distinct
 
+(** The rules of a diagram that this version reads, for the layout. *)
+let rules (d : t) =
+  let read l = List.filter_map (fun (s, _) -> Layout.rule s) l in
+  { Layout.must = read d.must; should = read d.should }
+
+(** What [must:] and [should:] ask of a diagram. The places found are tried
+    against each: one required and not met stops the drawing, and one wanted and
+    not met is remarked on. *)
+let arranged ctx (d : t) (views : part list list) : string list =
+  let diagrams = List.exists (List.exists Layout.is_diagram) views in
+  let first = match views with (p :: _) :: _ -> Some p | _ -> None in
+  let read required (s, line) =
+    match (Layout.rule s, first) with
+    | Some r, Some p when diagrams && Layout.applies p r ->
+        if required && Layout.by_degree r then begin
+          say ctx d.file line
+            "\"%s\" is a matter of more and less. It can be wanted, under \
+             \"should:\", and not required."
+            s;
+          None
+        end
+        else Some (s, r, line)
+    | Some _, _ when diagrams ->
+        say ctx d.file line "\"%s\" speaks of what this diagram does not have."
+          s;
+        None
+    (* Without marks there is nothing to say it of, and why is said already. *)
+    | Some _, None -> None
+    | _ ->
+        say ctx d.file line "\"%s\" cannot be read as a rule by this version." s;
+        None
+  in
+  let must = List.filter_map (read true) d.must in
+  let should = List.filter_map (read false) d.should in
+  if (not diagrams) || ctx.sink.problems <> [] then []
+  else if List.exists (fun ps -> List.length ps > 1) views then begin
+    say ctx d.file d.line
+      "This version cannot draw a diagram beside another visualization.";
+    []
+  end
+  else
+    List.concat_map
+      (fun ps ->
+        match Layout.make (rules d) (List.hd ps) with
+        | exception Layout.Cannot what ->
+            say ctx d.file d.line "This version cannot draw %s." what;
+            []
+        | l ->
+            List.iter
+              (fun (s, r, line) ->
+                match Layout.broken l r with
+                | [] -> ()
+                | b :: _ ->
+                    say ctx d.file line
+                      "This version cannot draw it so that %s: %s." s b)
+              must;
+            List.concat_map
+              (fun (s, r, line) ->
+                match Layout.broken l r with
+                | [] -> []
+                | b :: more ->
+                    [
+                      Printf.sprintf
+                        "Wanted, and not met%s: %s. For one, %s.%s [line %d]"
+                        (if Layout.by_degree r then " in full" else "")
+                        s b
+                        (match List.length more with
+                        | 0 -> ""
+                        | 1 -> " There is 1 more."
+                        | n -> Printf.sprintf " There are %d more." n)
+                        line;
+                    ])
+              should)
+      views
+    |> distinct
+
+(** The places the layout settled, for what the tool chose. *)
+let places (d : t) (ps : part list) =
+  match ps with
+  | [ p ] when Layout.is_diagram p -> (
+      match Layout.make (rules d) p with
+      | exception Layout.Cannot _ -> []
+      | { columns = _ :: _ as c; crossed; _ } ->
+          [
+            Printf.sprintf "the columns from the left: %s; arrows pass over %s"
+              (Words.list (List.map fst c))
+              (plural crossed "column");
+          ]
+      | _ -> [ "where each box goes" ])
+  | _ -> []
+
+(** What a subject in another model has that nothing here shows: whole kinds of
+    thing, some of a kind, and what is said of each. *)
+let unsaid_things (ps : part list) =
+  List.concat_map
+    (fun (p : part) ->
+      let marks = every (fun _ -> true) p.marks in
+      let joined =
+        List.exists (fun m -> m.ends <> None && m.shape = Line) marks
+      in
+      List.concat_map
+        (fun (thing, (t : table)) ->
+          let of_thing m =
+            match m.key with Some (k, _) -> k = thing | _ -> false
+          in
+          let here = List.filter of_thing marks in
+          if thing = "pair" || t.records = [] then []
+          else if here = [] then
+            [
+              (if thing = "step" && joined then
+                 "Of the steps, only how many are between two participants is \
+                  shown."
+               else
+                 Printf.sprintf "Nothing shows the %s."
+                   (if thing = "branch" then "branches" else thing ^ "s"));
+            ]
+          else
+            let name r =
+              match
+                get r (if thing = "branch" then "condition" else "name")
+              with
+              | Some v -> show v
+              | None -> ""
+            in
+            (match
+               List.filter
+                 (fun r -> not (List.exists (fun m -> m.record = r) here))
+                 t.records
+             with
+              | [] -> []
+              | l ->
+                  [
+                    Printf.sprintf "Nothing shows %s: %s."
+                      (match (thing, List.length l) with
+                      | "branch", 1 -> "this branch"
+                      | "branch", _ -> "these branches"
+                      | _, 1 -> "this " ^ thing
+                      | _ -> "these " ^ thing ^ "s")
+                      (Words.list (List.map name l));
+                  ])
+            @ List.filter_map
+                (fun (f : field) ->
+                  let u = Printf.sprintf "the %s's %s" thing f.name in
+                  if
+                    List.mem u p.used
+                    || not
+                         (List.exists (fun r -> get r f.name <> None) t.records)
+                  then None
+                  else Some (Printf.sprintf "Nothing shows %s." u))
+                t.fields)
+        p.table.things)
+    ps
+  |> distinct
+
 let run (library : Library.t) (e : Library.entry) :
     report * (context * t) option =
   let ctx =
@@ -1034,6 +1220,7 @@ let run (library : Library.t) (e : Library.entry) :
         musts ctx d first;
         (* Only of a sound body, which cannot contain itself. *)
         if ctx.sink.problems = [] then drawable ctx d;
+        let wanted = arranged ctx d views in
         (* What rests on the body is tried only when the body is sound. *)
         let tried = ctx.sink.problems = [] in
         let refusals = if tried then refusals ctx d else [] in
@@ -1056,7 +1243,8 @@ let run (library : Library.t) (e : Library.entry) :
         result d.name what
           (unchecked
           @ (if tried then
-               unsaid first @ no_such_guide d first @ unsaid_steps ctx d
+               wanted @ unsaid first @ unsaid_things first
+               @ no_such_guide d first @ unsaid_steps ctx d
              else if d.expect <> [] || d.refused <> [] then
                [
                  "What is expected and refused was not tried, as there are \
@@ -1064,7 +1252,7 @@ let run (library : Library.t) (e : Library.entry) :
                ]
              else [])
           @ List.concat refusals)
-          (if tried then chosen d first else [])
+          (if tried then chosen d first @ places d first else [])
           held
           (Some (ctx, d))
   with Told -> result e.name "not read" [] [] 0 None

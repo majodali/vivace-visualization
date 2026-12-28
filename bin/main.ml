@@ -25,7 +25,16 @@ let load file =
 let check file =
   let own, library = load file in
   let base = Filename.basename file in
-  let stray = List.filter (fun n -> Reader.start n = None) own in
+  (* One subject may stand for every visualization that gives none. *)
+  let stray =
+    let subjects = Library.subjects own in
+    let taken =
+      List.length subjects = 1 && List.exists Library.without_subject own
+    in
+    List.filter
+      (fun n -> Reader.start n = None && not (taken && List.mem n subjects))
+      own
+  in
   List.iter
     (fun (n : Source.node) ->
       Printf.printf
@@ -93,7 +102,9 @@ let draw file name step after out =
             | Some (cs, _) when d.steps <> [] -> cs
             | _ -> []
           in
-          let svg = Svg.draw ~controls name (view state) in
+          let svg =
+            Svg.draw ~controls ~rules:(Check.rules d) name (view state)
+          in
           match out with
           | None -> print_string svg
           | Some f -> (

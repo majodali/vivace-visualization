@@ -44,8 +44,8 @@ the right", the cell last looked at is faint and still has a heavy
 outline (panels 3 and 5 of the strip). Nothing in the example says it
 should lose it.
 *So.* Either the author writes `looked at: none` in those steps, or a
-look ends with its step. The example has not been changed. This is a
-question for review.
+look ends with its step. Ruled (V7): the author writes it, and the example
+now does.
 
 ### B6. The key rule adds a key to the explanation in steps
 
@@ -75,3 +75,31 @@ tool already looked for.
 *So.* The reader now reports each, and the renderer names what it would
 leave out (`test/strict.t`). When a form is added, test also what stands
 beneath it and where it does not belong.
+
+### B9. Relations need places, and the scene still does not
+
+*Found.* `no box overlaps another` cannot be answered from the scene, as B3
+expected. The scene was left as it is. A step of its own, `layout.ml`,
+looks for places that meet `must:` and `should:`, and the places it found
+are then tried against each rule. Charts did not need it.
+*So.* The split of B3 holds with one more layer, arrangement, between
+representation and drawing, as in [model.md §7](model.md#7-proposed-layers).
+A rule about places is checked without drawing, but not without a layout,
+so another renderer must use this layout or check its own.
+
+### B10. Some relations are true or false, and some are more or less
+
+*Found.* "no text overlaps another" is met or not. "arrows are short" and
+"boxes joined by thicker lines are nearer" are only met more or less.
+*So.* The second sort can be wanted and not required: under `must:` it is
+refused. What is wanted and not met is a remark that names a case.
+
+### B11. The remark on what nothing shows finds the drawing trial's fault
+
+*Found.* The trial's two drawings hid that four branches end the
+activity. The example now shows it for the one that has steps. For the
+rest the tool says "Nothing shows these branches: already in the workshop,
+already started, nothing done", and that the step's verb and answer are
+lost.
+*So.* The remark of V5 does the work it was proposed for. Whether the
+example should show those three as well is open.

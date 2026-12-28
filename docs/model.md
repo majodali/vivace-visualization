@@ -55,6 +55,10 @@ After the second trials (V5):
 - Emphasis does not change a property that shows something.
 - What a subject has and nothing shows is remarked on.
 
+Before the third slice (V7):
+
+- A transformation accounts for each aspect of what it takes.
+
 ## 4. Intent: three forms to compare
 
 | Form | Example | Could support |

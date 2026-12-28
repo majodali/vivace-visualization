@@ -76,7 +76,7 @@ A step that names no view state, a value of its own that nothing says, and one
 given twice:
 
   $ try binary-search.vis 's/^      in play: 6 to 7/      in pley: 6 to 7/'
-    - There is no view state "in pley", and a value of the step's own is in quotes. [line 42]
+    - There is no view state "in pley", and a value of the step's own is in quotes. [line 43]
   exit 1
   $ try binary-search.vis 's/^      looked at: 5/&\n      hint: "Halfway."/'
     - Nothing says the step's hint.

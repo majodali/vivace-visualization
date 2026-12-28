@@ -23,6 +23,8 @@ visualization Who does what, in order
     around the arrows of the branch's steps
     a text in its corner
       says the branch's condition
+    a text at its foot
+      says "the activity" and the branch's ending
 
   must:
     users are left of components

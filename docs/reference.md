@@ -21,8 +21,9 @@ dune exec vis -- draw examples/binary-search.vis "How binary search works" \
 dune exec vis -- draw examples/steps-to-strip.vis "Binary search, printed" -o strip.svg
 ```
 
-Four examples are read: Repairs by quarter, Shop overview, How binary
-search works, and Steps to strip with Binary search, printed.
+Five examples are read: Repairs by quarter, Shop overview, How binary
+search works, Steps to strip with Binary search, printed, and the two
+diagrams of Shop activity.
 
 ## 1. From a description to a drawing
 
@@ -32,9 +33,10 @@ search works, and Steps to strip with Binary search, printed.
 | Model | Templates and visualizations, with their elements | `model.ml`, `reader.ml` |
 | Scene | Every mark, with the values its properties show, for one view state. No positions or colours | `scene.ml` |
 | Check | Problems, remarks, the tool's choices, expectations | `check.ml` |
+| Layout | For a diagram, where each mark goes, looked for so as to meet `must:` and `should:` | `layout.ml` |
 | Drawing | Positions, colours, SVG | `svg.ml` |
 
-Everything but the drawing is worked out on the scene, so a description
+Everything but the drawing, and rules about places, is worked out on the scene, so a description
 is checked without being drawn (R10), and another renderer would replace
 only the last step (R11).
 
@@ -66,6 +68,39 @@ one value everywhere.
 A number is written with digits, a sign and a decimal point: `0x3E`,
 `1_000` and `1e5` are words.
 
+### An activity of a system
+
+```
+subject: activity Bring a first bicycle in, of system Repair shop
+```
+
+A subject in another model: an activity in a Vivace system, found in a
+`.system` file beside the description. A `subject:` that stands at the
+start of a line is that of every visualization in the file that gives
+none and is not made from another.
+
+Of the system, the names under `users:`, `components:`, `external
+systems:` and `entities:` are read, and the one activity. In the activity:
+steps, `WHO asks WHOM: WORDS`, with `asks`, `tells`, `calls`, `gets from`,
+`sets in` or `updates`; `gives:`; and `when CONDITION:` with its steps,
+ending in `stops`, `continues` or `goes to: ACTIVITY`. `started by:`,
+`goal:`, `about:`, `achieves:`, `needs:`, `concerns:`, `ends:` and
+`carries:` are allowed and not looked into. Any other line of the activity
+(`chooses:`, `repeats until`, `in any order:`, `does:`) is reported. The rest
+of the system is not looked into.
+
+What it holds, with the words that name each field:
+
+| For each | Fields |
+|---|---|
+| `participant` | `name`, `sort` (`user`, `component`, `external system`, `entity`), `description` |
+| `step` | `who acts`, `who is addressed`, `words`, `verb`, `order of the steps`, `answer` |
+| `branch` | `condition`, `ending` (`stops`, `continues`, `goes to ACTIVITY`) |
+| `pair of participants with a step between them` | `how many steps are between them` |
+
+`the participant's name` is a field of what the mark, or the mark it is
+within, is for.
+
 ## 3. Elements
 
 | Line | Draws |
@@ -86,6 +121,22 @@ Beneath an element, `PROPERTY shows T`:
 | `up`, `length` | A number, `from 0` |
 | `colour` | One of a list of words |
 | `strength`, `outline`, `fill` | A view state, in levels |
+
+For an activity:
+
+| Line | Draws |
+|---|---|
+| `a column for each participant` | A top, and a line down from it. `a text at the top` |
+| `an arrow for each step` | An arrow. `from the column of who acts`, `to the column of who is addressed`, `a text along it` |
+| `a frame for each branch that has steps` | A frame `around the arrows of the branch's steps`. `a text in its corner`, `a text at its foot` |
+| `a box for each participant` | A box. `a text inside` |
+| `a line for each pair of participants with a step between them` | A line that `joins their two boxes` |
+
+| Property | Of | Takes |
+|---|---|---|
+| `down` | An arrow | A number |
+| `thickness` | A line that joins | A number |
+| `shape`, `shape of the top` | A box, a column | One of a list of words, each given `rounded` or `square`: `user is rounded, component is square` |
 
 Levels say what each mark looks like, in words the tool knows: strength
 is `full` or `faint`, outline `heavy` or `thin`, fill `filled` or
@@ -182,15 +233,31 @@ and `by: NAME`, and gets a panel for each step of its source.
   have the same shapes, places and nesting. The size is the renderer's,
   which draws every panel the same size.
 - That the renderer can draw all of it. What it would leave out is a
-  problem that begins "This version cannot draw", as in §8. This is the
-  one check that depends on the renderer.
+  problem that begins "This version cannot draw", as in §8. This check
+  and the next depend on the renderer or the layout.
+- The rules of a diagram, by the places its layout found:
+
+  | Rule | For | Under |
+  |---|---|---|
+  | `no text overlaps another` | Any diagram | `must:` or `should:` |
+  | `SORTs are left of SORTs`, as `users are left of components` | Columns | Either |
+  | `arrows are short` | Columns | `should:` only |
+  | `no box overlaps another` | Boxes | Either |
+  | `no line passes through a box it does not join` | Boxes | Either |
+  | `lines do not cross` | Boxes | Either |
+  | `boxes joined by thicker lines are nearer` | Boxes | `should:` only |
+
+  One under `must:` that the places break is a problem, "This version
+  cannot draw it so that". One under `should:` is a remark. `arrows are
+  short` is neither: the tool says how many columns arrows pass over. A
+  rule about what the diagram does not have is a problem.
 - That two parameters, view states or parts do not have one name, and
   that a step does not give one thing twice.
 
 `expect:` reads, besides the forms of the first slice: `steps: N`,
 `panels: N`, `at STEP, ...`, `in panel N, ...`, `cells in play say:
 23, 38` (a view state), `cells at full strength say: ...`, `every cell
-is full strength`, `the filled cell says 23`.
+is full strength`, `the filled cell says 23`, `frames: 1, around 1 arrow`.
 
 `expect:` and `refused:` are tried only when there are no problems.
 
@@ -232,8 +299,8 @@ Open to correction.
     `name`, unless that is ambiguous.
 13. The level words of strength, outline and fill are fixed.
 14. A visualization with steps and no way forward is a problem.
-15. **A transformation accounts for each aspect of what it takes**, or
-    it is a problem. This is a rule, proposed, not ruled.
+15. A transformation accounts for each aspect of what it takes, or it is
+    a problem. Ruled (V7).
 16. A strip has panels in rows of three, and one key for all of them.
 17. What the viewer can do is drawn as buttons beneath, which cannot be
     pressed. A view at a step is drawn with `--step`.
@@ -241,6 +308,19 @@ Open to correction.
     a transformation may use it.
 19. What is read and cannot be drawn stops the drawing. It is not drawn in
     part with a warning.
+20. A subject at the start of a line serves the whole file.
+21. An activity's participants are those its steps name, not all the
+    system's.
+22. `the step's` in an arrow is the activity's step. In a visualization
+    that has steps of its own, it is refused as either.
+23. A shape is given for each word there is, or it is a problem.
+24. Rules of more and less (`arrows are short`) cannot be required.
+25. What is not asked is still sought, last: columns stay near where
+    arrows need them, and lines out of boxes, also when no rule says so.
+26. Boxes stand on a grid. A width of text is a guess on the wide side, as
+    nothing here measures a font.
+27. Down, for the order of steps, gets a line beneath that says so, as V5
+    gives every showing a guide.
 
 ## 8. Not built
 
@@ -249,12 +329,14 @@ buttons or panels for anything but a row of cells; the steps of a part;
 bars and lines in one chart; emphasis on anything but a line; a text at a
 place its mark has none for, such as `above the row` in a chart; an upright
 line without lines to place it by; a property on a mark that does not
-show it, such as the colour of a point.
+show it, such as the colour of a point; a diagram beside another
+visualization, in steps or in panels; an arrow from a participant to
+itself.
 
 **Not read, or not checked:**
 
-The other three examples: controls and operations, relations between
-elements (`must:`, `should:`) other than the one above, subjects in
-other models, rings. Any transformation but the one above. Presses
+The other two examples: controls and operations, one mark per unit, rings.
+Relations (`must:`, `should:`) other than those above. Subjects in other
+models but an activity of a system. Any transformation but the one above. Presses
 inside a drawing: a view is drawn with `--after`. Parts within parts. Checking `reader can:`. A remark on
 a message that emphasis does not serve.

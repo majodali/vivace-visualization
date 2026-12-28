@@ -98,3 +98,20 @@ composing and decomposing. Taken up as a proposal in
 *Chosen in building, open to correction:* items 10 to 17 of
 [reference.md §7](reference.md#7-chosen-in-building). Item 15 is a rule
 and needs a ruling.
+
+## V7. Three rulings before the activity diagrams (2026-12-28)
+
+Ruled, as recommended after the review of 2026-12-23:
+
+1. A transformation accounts for each aspect of what it takes: kept, left
+   out with a reason, or made into something. One that does not is a
+   problem.
+2. Binary search says `looked at: none` where a cell is dropped. View state
+   carries over as in V4, with no exception for a look (B5).
+3. `shop-activity.vis` shows that a known customer ends the activity.
+
+Approved with them: the third slice, the activity diagrams.
+
+*Chosen in building, open to correction:* the words of the third ruling,
+`a text at its foot` that says `"the activity" and the branch's ending`;
+and items 18 to 27 of [reference.md §7](reference.md#7-chosen-in-building).
