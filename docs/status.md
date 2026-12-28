@@ -52,7 +52,7 @@ built, and it reads and draws all seven examples.
 | File | Holds |
 |---|---|
 | [charter.md](charter.md) | Purpose, scope, requirements R1 to R12, approach |
-| [decisions.md](decisions.md) | Rulings V1 to V10 |
+| [decisions.md](decisions.md) | Rulings V1 to V11 |
 | [model.md](model.md) | The core model, its rules (§3.1), the three forms of intent (§4), open questions (§5), patterns tracked (§6), layers proposed (§7) |
 | [reference.md](reference.md) | Exactly what the prototype reads and checks, the commands, choices made in building (§7), what is not built (§8) |
 | [findings.md](findings.md) | What building taught, B1 to B15 |
@@ -189,8 +189,9 @@ Recommended order. Propose each to the maintainer before starting it.
    `message:` can check beyond its two forms.
 2. Trials with people, not only agents. The agent trials could not tell how
    efficient the language is for people, which is the main purpose. The first
-   is drafted and not run ([people-1](../trials/people-1/plan.md)). Its §6
-   lists what the maintainer is to decide first.
+   is drafted and not run ([people-1](../trials/people-1/plan.md)). It
+   compares the notation with English (V11). Its §6 lists what the
+   maintainer is still to decide.
 
 Tracked for later, not to start without the maintainer: patterns and
 standards (V2), and presses inside a drawing (now simulated with

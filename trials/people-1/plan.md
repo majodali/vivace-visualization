@@ -52,7 +52,7 @@ would teach the second. Form and order are turned about, twice over:
 
 In each pair, as P1 and P5, one writes code and one does not.
 
-**Why English.** It is what people use now, and it needs no learning. A
+**Why English** (V11). It is what people use now, and it needs no learning. A
 chart library's own format would be read only by those who know it, and has
 no form for the ring.
 
@@ -100,8 +100,9 @@ Anything between these is reported as it is, and settles nothing.
 
 1. Who takes part, how many, and who runs it. Recommended: 8, and 2 to try it
    out.
-2. What the notation is compared with. Recommended: English.
-3. The limits in §4.
+2. The limits in §4: whether each result would be acted on as it says.
+
+Decided: the notation is compared with English (V11).
 
 ## 7. Privacy
 

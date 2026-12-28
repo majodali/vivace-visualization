@@ -163,3 +163,12 @@ Approved with them: the fifth slice, the infographic.
 
 *Chosen in building, open to correction:* items 35 to 43 of
 [reference.md §7](reference.md#7-chosen-in-building).
+
+## V11. The first trial with people compares the notation with English (2026-12-28)
+
+Ruled, as recommended: in [people trial 1](../trials/people-1/plan.md) the
+notation is compared with plain English, which people use now and need not
+learn.
+
+Still open: who takes part and who runs it, and the limits set beforehand
+(its §4 and §6).
