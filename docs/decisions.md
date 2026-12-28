@@ -193,6 +193,7 @@ Ruled:
 
 *Chosen in building, open to correction:* the forms and what serves each
 ([reference.md §5](reference.md#what-a-reader-can-do), and §7, items 44 to
-46); the new wording of seven of the examples' eleven tasks; and the
-parameter `when` of Change over time, now `time`, so that its task reads "over
-time".
+46); and the parameter `when` of Change over time, now `time`, so that its task
+reads "over time".
+
+Accepted afterwards: the new wording of seven of the examples' eleven tasks.
