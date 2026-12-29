@@ -142,13 +142,31 @@ const stand = opts => {
   assert.deepEqual([...kept[0].order.change].sort(), ["A", "B", "C"]);
 
   // Another person at the same device, who does not replace the first.
-  await p.click("text=Someone else is next");
+  // They cannot come upon anyone's answers until it is given back.
+  await p.click("text=Hand this to someone else");
   assert.equal(await p.inputValue("#who"), "");
+  for (const t of ["See everyone's answers", "Go back to an earlier review"]) assert.equal(await p.locator(`text=${t}`).count(), 0, t);
+  await p.reload();
+  await p.waitForSelector(".sets");
+  await p.waitForTimeout(300);
+  assert.equal(await p.inputValue("#who"), "", "still handed over when the page is opened again");
+  assert.equal(await p.locator("text=See everyone's answers").count(), 0);
   await p.fill("#who", "Second");
+  await shot(p, "handed");
   await p.click("text=Visits to the pool");
+  for (let i = 0; i < 4; i++) await p.click("button.go");
+  await p.click("text=Done with this set");
+  assert.ok((await p.textContent(".sets")).includes("Looked at. Nothing said yet"));
+  await p.click("text=I am finished");
+  await p.fill("#heard", "Laughed at the swimmer");
+  await shot(p, "end");
+  await p.click("text=Take it back");
+  assert.equal(await p.inputValue("#who"), "Tester");
+  assert.equal(await p.locator("text=See everyone's answers").count(), 1);
   await p.waitForTimeout(1700);
   kept = Object.values(await stored(p));
   assert.deepEqual(kept.map(s => s.who).sort(), ["Second", "Tester"]);
+  assert.equal(kept.find(s => s.who === "Second").heard, "Laughed at the swimmer");
 
   // Everyone's answers, where text stays text.
   await p.goto(`${url}#results`);
@@ -157,14 +175,15 @@ const stand = opts => {
   await p.waitForTimeout(300);
   assert.equal(await p.locator("blockquote b").count(), 0);
   assert.ok((await p.textContent("main")).includes("typed <b>markup</b>"));
+  assert.ok((await p.textContent("main")).includes("Written down by the person sitting with them"));
   await shot(p, "answers", true);
 
-  // Another device of the same person goes on with the last sitting.
+  // Another device of the same person goes on with their own last sitting.
   await p.evaluate(() => Object.keys(localStorage).forEach(k => k === "__db" || localStorage.removeItem(k)));
   await p.goto(url);
   await p.reload();
   await p.waitForTimeout(300);
-  assert.equal(await p.inputValue("#who"), "Second");
+  assert.equal(await p.inputValue("#who"), "Tester");
 
   // A phone, and someone who may not write: they are told so, and may not read the others.
   const m = await device({ id: "u_2", edit: false, readonly: true }, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });

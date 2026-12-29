@@ -38,7 +38,10 @@
   const $ = id => document.getElementById(id);
   const main = $("main");
   let study = null;
-  let at = { set: null, i: 0 }; // i: 0 the setting, then a picture each, then the weighing
+  // i: 0 the setting, then a picture each, then the weighing. end: a sitting that
+  // was handed over is finished.
+  const START = { set: null, i: 0, end: false };
+  let at = START;
   let stage = null;
   let clock = 0;
 
@@ -47,9 +50,24 @@
   const picOf = (set, id) => set.pictures.find(p => p.id === id);
   const blank = p => ({ main: "", left: null, wants: "", marks: [], did: [], open: 0, first: null, id: p });
 
-  function begin() {
+  // A sitting that is handed over is somebody else's, at this person's device:
+  // earlier sittings and everyone's answers are out of its sight.
+  function begin(handed = false) {
     const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
-    Store.begin({ id, v: 1, study: study.id, studyVersion: study.version, who: "", began: new Date().toISOString(), changed: "", order: {}, sets: {}, pictures: {}, rest: "" });
+    Store.begin({ id, v: 1, study: study.id, studyVersion: study.version, who: "", began: new Date().toISOString(), changed: "", order: {}, sets: {}, pictures: {}, rest: "", handed, heard: "" });
+  }
+  function handOver() {
+    begin(true);
+    at = START;
+    draw();
+    scrollTo(0, 0);
+  }
+  function takeBack() {
+    if (Store.own) Store.choose(Store.own.id);
+    else begin();
+    at = START;
+    draw();
+    scrollTo(0, 0);
   }
   function answers(setId) {
     const s = Store.sitting;
@@ -108,7 +126,7 @@
 
   function go(set, i) {
     leave();
-    at = { set, i };
+    at = { set, i, end: false };
     try {
       if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     } catch {
@@ -136,6 +154,7 @@
     scale();
     $("study").textContent = at.set && location.hash !== "#results" ? setOf(at.set).name : "Picture review";
     if (location.hash === "#results") return results();
+    if (at.end) return end();
     if (!at.set) return start();
     const set = setOf(at.set);
     if (at.i === 0) return setting(set);
@@ -143,16 +162,42 @@
     look(set, picOf(set, order(set)[at.i - 1]));
   }
 
+  // Whether nothing at all has been said about a set.
+  function silent(s, set) {
+    const a = s.sets[set.id];
+    const pics = set.pictures.map(p => s.pictures[p.id]).filter(Boolean);
+    return !(a.close || a.best || a.why || a.words || Object.values(a.ask).some(Boolean) || pics.some(p => p.main || p.left || p.wants || p.marks.length));
+  }
+
+  function end() {
+    const s = Store.sitting;
+    main.replaceChildren(
+      h(
+        "div",
+        { class: "start" },
+        h("header", {}, h("h1", {}, "Thank you"), h("p", {}, "That is everything. Please give this back to the person who handed it to you.")),
+        h("div", { class: "row" }, h("button", { type: "button", class: "quiet", onclick: () => go(null, 0) }, "I want to change something")),
+        h(
+          "div",
+          { class: "choose panel" },
+          ask("heard", "For the person who handed it over: what did they say or do that is not in their answers?", s.heard, v => ((s.heard = v), Store.touch()), { rows: 7, note: "This is kept apart from their own words, as yours." }),
+          h("div", { class: "row" }, h("button", { type: "button", class: "go", onclick: handOver }, "Hand it to the next person"), h("button", { type: "button", class: "quiet", onclick: takeBack }, "Take it back"), copier("Copy these answers", () => plain([s])))
+        )
+      )
+    );
+  }
+
   function start() {
     const s = Store.sitting;
     const how = set => {
       const a = s.sets[set.id];
+      if (a && silent(s, set)) return "Looked at. Nothing said yet";
       if (a && a.done) return "Done. Open to change it";
       if (a) return "Begun";
       return set.pictures.length === 1 ? "1 picture" : `${set.pictures.length} pictures`;
     };
     const begun = Object.keys(s.sets).length > 0;
-    const others = Store.all.filter(x => x.id !== s.id && Object.keys(x.sets).length);
+    const others = s.handed ? [] : Store.all.filter(x => x.id !== s.id && Object.keys(x.sets).length);
     main.replaceChildren(
       h(
         "div",
@@ -177,7 +222,9 @@
           h("div", { class: "sets" }, study.sets.map(set => h("button", { type: "button", onclick: () => go(set.id, 0) }, h("b", {}, set.name), h("small", {}, how(set)))))
         ),
         begun && ask("rest", "Anything else, about the pictures or about this way of asking?", s.rest, v => ((s.rest = v), Store.touch())),
-        begun && h("div", { class: "row" }, copier("Copy my answers", () => plain([s])), saver(() => [s]), h("button", { type: "button", class: "quiet", onclick: () => (begin(), draw()) }, "Someone else is next")),
+        s.handed
+          ? h("div", { class: "row" }, h("button", { type: "button", class: begun ? "go" : "quiet", onclick: () => ((s.ended = new Date().toISOString()), Store.touch(), (at = { ...START, end: true }), draw(), scrollTo(0, 0)) }, "I am finished"))
+          : h("div", { class: "row" }, begun && copier("Copy my answers", () => plain([s])), begun && saver(() => [s]), h("button", { type: "button", class: "quiet", onclick: handOver }, "Hand this to someone else")),
         others.length > 0 &&
           h(
             "div",
@@ -189,8 +236,8 @@
               return sel;
             })()
           ),
-        h("p", { class: "small" }, "What is kept: your answers, what you mark, how long each picture was open, and what you did with a picture that can be worked. The owner of this page and its editors can read it. If the line at the top says that your answers are kept in this browser only, copy them at the end and send them to whoever asked you."),
-        Store.editor && h("div", { class: "row" }, h("button", { type: "button", class: "quiet", onclick: () => (location.hash = "results") }, "See everyone's answers"))
+        h("p", { class: "small" }, "What is kept: your answers, what you mark, how long each picture was open, and what you did with a picture that can be worked. The owner of this page and its editors can read it. " + (s.handed ? "The person with you may also write down what you say or do. Give a code in place of your name if you like." : "If the line at the top says that your answers are kept in this browser only, copy them at the end and send them to whoever asked you.")),
+        Store.editor && !s.handed && h("div", { class: "row" }, h("button", { type: "button", class: "quiet", onclick: () => (location.hash = "results") }, "See everyone's answers"))
       )
     );
   }
@@ -432,8 +479,9 @@
       const text = (get, extra) => list.map(s => [get(s), extra && extra(s) ? `${s.name} (${extra(s)})` : s.name]).filter(([t]) => t && t.trim());
       if (!list.length) return body.replaceChildren(h("p", {}, "Nobody has answered yet."));
       const rest = said("Said about it all", text(s => s.rest));
+      const heard = said("Written down by the person sitting with them", text(s => s.heard));
       body.replaceChildren(
-        ...[rest].filter(Boolean),
+        ...[rest, heard].filter(Boolean),
         ...study.sets.map(set => {
           const here = list.filter(s => s.sets[set.id]);
           if (!here.length) return h("section", {}, h("h2", {}, set.name), h("p", { class: "small" }, "Nobody has answered this set yet."));
@@ -479,7 +527,7 @@
   addEventListener("hashchange", () => {
     if (!study) return;
     leave();
-    if (location.hash !== "#results") at = { set: null, i: 0 };
+    if (location.hash !== "#results") at = START;
     draw();
   });
 

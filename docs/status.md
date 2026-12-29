@@ -195,7 +195,7 @@ Ask before building on any of these.
    ([feedback §3](../trials/comparison-1/feedback.md#3-what-each-remark-could-change)),
    and what the workspace asks of it ([facets §6](facets.md#6-the-workspace)).
 8. Everything in [review.md](review.md): what is asked, what is kept, and how free
-   words are taken in. Who the reviewers will be also decides how answers are saved (§3 there).
+   words are taken in. Reviewers will mostly sit with the maintainer (§4 there).
 
 ## 6. Next steps
 

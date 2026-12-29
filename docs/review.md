@@ -67,16 +67,38 @@ live picture. The first page says so to the reviewer.
 - **The owner of the page and its editors read everything**, under "See everyone's
   answers": tallies, words, and every mark on the picture it was made on.
 - Other reviewers cannot read each other's answers. The store refuses it, not only the page.
-- Several people can take turns at one device ("Someone else is next"). Their
-  sittings are kept under the account that is signed in.
+- Someone who is handed the device sees neither earlier sittings nor anyone's answers
+  until it is given back (§4). Their sitting is kept under the account that is signed in.
 - **Someone outside the owner's organization can open a shared page but probably
   cannot save to it**, unless they are made an editor. The page tells them that
   their answers are kept in that browser only, and "Copy my answers" gives them as
   text to send.
 
-## 4. Taking the answers in
+## 4. Sitting with someone
 
-Proposed, and not yet done with any but the maintainer's own remarks.
+Reviewers will mostly sit with the maintainer (2026-12-29), at the maintainer's device.
+
+1. **"Hand this to someone else"** begins a sitting of theirs. Earlier reviews and
+   everyone's answers are out of sight, so that nobody reads what others said before
+   answering. It is out of sight and not locked: someone who knows the address of the answers can open it.
+2. They go through it, and press **"I am finished"**.
+3. The person who handed it over writes down what was said or done and is not in the
+   answers. This is kept as theirs, apart from the reviewer's own words, and the
+   reviewer is told at the start that it may be done.
+4. Then "Hand it to the next person", or "Take it back".
+
+What sitting together changes:
+
+- Talking takes time, so the seconds kept say little.
+- People are kinder to a picture when someone who had a hand in it is beside them. "How much did it leave you to
+  work out?" and the marks are asked before any choice for this reason too, but it
+  does not go away.
+- Say what they will do and not what a picture is meant to show. Anything explained
+  aloud is worth writing down, as the picture did not manage it by itself.
+
+## 5. Taking the answers in
+
+Proposed, and done so far only with the maintainer's remarks in the session.
 
 1. The answers are copied to `trials/STUDY/answers/` as they are, with codes in
    place of names.
@@ -91,7 +113,7 @@ Proposed, and not yet done with any but the maintainer's own remarks.
 A tally of a few people is a count and not a finding. The words and the marks are
 what a small review is good for.
 
-## 5. Making a study
+## 6. Making a study
 
 A folder in `review/studies/` with `study.json` and the pictures:
 
@@ -121,7 +143,7 @@ node review/test.js
 This goes through comparison 1 as several reviewers would, in a browser, with a stand-in for
 the shared store. It needs Playwright, and is not part of `dune test`.
 
-## 6. What it cannot do yet
+## 7. What it cannot do yet
 
 - **Parts of a still picture are boxes written by hand.** The prototype knows every
   mark it draws, and could give the parts of its own drawings. This is the step
@@ -129,4 +151,5 @@ the shared store. It needs Playwright, and is not part of `dune test`.
 - A reviewer cannot answer another's remark, change a picture, or offer one of their
   own. Those belong to the workspace ([facets.md §6](facets.md#6-the-workspace)).
 - Seconds and what was done are kept, but nothing says yet what they mean.
-- No person has used it yet. It has been tried by a program only.
+- The maintainer has looked through all of it once and entered no answers. No one
+  else has used it. The rest of the trying has been by a program.

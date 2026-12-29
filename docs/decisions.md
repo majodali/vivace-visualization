@@ -260,5 +260,8 @@ Ruled:
 optional ([results §6](../trials/comparison-1/results.md#6-proposed)). The question
 stays open.
 
+Asked who the other reviewers will be: "mostly sitting with me". So a sitting can be
+handed over at the maintainer's device ([review.md §4](review.md#4-sitting-with-someone)).
+
 *Chosen in building, open to correction:* everything in [review.md](review.md)
 about what is asked, in what order, and what is kept.

@@ -108,10 +108,13 @@ const Store = (() => {
           mine[k] = newer(mine[k], JSON.parse(JSON.stringify(v)));
         }
         ref = doc;
-        // A sitting nobody has touched is nothing yet: go on with the last one.
-        if (mine[current] && !mine[current].changed && Object.keys(theirs).length) {
+        // A sitting nobody has touched is nothing yet: go on with this person's
+        // own last one, and never with one they handed to somebody else.
+        const fresh = mine[current];
+        const last = this.own;
+        if (fresh && !fresh.changed && !fresh.handed && last && last !== fresh) {
           delete mine[current];
-          current = Object.values(mine).sort((a, b) => ((a.changed || "") < (b.changed || "") ? 1 : -1))[0].id;
+          current = last.id;
         }
         for (const k of Object.keys(mine)) {
           if (!mine[k].changed) continue;
@@ -127,6 +130,11 @@ const Store = (() => {
     },
     get sitting() {
       return mine[current] || null;
+    },
+    // The last sitting that was not handed to somebody else.
+    get own() {
+      const list = Object.values(mine).filter(s => !s.handed);
+      return list.sort((a, b) => ((a.changed || "") < (b.changed || "") ? 1 : -1))[0] || null;
     },
     get all() {
       return Object.values(mine);
