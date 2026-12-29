@@ -3,11 +3,30 @@
 Say what is in quotes, near enough. Everything else is for you.
 
 **Before.** Print [sheets.pdf](sheets.pdf), one side only. Have plain paper,
-pens and a timer. On a computer, run `dune build` in the repository, and give
-each participant a folder of their own outside it, holding a copy of
-`files/branches.vis`. The tool reads the files beside the one it is given, so
-two people's files in one folder would clash. Keep `files/key/`,
+pens and a timer. The computer needs the prototype
+([status.md §4](../../docs/status.md#4-the-prototype)), from the branch that
+holds this page. Try the commands of part 4 once yourself, the day before, on
+`files/key/visits.vis`. In the repository, make
+the participant's folders, here for T1:
+
+```bash
+dune build && mkdir -p ~/trial/T1/change ~/trial/T1/visits && cp trials/people-1/files/branches.vis ~/trial/T1/change/
+```
+
+The tool reads the files beside the one it is given, so two descriptions of one
+name in a folder would clash. That is why each task has its own, and why copies
+of earlier tries go elsewhere. Keep `files/key/`,
 [answers.md](answers.md) and this page out of sight.
+
+**The two try-outs** are T1, who writes code, and T2, who does not. T1 has the
+sheets of P1, and T2 those of P3, so that between them each description is read
+in both forms. Run the whole session as if it counted. Ask one thing more at the
+end: "Was there a moment when you did not know what I wanted?" Note where the
+time went over. What they do is not scored or kept with the results.
+
+**If you know the project well,** you will want to help. That is the likeliest
+way for a session to go wrong. Say only what is in quotes here, and what
+follows.
 
 **What you may say, whenever asked what something means:** "What would you
 take it to mean? Go with that." Note the question. Never say whether an answer
@@ -51,25 +70,25 @@ last one found**, and note any that are not real.
 
 Open their copy of `branches.vis`, and give sheet 10. "Make these four
 changes. Guess where you need to, from what you have seen." **Time each.**
-Do not run the tool. Keep a copy of the file.
+Do not run the tool.
 
 ## 4. Writing (15 min)
 
-Give sheet 11 and an empty file, `visits.vis`, in a second folder. "Write a
+Give sheet 11 and an empty file, `visits.vis`, in the folder `visits`. "Write a
 description that would give this picture. Tell me when you want to try it."
 
-At the first try, keep a copy and note the time. Then run it, with their own
-path in place of `P1/visits`:
+At the first try, copy the file to `~/trial/T1/` as `try-1.txt` and note the
+time. Then run it from the repository, with their own number for `T1`:
 
 ```bash
-dune exec vis -- check P1/visits/visits.vis
+dune exec vis -- check ~/trial/T1/visits/visits.vis
 ```
 
 "This is what the program says of it. Change what you like, and try again as
 often as you want." Keep a copy at each try. When it says "Sound", draw it:
 
 ```bash
-dune exec vis -- draw P1/visits/visits.vis "THE NAME THEY GAVE" -o P1/visits/visits.svg
+dune exec vis -- draw ~/trial/T1/visits/visits.vis "THE NAME THEY GAVE" -o ~/trial/T1/visits.svg
 ```
 
 "Is that the picture you meant?" Stop at 15 minutes, wherever they are. For

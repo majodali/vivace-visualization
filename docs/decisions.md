@@ -215,3 +215,7 @@ Ruled, as recommended:
 [reference.md §7](reference.md#7-chosen-in-building); no remark on emphasis
 where this version cannot draw it, as on bars; and a misspelt name in `in Q3,
 carga passes city` is now a problem, where it was a remark.
+
+## V15. The maintainer runs the two try-outs of the trial with people (2026-12-29)
+
+Ruled. Still open: who takes part, and who runs the eight sessions that count.

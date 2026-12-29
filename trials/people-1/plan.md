@@ -93,17 +93,18 @@ Anything between these is reported as it is, and settles nothing.
   has the same facts and is meant to be good, but it is one version.
 - Two charts and a ring. Diagrams, forms, steps and transformations are not
   tried. Nor is long use.
-- The facilitator knows the answers. The script says what may be said.
+- The facilitator knows the answers, and in the try-outs is the maintainer.
+  The script says what may be said.
 - Two kinds of picture differ in difficulty. Each is read in each form by
   four people, which evens this out only in part.
 
 ## 6. For the maintainer to decide
 
-1. Who takes part, how many, and who runs it. Recommended: 8, and 2 to try it
-   out.
+1. Who takes part, how many, and who runs the sessions that count.
+   Recommended: 8, by someone who did not make the language.
 
 Decided: the notation is compared with English (V11), and the limits in §4
-stand (V12).
+stand (V12). The maintainer runs the two try-outs (V15).
 
 ## 7. Privacy
 
