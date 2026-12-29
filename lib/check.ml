@@ -12,129 +12,6 @@ type report = {
   held : int;  (** expectations and refusals that came out as written *)
 }
 
-(** [Fitting parts is half of the minutes]: exactly that share of the whole. *)
-let share (t : table) m : (unit, string) result option =
-  let shares =
-    [
-      ("half", 1., 2.);
-      ("a third", 1., 3.);
-      ("two thirds", 2., 3.);
-      ("a quarter", 1., 4.);
-      ("three quarters", 3., 4.);
-      ("a fifth", 1., 5.);
-      ("a tenth", 1., 10.);
-    ]
-  in
-  let read =
-    match Words.cut " is " m with
-    | None -> None
-    | Some (a, rest) ->
-        Option.bind (Words.cut " of the " rest) (fun (s, f) ->
-            match
-              ( List.find_opt (fun (x, _, _) -> x = s) shares,
-                List.find_opt
-                  (fun (g : field) -> g.name = f && g.number)
-                  t.fields )
-            with
-            | Some s, Some f -> Some (a, s, f)
-            | _ -> None)
-  in
-  Option.map
-    (fun (a, (words, part, whole), (f : field)) ->
-      let sum records =
-        List.fold_left
-          (fun n r ->
-            match get r f.name with Some (Number x) -> n +. x | _ -> n)
-          0. records
-      in
-      match List.filter (fun (g : field) -> List.mem a g.words) t.fields with
-      | [ g ] ->
-          let some =
-            sum (List.filter (fun r -> get r g.name = Some (Word a)) t.records)
-          and all = sum t.records in
-          if
-            all > 0.
-            && Float.abs ((some *. whole) -. (all *. part)) <= 1e-9 *. all
-          then Ok ()
-          else
-            Error
-              (Printf.sprintf "%s is %s of %s %s, which is not %s" a
-                 (show (Number some)) (show (Number all)) f.name words)
-      | [] -> Error (Printf.sprintf "there is no \"%s\" in the subject" a)
-      | l ->
-          Error
-            (Printf.sprintf "\"%s\" could be any of these: %s" a
-               (Words.list (List.map (fun (g : field) -> g.name) l))))
-    read
-
-(** [in Q3, cargo passes city]: above it there, and not before; or
-    [Fitting parts is half of the minutes]. [None] when the message is not of a
-    form this version can check. *)
-let message (t : table) m : (unit, string) result option =
-  match share t m with
-  | Some r -> Some r
-  | None -> (
-      match Option.bind (Words.drop "in " m) (Words.cut ", ") with
-      | None -> None
-      | Some (w, rest) -> (
-          let holding x =
-            List.filter (fun (f : field) -> List.mem x f.words) t.fields
-          in
-          match
-            ( Words.cut " passes " rest,
-              holding w,
-              List.filter (fun (f : field) -> f.number) t.fields )
-          with
-          | Some (a, b), [ time ], [ measure ] when time.ordered -> (
-              match (holding a, holding b) with
-              | [ f ], [ g ] when f.name = g.name ->
-                  let at w x =
-                    List.find_map
-                      (fun r ->
-                        if
-                          get r time.name = Some (Word w)
-                          && get r f.name = Some (Word x)
-                        then
-                          match get r measure.name with
-                          | Some (Number n) -> Some n
-                          | _ -> None
-                        else None)
-                      t.records
-                  in
-                  let rec before = function
-                    | x :: y :: _ when y = w -> Some x
-                    | _ :: r -> before r
-                    | [] -> None
-                  in
-                  Some
-                    (match (at w a, at w b, before time.words) with
-                    | Some x, Some y, _ when x <= y ->
-                        Error
-                          (Printf.sprintf "in %s %s is %s and %s is %s" w a
-                             (show (Number x)) b (show (Number y)))
-                    | Some _, Some _, None ->
-                        Error
-                          (Printf.sprintf
-                             "%s is the first %s, so nothing is passed in it" w
-                             time.name)
-                    | Some _, Some _, Some p -> (
-                        match (at p a, at p b) with
-                        | Some x, Some y when x <= y -> Ok ()
-                        | Some _, Some _ ->
-                            Error
-                              (Printf.sprintf "%s was above %s already in %s" a
-                                 b p)
-                        | _ ->
-                            Error
-                              (Printf.sprintf "%s is not given for both in %s"
-                                 measure.name p))
-                    | _ ->
-                        Error
-                          (Printf.sprintf "%s is not given for both in %s"
-                             measure.name w))
-              | _ -> None)
-          | _ -> None))
-
 let plural n one = Printf.sprintf "%d %s%s" n one (if n = 1 then "" else "s")
 
 let push (ctx : context) p =
@@ -224,7 +101,7 @@ let sound ctx (d : t) =
         match try Some (subject ctx [] d) with Told -> None with
         | None -> []
         | Some t -> (
-            match message t m with
+            match Claim.check t m with
             | Some (Ok ()) -> []
             | Some (Error reason) ->
                 push ctx
@@ -239,9 +116,11 @@ let sound ctx (d : t) =
             | None ->
                 [
                   Printf.sprintf
-                    "The message \"%s\" is not checked. This version checks \
-                     \"in WHEN, A passes B\" and \"A is half of the F\"."
-                    m;
+                    "The message \"%s\" is not checked. This version checks: \
+                     %s."
+                    m
+                    (Words.list
+                       (List.map (fun f -> "\"" ^ f ^ "\"") Claim.forms));
                 ]))
   in
   (vs, remark)
@@ -535,7 +414,7 @@ let expectations ctx (d : t) =
             match d.message with
             | None -> Error "There is no message to hold."
             | Some (m, _) -> (
-                match message (subject ctx [] d) m with
+                match Claim.check (subject ctx [] d) m with
                 | Some (Ok ()) -> Ok ()
                 | Some (Error r) ->
                     Error (Printf.sprintf "The message does not hold: %s." r)
@@ -1405,6 +1284,68 @@ let tasks ctx (d : t) (views : part list list) : string list =
       in
       remarks @ Tasks.unchecked Tasks.of_marks !unread
 
+(** What the message is about stands out, where this version can make it: on
+    lines, ticks and notes. *)
+let unemphasised ctx (d : t) (ps : part list) =
+  let claim =
+    Option.bind d.message (fun (m, _) ->
+        match subject ctx [] d with
+        | exception Told -> None
+        | t -> Claim.read t m)
+  in
+  match claim with
+  | None -> []
+  | Some c -> (
+      let a, b = Claim.about c in
+      let rank m =
+        match m.weight with Strong -> 2 | Plain -> 1 | Quiet -> 0
+      in
+      (* for one shape in one part: what stands out as much as [a], or more *)
+      let rivals =
+        List.concat_map
+          (fun (p : part) ->
+            List.filter_map
+              (fun shape ->
+                let marks =
+                  List.filter_map
+                    (fun m ->
+                      match m.key with
+                      | Some (_, Word w) -> Some (w, rank m)
+                      | _ -> None)
+                    (of_shape shape p.marks)
+                in
+                Option.map
+                  (fun mine ->
+                    List.filter
+                      (fun (w, n) ->
+                        w <> a && (n > mine || (n = mine && Some w <> b)))
+                      marks
+                    |> List.map (fun (w, n) -> (w, n > mine)))
+                  (List.assoc_opt a marks))
+              [ Line; Tick; Note ])
+          ps
+      in
+      if rivals = [] || List.mem [] rivals then []
+      else
+        let more =
+          List.concat rivals |> List.filter snd |> List.map fst
+          |> List.sort_uniq compare
+        in
+        match more with
+        | [] ->
+            [
+              Printf.sprintf
+                "The message is about %s, which stands out no more than the \
+                 rest."
+                a;
+            ]
+        | l ->
+            [
+              Printf.sprintf "The message is about %s, and %s stand%s out more."
+                a (Words.list l)
+                (if List.length l = 1 then "s" else "");
+            ])
+
 let run (library : Library.t) (e : Library.entry) :
     report * (context * t) option =
   let ctx =
@@ -1467,8 +1408,8 @@ let run (library : Library.t) (e : Library.entry) :
         result d.name what
           (unchecked
           @ (if tried then
-               read @ wanted @ unstyled d first @ unsaid first
-               @ unsaid_things first @ no_such_guide d first
+               read @ wanted @ unemphasised ctx d first @ unstyled d first
+               @ unsaid first @ unsaid_things first @ no_such_guide d first
                @ unsaid_steps ctx d
              else if d.expect <> [] || d.refused <> [] then
                [

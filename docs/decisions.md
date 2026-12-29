@@ -197,3 +197,21 @@ Ruled:
 reads "over time".
 
 Accepted afterwards: the new wording of seven of the examples' eleven tasks.
+
+## V14. More kinds of message are checked (2026-12-29)
+
+Ruled, as recommended:
+
+1. Four more kinds are checked: most and least, more and fewer, rise and fall,
+   and percentages. "Cargo rises" alone could mean two things and is not read.
+2. A percentage is true when it is right to the digits written: 38.3% may be
+   called 38%, and not 39%. Shares in words stay exact.
+3. "23 is found in 3 looks among 10 numbers" stays a remark. Claims about steps
+   wait for a second case.
+4. A remark is made when the picture does not make what its message is about
+   stand out.
+
+*Chosen in building, open to correction:* items 47 and 48 of
+[reference.md §7](reference.md#7-chosen-in-building); no remark on emphasis
+where this version cannot draw it, as on bars; and a misspelt name in `in Q3,
+carga passes city` is now a problem, where it was a remark.

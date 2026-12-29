@@ -34,6 +34,7 @@ diagrams of Shop activity, Book a repair, and Where a repair hour goes.
 | Check | Problems, remarks, the tool's choices, expectations | `check.ml` |
 | Layout | For a diagram, where each mark goes, looked for so as to meet `must:` and `should:` | `layout.ml` |
 | Tasks | Whether the marks let a reader do what `reader can:` says | `tasks.ml`, and `form.ml` for a form |
+| Message | Whether what `message:` claims is so | `claim.ml` |
 | Drawing | Positions, colours, SVG | `svg.ml` |
 | Ring | Both of these for a ring with notes around it, with `pictures.ml` | `ring.ml` |
 
@@ -240,11 +241,7 @@ and `by: NAME`, and gets a panel for each step of its source.
 
 - Every view that presses can reach, and every value a parameter can
   take.
-- The message, when it has one of two forms. `in WHEN, A passes B`: A is
-  above B then, and was not just before. `A is SHARE of the F`: the F of A is
-  exactly that share of all the F; the shares are half, a third, two thirds,
-  a quarter, three quarters, a fifth and a tenth. Another form is remarked on
-  as not checked.
+- The message, as below.
 - `reader can:`, as below.
 - `expect:`, in order, each press following from the view before.
 - `refused:`, by making the change. It must be a problem, and the
@@ -298,6 +295,30 @@ Fitting parts, strong`.
 
 `style:` takes any words, with commas between. `hand-drawn` is followed around
 a ring. Every other wish is remarked on as not followed.
+
+### What a message claims
+
+A is a value, such as `cargo`, F a number field, such as `repairs`.
+
+| Form | Is so when |
+|---|---|
+| `in WHEN, A passes B` | A is above B then, and was not just before |
+| `A is SHARE of the F` | It is exactly that: half, a third, two thirds, a quarter, three quarters, a fifth or a tenth |
+| `A is 38% of the F`, `A is 38.3% of the F` | It is that when rounded to the digits written, a half upwards |
+| `A has the most F`, `the fewest`, `the least` | Every other is less, or more. A tie will not do |
+| `A has more F than B`, `fewer`, `less` | |
+| `A rises in every T`, `falls` | Each T is above the one before |
+| `A rises from 12 to 41 F`, `falls` | Those are the first and the last. What is between is not looked at |
+| `A rises from 15% to 38% of the F`, `falls` | The same, each a share of all the F then |
+
+`in WHEN, ` may come before all but the last three. Without it, a share is of
+the whole subject, and the others need A to have one number.
+
+A message that is not so is a problem, and so is one in these forms that names
+what is not there. Another form is remarked on as not checked, and so is a
+share in words of what is no number, such as `half of the battle`. A remark is
+made when A does not stand out from the rest, on lines, ticks and notes. On
+other marks this version cannot draw emphasis, and says nothing of it.
 
 ### What a reader can do
 
@@ -488,6 +509,10 @@ Open to correction.
 45. A share is found only in a ring of ticks. Bars side by side do not show
     their total.
 46. A field may be named in the plural: `between kinds`, `between activities`.
+47. `passes` and `rises in every` name no number field, so the subject must have
+    just one.
+48. What a message is compared with may stand out as much as what it is about,
+    and not more.
 
 ## 8. Not built
 
@@ -512,4 +537,5 @@ Relations (`must:`, `should:`) other than those above. Subjects in other
 models but an activity of a system. Any transformation but the one above. Presses
 inside a drawing: a view is drawn with `--after`. Parts within parts. What a
 transformation makes of `reader can:`, which is not among the aspects it
-accounts for. A remark on a message that emphasis does not serve.
+accounts for. Messages about steps, such as
+"23 is found in 3 looks among 10 numbers".

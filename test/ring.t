@@ -56,7 +56,7 @@ The message, and what the numbers come to:
   exit 1
   $ try 's/is half of the minutes/takes long/'
     - The message is not of a form this version can check. [line 43]
-    - The message "Fitting parts takes long" is not checked. This version checks "in WHEN, A passes B" and "A is half of the F".
+    - The message "Fitting parts takes long" is not checked. This version checks: "in WHEN, A passes B", "A is half of the F", "A is 38% of the F", "A has the most F", "A has more F than B", "A rises in every WHEN", "A rises from 12 to 41 F", "A rises from 15% to 38% of the F".
   exit 1
   $ try 's/| 30      |/| 30.5    |/'
     - There is a tick for each minute, and Fitting parts has 30.5 minutes. [line 19]
@@ -78,7 +78,7 @@ The message, and what the numbers come to:
     - "each minute" is for a number of them, and minutes is one of 8, 12, long, 6, 4. [line 19]
     - A sum is of numbers, and minutes is one of 8, 12, long, 6, 4. [line 28]
     - There is no tick of Fitting parts to emphasise. [line 32]
-    - The message "Fitting parts is half of the minutes" is not checked. This version checks "in WHEN, A passes B" and "A is half of the F".
+    - The message "Fitting parts is half of the minutes" is not checked. This version checks: "in WHEN, A passes B", "A is half of the F", "A is 38% of the F", "A has the most F", "A has more F than B", "A rises in every WHEN", "A rises from 12 to 41 F", "A rises from 15% to 38% of the F".
   exit 1
 
 The texts:
