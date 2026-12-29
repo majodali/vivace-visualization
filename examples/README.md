@@ -2,9 +2,8 @@
 
 Seven descriptions in a sketched notation, chosen to pull the core
 model ([docs/model.md](../docs/model.md)) in different directions.
-The prototype reads Repairs by quarter, Shop overview, Binary search
-and Steps to strip ([docs/reference.md](../docs/reference.md)); the
-rest are still sketches.
+The prototype reads and draws all of them
+([docs/reference.md](../docs/reference.md)).
 All data is invented.
 
 | Example | Kind | Tests |
@@ -18,4 +17,6 @@ All data is invented.
 | [steps-to-strip.vis](steps-to-strip.vis) | One visualization transformed into another | A transformation as a description: what is kept, what is left out |
 
 The shop's system and records are Vivace's `repairs.system` and
-`repairs.data`, in `examples/systems/` of `majodali/vivace`.
+`repairs.data`, in `examples/systems/` of `majodali/vivace`. [repairs.system](repairs.system)
+and [repairs.data](repairs.data) are copies, taken unchanged at commit
+`2bd2a46`, for Shop activity and Book a repair to read.

@@ -1,0 +1,21 @@
+visualization Loans by month
+  message: in May, audio passes film
+
+  subject:
+    loans made: loans for each kind and month
+      | kind \ month | March | April | May | June |
+      | books        | 60    | 58    | 55  | 57   |
+      | film         | 34    | 32    | 27  | 22   |
+      | audio        | 15    | 24    | 31  | 38   |
+
+  a line for each kind
+    through a point for each record of the kind, in order of month
+      across shows month
+      up shows loans, from 0
+    colour shows kind
+    a text at the last point
+      says kind
+
+  emphasis:
+    the line of audio, strong
+    other lines, quiet

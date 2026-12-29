@@ -55,12 +55,16 @@ After the second trials (V5):
 - Emphasis does not change a property that shows something.
 - What a subject has and nothing shows is remarked on.
 
+Before the third slice (V7):
+
+- A transformation accounts for each aspect of what it takes.
+
 ## 4. Intent: three forms to compare
 
 | Form | Example | Could support |
 |---|---|---|
 | Words | `intent: see how the mix of work is changing` | Reading only |
-| Reader tasks, naming parts of the subject | `reader can: compare repairs between kinds` | Checking that the representation suits the task; suggesting one |
+| Reader tasks, naming parts of the subject | `reader can: compare repairs between kinds` | Checking that the representation suits the task (built, V13); suggesting one |
 | A message that is a claim about the subject | `message: in Q3, cargo passes city` | Checking that the claim is true; deciding emphasis |
 
 The examples use all three between them. In

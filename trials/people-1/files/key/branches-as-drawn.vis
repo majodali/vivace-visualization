@@ -1,0 +1,15 @@
+visualization Loans by branch, as drawn
+  subject:
+    branches:
+      | branch  | loans |
+      | Main    | 410   |
+      | Park    | 150   |
+      | Station | 265   |
+
+  a text at the top, its title
+    says "Loans in June"
+
+  a bar for each branch, top to bottom, in order of loans, least first
+    length shows loans, from 0
+    a text beside it
+      says branch and loans

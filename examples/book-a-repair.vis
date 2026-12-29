@@ -3,9 +3,9 @@
 visualization Book a repair
   subject: data Shop records
   reader can:
-    choose a customer's bicycle
-    book a job for it
-    see whether the booking was made
+    choose a bicycle of the customer
+    book a job for the bicycle
+    tell how the booking ended
 
   view state:
     customer: a customer, if any
@@ -34,7 +34,7 @@ visualization Book a repair
     a text
       present when there is a result
       says, by result:
-        booked: "Booked. The job is " and the job's job number
+        booked: "Booked. The job is" and the job's job number
         already in the workshop: "This bicycle is already in the workshop."
 
   when customer changes: bicycle, result and job are cleared
@@ -46,5 +46,9 @@ visualization Book a repair
       button is not enabled
     when customer is Ana Lima:
       choice of bicycle offers: WTU123, GX99817, BB70022
-    when bicycle is GX99817 and the button is pressed:
+    when bicycle is WTU123 and the button is pressed, ending booked, giving J-6:
+      the text says "Booked. The job is J-6"
+    when bicycle is GX99817:
+      present: choice of customer, choice of bicycle, button
+    when the button is pressed, ending already in the workshop:
       the text says "This bicycle is already in the workshop."

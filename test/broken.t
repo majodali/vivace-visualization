@@ -11,7 +11,7 @@ A message that is not true, one already true before, and one of another form:
     - The message does not hold: cargo was above city already in Q3. [line 31]
     - What is expected and refused was not tried, as there are problems.
   $ try repairs-by-quarter.vis 's/^  message: .*/  message: cargo is doing well/'
-    - The message "cargo is doing well" is not checked. This version checks "in WHEN, A passes B".
+    - The message "cargo is doing well" is not checked. This version checks: "in WHEN, A passes B", "A is half of the F", "A is 38% of the F", "A has the most F", "A has more F than B", "A rises in every WHEN", "A rises from 12 to 41 F", "A rises from 15% to 38% of the F".
     - The message is not of a form this version can check. [line 50]
 
 A property given what it cannot show:
@@ -20,11 +20,11 @@ A property given what it cannot show:
     - What is expected and refused was not tried, as there are problems.
     - measure is a number, and kind is one of road, city, cargo. [line 27]
     - up shows a number, and kind is one of road, city, cargo. [line 18]
-  $ try repairs-by-quarter.vis 's/^    when: quarter/    when: kind/'
+  $ try repairs-by-quarter.vis 's/^    time: quarter/    time: kind/'
     - "in order of" needs something in order, and kind is one of road, city, cargo. [line 16]
     - What is expected and refused was not tried, as there are problems.
     - across shows words that have an order, and kind is one of road, city, cargo. [line 17]
-    - when is a field with an order, and kind is one of road, city, cargo. [line 26]
+    - time is a field with an order, and kind is one of road, city, cargo. [line 26]
   $ try repairs-by-quarter.vis 's/^    series: kind/    series: color/'
     - What is expected and refused was not tried, as there are problems.
     - series is a field, and the subject has no field "color". [line 28]
@@ -57,11 +57,17 @@ The table:
     - There is no line of cargo to emphasise. [line 34]
     - What is expected and refused was not tried, as there are problems.
 
-What is left unsaid (a remark): no label, and then no colour either.
+What is left unsaid: no label, so what the template says a reader can do is
+not so. Without that said, a remark; and then no colour either.
 
   $ try repairs-by-quarter.vis '/a text at the last point/,/says series/d'
+    - A reader cannot compare the measure between series at one time: nothing says which kind a line is for. [line 13]
+    - A reader cannot follow the measure of one series over time: nothing says which kind a line is for. [line 12]
+    - What is expected and refused was not tried, as there are problems.
+  $ try repairs-by-quarter.vis '/^  reader can:/,/at one time/d; /a text at the last point/,/says series/d'
     - Colour shows kind, and nothing says which colour is which.
-  $ try repairs-by-quarter.vis '/a text at the last point/,/says series/d; /colour shows series/d'
+  $ try repairs-by-quarter.vis '/^  reader can:/,/at one time/d; /a text at the last point/,/says series/d; /colour shows series/d'
+    - Nothing here shows anything by colour, so there is no guide to leave out.
     - Nothing says which kind a line is for.
 
 A value that is not one value:

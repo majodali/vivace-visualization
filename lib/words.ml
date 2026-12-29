@@ -52,3 +52,10 @@ let key s =
   | None -> Option.map (fun k -> (k, "")) (drop_end ":" s)
 
 let list = String.concat ", "
+
+(** A number as a person writes one: digits, with a sign or a decimal point. Not
+    [0x3E], [1_000] or [1e5]. *)
+let number s =
+  let digits = String.exists (fun c -> c >= '0' && c <= '9') s in
+  let plain c = (c >= '0' && c <= '9') || c = '.' || c = '-' || c = '+' in
+  if digits && String.for_all plain s then float_of_string_opt s else None

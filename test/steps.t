@@ -5,7 +5,7 @@ it a strip for print.
   How binary search works (a visualization in 6 steps, checked in 6 views)
   
   Remarks (1)
-    - The message "23 is found in 3 looks among 10 numbers" is not checked. This version checks "in WHEN, A passes B".
+    - The message "23 is found in 3 looks among 10 numbers" is not checked. This version checks: "in WHEN, A passes B", "A is half of the F", "A is 38% of the F", "A has the most F", "A has more F than B", "A rises in every WHEN", "A rises from 12 to 41 F", "A rises from 15% to 38% of the F".
   
   Chosen by the tool (3)
     - a key beneath, for in play, looked at, found
@@ -24,7 +24,7 @@ it a strip for print.
   Binary search, printed (a visualization in 6 panels)
   
   Remarks (1)
-    - The message "23 is found in 3 looks among 10 numbers" is not checked. This version checks "in WHEN, A passes B".
+    - The message "23 is found in 3 looks among 10 numbers" is not checked. This version checks: "in WHEN, A passes B", "A is half of the F", "A is 38% of the F", "A has the most F", "A has more F than B", "A rises in every WHEN", "A rises from 12 to 41 F", "A rises from 15% to 38% of the F".
   
   Chosen by the tool (3)
     - a key beneath, for in play, looked at, found
@@ -78,7 +78,7 @@ its narration, and a level that is not one:
 Nothing the viewer can do goes forward:
 
   $ try binary-search.vis 's/^  viewer can: .*/  viewer can: go back/'
-    - Only the first step can be seen: nothing the viewer can do goes forward. [line 49]
+    - Only the first step can be seen: nothing the viewer can do goes forward. [line 51]
     - What is expected and refused was not tried, as there are problems.
   $ try binary-search.vis '/^  viewer can: /d'
     - "How binary search works" has 6 steps, and nothing lets the viewer go from one to the next. Say what the viewer can do, as in "viewer can: go to the next step". [line 3]
@@ -87,7 +87,7 @@ Nothing the viewer can do goes forward:
 An expectation that does not come out:
 
   $ try binary-search.vis 's/cells in play say: 23, 38/cells in play say: 23, 56/'
-    - cells in play: expected 23, 56, and there is 23, 38. [line 54]
+    - cells in play: expected 23, 56, and there is 23, 38. [line 56]
 
 The transformation must say what becomes of everything it takes:
 

@@ -34,12 +34,14 @@ visualization How binary search works
       narration: "Look near the middle: 16. Too small."
     Drop the left
       in play: 6 to 10
+      looked at: none
       narration: "So 23 is not here, nor anywhere to the left."
     Second look
       looked at: 8
       narration: "The middle of what is left: 56. Too big."
     Drop the right
       in play: 6 to 7
+      looked at: none
       narration: "So 23 is not here, nor anywhere to the right."
     Third look
       looked at: 6

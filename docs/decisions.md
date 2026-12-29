@@ -98,3 +98,124 @@ composing and decomposing. Taken up as a proposal in
 *Chosen in building, open to correction:* items 10 to 17 of
 [reference.md §7](reference.md#7-chosen-in-building). Item 15 is a rule
 and needs a ruling.
+
+## V7. Three rulings before the activity diagrams (2026-12-28)
+
+Ruled, as recommended after the review of 2026-12-23:
+
+1. A transformation accounts for each aspect of what it takes: kept, left
+   out with a reason, or made into something. One that does not is a
+   problem.
+2. Binary search says `looked at: none` where a cell is dropped. View state
+   carries over as in V4, with no exception for a look (B5).
+3. `shop-activity.vis` shows that a known customer ends the activity.
+
+Approved with them: the third slice, the activity diagrams.
+
+*Chosen in building, open to correction:* the words of the third ruling,
+`a text at its foot` that says `"the activity" and the branch's ending`;
+and items 18 to 27 of [reference.md §7](reference.md#7-chosen-in-building).
+
+## V8. Every ending of the shop's activity is shown (2026-12-28)
+
+Ruled, as recommended: `shop-activity.vis` shows the three branches that
+stop the activity and have no steps, as well as the one that has.
+
+*Chosen in building, open to correction:* `a text for each branch that has
+no steps`, `beneath the arrow of the branch's step`, saying "if already
+started: the activity stops".
+
+## V9. Three rulings before the booking form (2026-12-28)
+
+Ruled, as recommended:
+
+1. The prototype never runs an operation. An expectation says how it ends:
+   `the button is pressed, ending already in the workshop`. That every
+   ending is covered is checked against the data model (V4). A wrong claim
+   about which records end which way is not caught here.
+2. Each `when` in `expect:` follows from the view the one before it left,
+   beginning at first (M5 of the first reading trial).
+3. `present:` is the whole list of what is on the screen.
+
+Approved with them: the fourth slice, the booking form.
+
+*Chosen in building, open to correction:* `, giving J-6`, for what
+identifies the record the operation gives; and items 28 to 34 of
+[reference.md §7](reference.md#7-chosen-in-building).
+
+## V10. Four rulings before the infographic (2026-12-28)
+
+Ruled, as recommended:
+
+1. A message may say that a thing is a stated share of a total, and is
+   checked: `Fitting parts is half of the minutes`. The example's message
+   is now that, and no longer "half the hour is spent fitting parts".
+2. Numbers in the infographic's texts come from the subject. New for it:
+   `the minutes of Fitting parts`, a field for the record that a value of
+   another names. The notes say `activity and minutes and "min"`.
+3. A picture's name says what is pictured. The renderer has drawings of its
+   own, beginning with the five in the example, and says so when it has none.
+4. `style:` is a wish. Any words are allowed, those the tool knows are
+   followed, and the rest are remarked on. It never makes a description
+   unsound.
+
+Approved with them: the fifth slice, the infographic.
+
+*Chosen in building, open to correction:* items 35 to 43 of
+[reference.md §7](reference.md#7-chosen-in-building).
+
+## V11. The first trial with people compares the notation with English (2026-12-28)
+
+Ruled, as recommended: in [people trial 1](../trials/people-1/plan.md) the
+notation is compared with plain English, which people use now and need not
+learn.
+
+Left open then: who takes part and who runs it, and the limits set beforehand
+(its §4 and §6).
+
+## V12. The limits of the first trial with people (2026-12-28)
+
+Accepted as they stand: the results in
+[people trial 1, §4](../trials/people-1/plan.md#4-what-would-change-the-language),
+and what each would lead to. They are not changed once anyone has taken part.
+
+Still open: who takes part, how many, and who runs it.
+
+## V13. What a reader can do is checked (2026-12-28)
+
+Ruled:
+
+1. Tasks about data, diagrams and forms are all checked, in a few exact forms.
+   (Recommended was data alone, the rules for the others being less certain.)
+2. A task in other words is remarked on as not checked, as recommended.
+3. A task that nothing serves is a problem, and one served poorly a remark, as
+   recommended.
+
+*Chosen in building, open to correction:* the forms and what serves each
+([reference.md §5](reference.md#what-a-reader-can-do), and §7, items 44 to
+46); and the parameter `when` of Change over time, now `time`, so that its task
+reads "over time".
+
+Accepted afterwards: the new wording of seven of the examples' eleven tasks.
+
+## V14. More kinds of message are checked (2026-12-29)
+
+Ruled, as recommended:
+
+1. Four more kinds are checked: most and least, more and fewer, rise and fall,
+   and percentages. "Cargo rises" alone could mean two things and is not read.
+2. A percentage is true when it is right to the digits written: 38.3% may be
+   called 38%, and not 39%. Shares in words stay exact.
+3. "23 is found in 3 looks among 10 numbers" stays a remark. Claims about steps
+   wait for a second case.
+4. A remark is made when the picture does not make what its message is about
+   stand out.
+
+*Chosen in building, open to correction:* items 47 and 48 of
+[reference.md §7](reference.md#7-chosen-in-building); no remark on emphasis
+where this version cannot draw it, as on bars; and a misspelt name in `in Q3,
+carga passes city` is now a problem, where it was a remark.
+
+## V15. The maintainer runs the two try-outs of the trial with people (2026-12-29)
+
+Ruled. Still open: who takes part, and who runs the eight sessions that count.

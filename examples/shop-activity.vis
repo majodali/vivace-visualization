@@ -5,7 +5,7 @@ subject: activity Bring a first bicycle in, of system Repair shop
 visualization Who does what, in order
   reader can:
     follow the steps in order
-    see who acts in each step
+    tell who acts in each step
 
   a column for each participant
     a text at the top
@@ -23,6 +23,12 @@ visualization Who does what, in order
     around the arrows of the branch's steps
     a text in its corner
       says the branch's condition
+    a text at its foot
+      says "the activity" and the branch's ending
+
+  a text for each branch that has no steps
+    beneath the arrow of the branch's step
+    says "if ", the branch's condition, ": the activity ", the branch's ending
 
   must:
     users are left of components
@@ -36,7 +42,7 @@ visualization Who does what, in order
     frames: 1, around 1 arrow
 
 visualization Who deals with whom
-  reader can: see which participants deal with each other
+  reader can: tell which participants have a step between them
 
   a box for each participant
     a text inside
