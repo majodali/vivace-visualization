@@ -1,0 +1,122 @@
+# One shelf as it stood on Monday, and the same shelf now. A book is a day.
+# The week the floor lost is pushed in at the left, and the row slides
+# towards an upright that cannot move. The empty places are the days to spare.
+
+visualization The library since Monday
+  intent: know in a minute what is different, what it affects, and whether opening day holds
+  message: To spare falls from 8 to 1 days
+  reader can:
+    compare days to spare between plans
+    read days to spare of each plan
+    tell what pushed the row along  # stretched
+    tell what else is different, and whether opening waits for it  # stretched
+
+  also so: each task that opening needs is done before opening day  # stretched
+
+  subject:
+    row: days for each set and plan
+      | set \ plan     | on Monday | now |
+      | Late week      | 0         | 7   |
+      | Shelving       | 7         | 7   |
+      | Books moved in | 14        | 14  |
+      | Staff training | 7         | 7   |
+      | To spare       | 8         | 1   |
+    tasks, in order:
+      | task            | on Monday       | now     | what it means                                      |
+      | Floor           | 9 May           | 16 May  | The supplier is a week late                        |
+      | Shelving        | 16 May          | 23 May  | Waits for the floor                                |
+      | Books moved in  | 30 May          | 6 June  | Waits for the shelving                             |
+      | Staff training  | 6 June          | 13 June | Waits for the books and the computers              |
+      | Wiring          | 12 May          | 12 May  | No change                                          |
+      | Computers       | 23 May          | 20 May  | 3 days early, which gains no time: training also waits for the books |
+      | Signs           | 2 June          | 2 June  | Same date. Made by Priya now, not the contractor   |
+      | Press day       | 10 June         | 10 June | Same date. The books are in 4 days before it, on Monday 11 |
+      | Fire inspection | not in the plan | 11 June | New. Must be passed before opening, 3 days between them |
+      | Café licence    | 28 May          | no date | The council has not answered. The café can open after the library |
+    opening day: 14 June
+
+  a text at the top, its title, large
+    says "Opening day still holds, by one day"
+  a text below the title
+    says "The floor is a week late. That makes shelving, books and staff training a week late too, and uses up seven of the eight days to spare. Lose one more, and training ends on opening day."
+
+  a shelf for each plan, top to bottom, in order: on Monday, now
+    across shows date, the same in both, 19 pixels a day, from 9 May to 14 June  # stretched
+    strength shows plan: now is full, on Monday is faint
+    height shows nothing: now is taller, as it is the one that counts  # stretched
+    a text above its left end
+      says the plan
+    a run of books for Floor, from beyond the picture's left edge to 9 May  # stretched
+      because: the brief does not say when the floor began  # stretched
+    a book for each day of each set but To spare, in order, left to right, touching
+      colour shows set, the same in both shelves
+    an empty place for each day of To spare, left to right, up to the upright  # stretched
+      outline shows that no book is there: dashed  # stretched
+    a band across the books of each set, Floor's too  # stretched
+      a text inside
+        says the set
+    a label on the shelf's edge, its right end where each task ends  # stretched
+      says "by ", the date the task is done by
+      Floor ends where Late week does, if there is one  # stretched
+    a text above the empty places, with a line as wide as they are  # stretched
+      says days of To spare, " days to spare", or " day to spare" for one  # stretched
+
+  a text above the books of Late week, joined to them by a short line  # stretched
+    says "The floor's supplier is late"
+  a text inside the band of Late week, in place of its name
+    says "+ ", the days of Late week, " days"
+    an arrow after it, to the right: it pushes what follows  # stretched
+
+  an upright, from the top of the picture through both shelves, at opening day  # stretched
+    must: it stands at one place across in both shelves, and nothing on a shelf passes it
+    bolts at its top and foot say that it cannot move  # stretched
+  a doorway to the right of the upright, full of light  # stretched
+    side of the upright shows whether opening can wait for it: left is before opening, right may come after  # stretched
+    a text at the top
+      says "Opening day", "Saturday 14 June", "Announced. It cannot move."
+    a cup, for the café licence
+      its steam is a question mark, as it has no date  # stretched
+      a text below it
+        says "Café licence", "No date. It was 28 May. The council has not answered.", "The café can open after the library."
+
+  a bookmark for each task not on the shelf, hanging from the shelf of now  # stretched
+    of: Wiring, Computers, Signs, Press day, Fire inspection
+    across shows the date it is done by now, the same as the books
+    fill shows whether it differs from Monday: different is filled, the same is empty
+    a text beside it
+      says the task, the date, and what it means
+      may run past the upright: the bookmark's line tells the date, and its text does not  # stretched
+    for Fire inspection
+      a tag above the text
+        says "NEW"
+
+  emphasis:
+    the title, strong
+    the books of Late week, the empty place of now and its text, strong, in one colour that nothing else has  # stretched
+    the bookmark of Fire inspection, strong by a thicker line and a larger text, second to those  # stretched
+    the shelf of on Monday, the bookmarks of Wiring and Press day, quiet
+
+  reading order: the title, the empty places, the late week, the doorway, the bookmarks  # stretched
+
+  guides:
+    colour: none, the bands are labelled
+    across: the labels on the shelves' edges, and no axis besides
+    a book: a text above the shelf of on Monday, "Each book is one day"  # stretched
+    fill of a bookmark: a key left of the bookmarks, under "Other tasks": changed, not changed
+
+  style:
+    a library's bookcase, flat, calm wall, light through the door
+    bunting across the top of the doorway: the day is one to look forward to
+    sets differ a little in height, as books do
+
+  must:
+    no text overlaps another
+    a book has the same width in both shelves
+  should:
+    each bookmark's text is right of its bookmark, but for Press day, which has room only on the left  # stretched
+
+  expect:
+    books of Late week, Shelving, Books moved in and Staff training: 28 on Monday, 35 now
+    empty places: 8 on Monday, 1 now
+    bookmarks: 5
+    the message holds

@@ -1,0 +1,326 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" font-family="Verdana, DejaVu Sans, Helvetica, Arial, sans-serif">
+<title>Why pool visits fell in October, and how sure we are</title>
+<defs>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6ccbd3"/><stop offset="0.07" stop-color="#3aa5b6"/><stop offset="0.16" stop-color="#1c7590"/><stop offset="0.5" stop-color="#12506f"/><stop offset="0.8" stop-color="#0a2f50"/><stop offset="1" stop-color="#071f38"/></linearGradient>
+<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd6dc" stop-opacity="0.34"/><stop offset="1" stop-color="#1c7590" stop-opacity="0.5"/></linearGradient>
+<clipPath id="b"><rect x="412" y="212" width="272" height="176" rx="16"/><circle cx="467" cy="385" r="20"/><circle cx="590" cy="385" r="20"/></clipPath>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf7ea"/><stop offset="1" stop-color="#fbe6cb"/></linearGradient>
+</defs>
+<rect width="1000" height="700" fill="url(#s)"/>
+<text x="24" y="38" font-size="27" fill="#12304a" font-weight="bold" text-anchor="start" >Pool visits fell 18% in October.</text>
+<text x="24" y="71" font-size="27" fill="#12304a" font-weight="bold" text-anchor="start" >The evening bus stopping probably caused most of it.</text>
+<text x="24" y="96" font-size="15" fill="#3c566b" font-weight="normal" text-anchor="start" >Stone is evidence. The deeper the water, the less sure we are. Dashed means not done yet.</text>
+<path d="M388 330 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 L1000 700 L388 700 Z" fill="url(#w)"/>
+<rect x="388" y="686" width="612" height="14" fill="#33485a"/>
+<path d="M400 518 H562 V530 H554 V672 H562 V685 H400 V672 H408 V530 H400 Z" fill="#eadcc0" fill-opacity="0.10" stroke="#f3e2bb" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<path d="M572 518 H700 V530 H692 V672 H700 V685 H572 V672 H580 V530 H572 Z" fill="#eadcc0" fill-opacity="0.10" stroke="#f3e2bb" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round"/>
+<text x="416" y="551" font-size="14" fill="#ffd873" font-weight="bold" text-anchor="start" >To be surer:</text>
+<text x="416" y="569" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="start" >ask the bus</text>
+<text x="416" y="585" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="start" >company how many</text>
+<text x="416" y="601" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="start" >got off at the</text>
+<text x="416" y="617" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="start" >pool’s stop</text>
+<text x="416" y="643" font-size="16" fill="#fff" font-weight="bold" text-anchor="start" >Free</text>
+<text x="416" y="662" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="start" >Takes a week</text>
+<text x="588" y="551" font-size="14" fill="#ffd873" font-weight="bold" text-anchor="start" >Or:</text>
+<text x="588" y="569" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="start" >survey the</text>
+<text x="588" y="585" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="start" >visitors</text>
+<text x="588" y="643" font-size="16" fill="#fff" font-weight="bold" text-anchor="start" >£300</text>
+<text x="588" y="662" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="start" >Three weeks</text>
+<rect x="412" y="212" width="272" height="176" rx="16" fill="#d5342b"/>
+<rect x="412" y="274" width="272" height="30" fill="#fff4df"/>
+<text x="556.0" y="295" font-size="15" fill="#d5342b" font-weight="bold" text-anchor="middle" >EVENING BUS, ROUTE 14</text>
+<rect x="426.0" y="228" width="42" height="36" rx="4" fill="#c5dbe2"/>
+<rect x="475.5" y="228" width="42" height="36" rx="4" fill="#c5dbe2"/>
+<rect x="525.0" y="228" width="42" height="36" rx="4" fill="#c5dbe2"/>
+<rect x="574.5" y="228" width="42" height="36" rx="4" fill="#c5dbe2"/>
+<rect x="624.0" y="228" width="42" height="36" rx="4" fill="#c5dbe2"/>
+<rect x="426.0" y="314" width="42" height="34" rx="4" fill="#c5dbe2"/>
+<rect x="475.5" y="314" width="42" height="34" rx="4" fill="#c5dbe2"/>
+<rect x="525.0" y="314" width="42" height="34" rx="4" fill="#c5dbe2"/>
+<rect x="574.5" y="314" width="42" height="34" rx="4" fill="#c5dbe2"/>
+<rect x="624" y="314" width="46" height="66" rx="4" fill="#c5dbe2"/><line x1="647" y1="314" x2="647" y2="380" stroke="#d5342b" stroke-width="3"/>
+<circle cx="467" cy="385" r="20" fill="#20262c"/><circle cx="467" cy="385" r="8" fill="#b9c2c8"/>
+<circle cx="590" cy="385" r="20" fill="#20262c"/><circle cx="590" cy="385" r="8" fill="#b9c2c8"/>
+<circle cx="676" cy="357" r="0" fill="#ffd873"/><path d="M388 330 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 q 12.75 -7 25.5 0 t 25.5 0 L694 408 L388 408 Z" fill="url(#f)" clip-path="url(#b)"/>
+<rect x="0" y="312" width="394" height="388" fill="#eadcc0"/>
+<rect x="0" y="312" width="402" height="12" rx="3" fill="#fffaf0" stroke="#c9b48c"/>
+<line x1="0" y1="440" x2="394" y2="440" stroke="#c9b48c" stroke-width="3"/>
+<line x1="0" y1="566" x2="394" y2="566" stroke="#c9b48c" stroke-width="3"/>
+<line x1="394" y1="324" x2="394" y2="405" stroke="#c9b48c" stroke-width="2"/><line x1="394" y1="517" x2="394" y2="700" stroke="#c9b48c" stroke-width="2"/>
+<path d="M394 405 H706 V505 q0 12 -12 12 H394 Z" fill="#eadcc0" stroke="#c9b48c" stroke-width="2"/>
+<text x="408" y="426" font-size="13.5" fill="#12304a" font-weight="bold" text-anchor="start" >Evening visits by members fell</text>
+<text x="408" y="448" font-size="12.5" fill="#12304a" font-weight="normal" text-anchor="start" >Live along route 14</text>
+<rect x="549" y="438" width="100" height="12" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/><rect x="548" y="437" width="41" height="14" fill="#1c93a3"/>
+<text x="698" y="448.5" font-size="13" fill="#12304a" font-weight="bold" text-anchor="end" >−60%</text>
+<text x="408" y="469" font-size="12.5" fill="#12304a" font-weight="normal" text-anchor="start" >Other members</text>
+<rect x="549" y="459" width="100" height="12" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/><rect x="548" y="458" width="91" height="14" fill="#1c93a3"/>
+<text x="698" y="469.5" font-size="13" fill="#12304a" font-weight="bold" text-anchor="end" >−10%</text>
+<text x="408" y="490" font-size="12.5" fill="#6b5530" font-weight="normal" text-anchor="start" >From member cards, which only</text>
+<text x="408" y="507" font-size="12.5" fill="#6b5530" font-weight="normal" text-anchor="start" >40% of visitors have.</text>
+<circle cx="32.0" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="32.0" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="45.4" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="45.4" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="45.4" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="45.4" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="45.4" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="45.4" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="45.4" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="45.4" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="45.4" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="58.8" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="58.8" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="58.8" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="58.8" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="58.8" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="58.8" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="58.8" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="58.8" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="58.8" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="72.2" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="72.2" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="72.2" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="72.2" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="72.2" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="72.2" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="72.2" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="72.2" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="72.2" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="85.6" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="85.6" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="85.6" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="85.6" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="85.6" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="85.6" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="85.6" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="85.6" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="85.6" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="99.0" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="99.0" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="99.0" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="99.0" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="99.0" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="99.0" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="99.0" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="99.0" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="99.0" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="112.4" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="112.4" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="112.4" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="112.4" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="112.4" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="112.4" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="112.4" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="112.4" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="112.4" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="125.8" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="125.8" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="125.8" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="125.8" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="125.8" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="125.8" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="125.8" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="125.8" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="125.8" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="139.2" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="139.2" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="139.2" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="139.2" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="139.2" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="139.2" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="139.2" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="139.2" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="139.2" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="152.60000000000002" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="152.60000000000002" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="152.60000000000002" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="152.60000000000002" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="152.60000000000002" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="152.60000000000002" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="152.60000000000002" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="152.60000000000002" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="152.60000000000002" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="166.0" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="166.0" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="166.0" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="166.0" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="166.0" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="166.0" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="166.0" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="166.0" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="166.0" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="179.4" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="179.4" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="179.4" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="179.4" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="179.4" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="179.4" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="179.4" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="179.4" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="179.4" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="192.8" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="192.8" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="192.8" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="192.8" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="192.8" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="192.8" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="192.8" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="192.8" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="192.8" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="206.20000000000002" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="206.20000000000002" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="206.20000000000002" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="206.20000000000002" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="206.20000000000002" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="206.20000000000002" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="206.20000000000002" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="206.20000000000002" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="206.20000000000002" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="219.6" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="219.6" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="219.6" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="219.6" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="219.6" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="219.6" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="219.6" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="219.6" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="219.6" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="233.0" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="233.0" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="233.0" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="233.0" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="233.0" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="233.0" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="233.0" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="233.0" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="233.0" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="246.4" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="246.4" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="246.4" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="246.4" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="246.4" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="246.4" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="246.4" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="246.4" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="246.4" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="259.8" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="259.8" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="259.8" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="259.8" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="259.8" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="259.8" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="259.8" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="259.8" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="259.8" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="273.20000000000005" cy="196" r="5.2" fill="#1c93a3"/>
+<circle cx="273.20000000000005" cy="209" r="5.2" fill="#1c93a3"/>
+<circle cx="273.20000000000005" cy="222" r="5.2" fill="#1c93a3"/>
+<circle cx="273.20000000000005" cy="235" r="5.2" fill="#1c93a3"/>
+<circle cx="273.20000000000005" cy="248" r="5.2" fill="#1c93a3"/>
+<circle cx="273.20000000000005" cy="261" r="5.2" fill="#1c93a3"/>
+<circle cx="273.20000000000005" cy="274" r="5.2" fill="#1c93a3"/>
+<circle cx="273.20000000000005" cy="287" r="5.2" fill="#1c93a3"/>
+<circle cx="273.20000000000005" cy="300" r="5.2" fill="#1c93a3"/>
+<circle cx="294.6" cy="196" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="294.6" cy="209" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="294.6" cy="222" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="294.6" cy="235" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="294.6" cy="248" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="294.6" cy="261" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="294.6" cy="274" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="294.6" cy="287" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="294.6" cy="300" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="308.0" cy="196" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="308.0" cy="209" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="308.0" cy="222" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="308.0" cy="235" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="308.0" cy="248" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="308.0" cy="261" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="308.0" cy="274" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="308.0" cy="287" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="308.0" cy="300" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="321.40000000000003" cy="196" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="321.40000000000003" cy="209" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="321.40000000000003" cy="222" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="321.40000000000003" cy="235" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="321.40000000000003" cy="248" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="321.40000000000003" cy="261" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="321.40000000000003" cy="274" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="321.40000000000003" cy="287" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="321.40000000000003" cy="300" r="4.4" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<circle cx="340.8" cy="196" r="4.4" fill="#fffdf8" stroke="#8a7f6c" stroke-width="1.8"/>
+<circle cx="340.8" cy="209" r="4.4" fill="#fffdf8" stroke="#8a7f6c" stroke-width="1.8"/>
+<circle cx="340.8" cy="222" r="4.4" fill="#fffdf8" stroke="#8a7f6c" stroke-width="1.8"/>
+<circle cx="340.8" cy="235" r="4.4" fill="#fffdf8" stroke="#8a7f6c" stroke-width="1.8"/>
+<circle cx="340.8" cy="248" r="4.4" fill="#fffdf8" stroke="#8a7f6c" stroke-width="1.8"/>
+<circle cx="340.8" cy="261" r="4.4" fill="#fffdf8" stroke="#8a7f6c" stroke-width="1.8"/>
+<circle cx="340.8" cy="274" r="4.4" fill="#fffdf8" stroke="#8a7f6c" stroke-width="1.8"/>
+<circle cx="340.8" cy="287" r="4.4" fill="#fffdf8" stroke="#8a7f6c" stroke-width="1.8"/>
+<circle cx="340.8" cy="300" r="4.4" fill="#fffdf8" stroke="#8a7f6c" stroke-width="1.8"/>
+<path d="M26 188 V183 H279.20000000000005 V188" fill="none" stroke="#1c93a3" stroke-width="1.6"/>
+<path d="M288.6 188 V183 H346.8 V188" fill="none" stroke="#12304a" stroke-width="1.6"/>
+<path d="M26 165 V160 H346.8 V165" fill="none" stroke="#6f8496" stroke-width="1.6"/>
+<text x="26" y="154" font-size="13" fill="#3c566b" font-weight="normal" text-anchor="start" >September: 5,200 visits</text>
+<text x="26" y="177" font-size="14" fill="#0f6f7d" font-weight="bold" text-anchor="start" >October: 4,264</text>
+<text x="347.8" y="177" font-size="13.5" fill="#12304a" font-weight="bold" text-anchor="end" >936 gone</text>
+<text x="24" y="350" font-size="13.5" fill="#12304a" font-weight="bold" text-anchor="start" >3 in 4 of the lost visits were evening</text>
+<circle cx="31" cy="370" r="5.2" fill="#fffdf8" stroke="#5a2d82" stroke-width="1.8"/>
+<text x="44" y="374.5" font-size="12.5" fill="#12304a" font-weight="normal" text-anchor="start" >702 in the evening</text>
+<circle cx="195" cy="370" r="5.2" fill="#fffdf8" stroke="#8a7f6c" stroke-width="1.8"/>
+<text x="208" y="374.5" font-size="12.5" fill="#12304a" font-weight="normal" text-anchor="start" >234 at other times</text>
+<text x="24" y="402" font-size="12.5" fill="#6b5530" font-weight="normal" text-anchor="start" >Counted at the gate, by the hour.</text>
+<text x="24" y="420" font-size="12.5" fill="#6b5530" font-weight="normal" text-anchor="start" >Each dot is 26 visits.</text>
+<line x1="48" y1="462" x2="48" y2="556" stroke="#12304a" stroke-width="4"/><rect x="28" y="456" width="40" height="34" rx="5" fill="#d5342b"/>
+<text x="48" y="479" font-size="16" fill="#fff" font-weight="bold" text-anchor="middle" >14</text>
+<rect x="36" y="500" width="24" height="30" fill="#fff" stroke="#12304a" stroke-width="1.5"/><path d="M40 508h16M40 514h16M40 520h10" stroke="#12304a" stroke-width="1.4"/>
+<text x="88" y="490" font-size="13.5" fill="#12304a" font-weight="bold" text-anchor="start" >The evening bus stopped</text>
+<text x="88" y="511" font-size="12.5" fill="#12304a" font-weight="normal" text-anchor="start" >Route 14, from 1 October.</text>
+<text x="88" y="531" font-size="12.5" fill="#6b5530" font-weight="normal" text-anchor="start" >From the bus company’s notice.</text>
+<g transform="translate(0 14)">
+<path d="M24 612 L42 592 H74 V632 H42 Z" fill="#fff" stroke="#12304a" stroke-width="2" stroke-linejoin="round"/><circle cx="40" cy="612" r="3.5" fill="#eadcc0" stroke="#12304a" stroke-width="1.6"/>
+<text x="59" y="619" font-size="19" fill="#12304a" font-weight="bold" text-anchor="middle" >£</text>
+<text x="88" y="600" font-size="13.5" fill="#12304a" font-weight="bold" text-anchor="start" >Not the cause: the price</text>
+<text x="88" y="621" font-size="12.5" fill="#12304a" font-weight="normal" text-anchor="start" >It has not changed since January.</text>
+<text x="88" y="641" font-size="12.5" fill="#6b5530" font-weight="normal" text-anchor="start" >From the price list.</text>
+</g>
+<rect x="24" y="112" width="66" height="24" rx="4" fill="#12304a"/>
+<text x="57.0" y="129" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle" letter-spacing="0.8">SURE</text>
+<text x="100" y="129" font-size="13.5" fill="#12304a" font-weight="normal" text-anchor="start" >Visits fell, mostly in the evening.</text>
+<rect x="412" y="112" width="104" height="24" rx="4" fill="#12304a"/>
+<text x="464.0" y="129" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle" letter-spacing="0.8">PROBABLE</text>
+<text x="412" y="156" font-size="13" fill="#12304a" font-weight="normal" text-anchor="start" >The bus stopping caused most of the fall.</text>
+<text x="412" y="175" font-size="13" fill="#12304a" font-weight="normal" text-anchor="start" >Worked out, but nobody has been asked.</text>
+<rect x="726" y="112" width="76" height="24" rx="4" fill="#12304a"/>
+<text x="764.0" y="129" font-size="14" fill="#fff" font-weight="bold" text-anchor="middle" letter-spacing="0.8">GUESS</text>
+<text x="726" y="156" font-size="13" fill="#12304a" font-weight="normal" text-anchor="start" >These may have added to it.</text>
+<text x="726" y="175" font-size="13" fill="#12304a" font-weight="normal" text-anchor="start" >Little or nothing to go on.</text>
+<rect x="774" y="222" width="16" height="106" rx="8" fill="#fff" stroke="#12304a" stroke-width="2"/><rect x="779" y="282" width="6" height="44" fill="#2f7fd0"/><path d="M792 240h7M792 254h7M792 268h7M792 282h7" stroke="#12304a" stroke-width="1.6"/>
+<ellipse cx="782" cy="328" rx="44" ry="13" fill="#fff" stroke="#12304a" stroke-width="1.5"/>
+<path d="M762 316.4 Q752 328 762 339.6 L748 336.3 Q736 328 748 319.7 Z" fill="#f08a3c"/>
+<path d="M802 316.4 Q812 328 802 339.6 L816 336.3 Q828 328 816 319.7 Z" fill="#f08a3c"/>
+<g transform="rotate(-14 928 300)"><rect x="898" y="296" width="60" height="7" fill="#12304a"/><rect x="894" y="276.0" width="10" height="48" rx="3" fill="#12304a"/><rect x="883" y="284.0" width="10" height="32" rx="3" fill="#12304a"/><rect x="952" y="276.0" width="10" height="48" rx="3" fill="#12304a"/><rect x="963" y="284.0" width="10" height="32" rx="3" fill="#12304a"/></g>
+<ellipse cx="928" cy="328" rx="44" ry="13" fill="#fff" stroke="#12304a" stroke-width="1.5"/>
+<path d="M908 316.4 Q898 328 908 339.6 L894 336.3 Q882 328 894 319.7 Z" fill="#f08a3c"/>
+<path d="M948 316.4 Q958 328 948 339.6 L962 336.3 Q974 328 962 319.7 Z" fill="#f08a3c"/>
+<text x="782" y="206" font-size="14" fill="#12304a" font-weight="bold" text-anchor="middle" >Colder water?</text>
+<text x="928" y="206" font-size="14" fill="#12304a" font-weight="bold" text-anchor="middle" >A new gym?</text>
+<text x="782" y="376" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="middle" >2 degrees colder</text>
+<text x="782" y="393" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="middle" >for 9 days, by the</text>
+<text x="782" y="410" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="middle" >pool’s log. May</text>
+<text x="782" y="427" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="middle" >have put families</text>
+<text x="782" y="444" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="middle" >off: there were</text>
+<text x="782" y="461" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="middle" >two complaints.</text>
+<text x="928" y="376" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="middle" >Opened nearby on</text>
+<text x="928" y="393" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="middle" >20 October. May</text>
+<text x="928" y="410" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="middle" >have taken some</text>
+<text x="928" y="427" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="middle" >members. Not</text>
+<text x="928" y="444" font-size="12.5" fill="#fff" font-weight="normal" text-anchor="middle" >looked into.</text>
+<rect x="726" y="554" width="122" height="24" rx="4" fill="#fff" fill-opacity="0.92"/>
+<text x="787" y="571" font-size="14" fill="#0a2f50" font-weight="bold" text-anchor="middle" letter-spacing="0.8">NOT KNOWN</text>
+<text x="726" y="601" font-size="13" fill="#fff" font-weight="normal" text-anchor="start" >Does the fall go on in</text>
+<text x="726" y="619" font-size="13" fill="#fff" font-weight="normal" text-anchor="start" >November? The count</text>
+<text x="726" y="637" font-size="13" fill="#fff" font-weight="normal" text-anchor="start" >comes on 1 December.</text>
+<g transform="rotate(9 938 640)" opacity="0.85"><rect x="902" y="594" width="72" height="84" rx="4" fill="#c9d8e2"/><rect x="902" y="594" width="72" height="22" rx="4" fill="#6d8ca3"/></g>
+<text x="941" y="612" font-size="13" fill="#fff" font-weight="bold" text-anchor="middle" transform="rotate(9 938 640)">NOV</text>
+<text x="938" y="664" font-size="40" fill="#0a2f50" font-weight="bold" text-anchor="middle" transform="rotate(9 938 640)">?</text>
+</svg>

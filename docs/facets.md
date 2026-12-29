@@ -61,7 +61,8 @@ calls for them.
 ## 5. Order (proposed)
 
 1. Change, certainty and choice, as they are what agents most often have to get
-   across. [Comparison 1](../trials/comparison-1/task.md) uses all three.
+   across. [Comparison 1](../trials/comparison-1/results.md) used all three, and
+   found what the language could not say of them (its §4).
 2. Answering back, and attention over many exchanges. Neither can be tried on
    one still picture.
 3. Means, 3D among them, each on a need where it is predicted to win and one

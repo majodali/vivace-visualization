@@ -1,0 +1,124 @@
+# Four possible causes stand on diving platforms above the pool. From each a
+# ladder goes down to the water that is missing. A rung is a piece of evidence.
+
+visualization Why visits to the pool fell
+  intent: let the pool's manager answer the council: what happened, why, how sure that is, and what would make it surer
+  message: the evening bus is probably the cause of most of the fall, and one rung is missing
+
+  reader can:
+    read visits of each month
+    tell which cause is likely, which are guesses and which is ruled out
+    tell for each cause which evidence is firm, partial and missing
+    tell what would fill the missing rung, at what cost and in what time
+
+  subject:
+    months, in order:
+      | month     | visits |
+      | September | 5200   |
+      | October   | 4264   |
+    causes, in order:                                                      # stretched
+      | cause           | verdict                                | standing  | picture     |
+      | The evening bus | Probably caused most of the fall       | probable  | bus         |
+      | Colder water    | A guess                                | guess     | thermometer |
+      | A new gym       | A guess                                | guess     | dumbbell    |
+      | The price       | Not the cause                          | ruled out | price tag   |
+    evidence of each cause, in order from the cause to the fall:           # stretched
+      | cause           | place | words                                           | source                                        | standing |
+      | The evening bus | 1     | Route 14 stopped on 1 October                   | Bus company's notice                          | firm     |
+      | The evening bus | 2     | Evening visits by members fell                  | Member cards, which only 40% of visitors have | partial  |
+      | The evening bus | 3     | Nobody has been asked. To be surer:             | none                                          | missing  |
+      | The evening bus | 4     | 75% of the fall, 702 visits, was in the evening | Counted at the gate, by the hour              | firm     |
+      | Colder water    | 1     | 2 degrees colder for 9 days                     | Pool's log                                    | firm     |
+      | Colder water    | 2     | Two complaints                                  | none                                          | partial  |
+      | Colder water    | 3     | It may have put families off                    | none                                          | missing  |
+      | Colder water    | 4     | none                                            | none                                          | missing  |
+      | A new gym       | 1     | Opened nearby on 20 October                     | none                                          | firm     |
+      | A new gym       | 2     | It may have taken some members. Not looked into | none                                          | missing  |
+      | A new gym       | 3     | none                                            | none                                          | missing  |
+      | A new gym       | 4     | none                                            | none                                          | missing  |
+      | The price       | 1     | Not changed since January                       | Price list                                    | firm     |
+    how far evening visits fell, by members:                               # stretched
+      | who                   | fell |
+      | living along route 14 | 60%  |
+      | other members         | 10%  |
+    ways to be surer about The evening bus:                                # stretched
+      | way                                                             | cost | time        |
+      | Ask the bus company how many got off at the pool's stop         | free | one week    |
+      | Survey visitors                                                 | £300 | three weeks |
+    not known: whether the fall goes on in November, until the count on 1 December   # stretched
+
+  a text at the top, its title
+    says "Visits to the pool fell by 18% in October."
+  a text below the title
+    says "The loss of the evening bus is probably the cause of most of it."
+
+  a pool, seen from the side, across the foot of the picture               # stretched
+    a level for each month, across the whole pool                          # stretched
+      up shows visits, from 0 at the pool's floor
+      a text at the level
+        says month and visits
+    water from the floor up to the level of October                        # stretched
+    a gap between the level of September and the level of October          # stretched
+      outline is dashed, as of water that is not there                     # stretched
+      a text inside
+        says "936 fewer visits, 18%"
+    a text in the water
+      says "Both counted at the gate"
+
+  a platform for each cause, left to right, in order, all at one height    # stretched
+    its picture standing on it
+    a text beside its picture
+      says the cause and the verdict
+    width shows standing: probable is wide, others are narrow              # stretched
+  a text on the platform of The evening bus
+    says "Inferred from the evidence below"
+
+  a ladder for each cause                                                  # stretched
+    from its platform down to the pool, unless the cause is ruled out      # stretched
+    the ladder of The price is cut off below its one rung                  # stretched
+    the ladder of The evening bus goes on through the gap into the water   # stretched
+    a rung for each piece of its evidence, top to bottom, in order of place   # stretched
+      solidity shows standing: firm is solid, partial is hatched, missing is empty between dashed lines   # stretched
+      a text inside
+        says the words, and the source beneath, smaller
+      rungs at one place start level in every ladder; their heights fit their words and show nothing   # stretched
+    rails between two rungs are solid where the next rung is there, dashed where it is missing   # stretched
+    in the rung at place 2 of The evening bus
+      a bar for each who, top to bottom
+        length shows fell, from 0
+        a text beside it
+          says who and fell
+
+  a card for each way to be surer, inside the missing rung of The evening bus   # stretched
+    says the way, the cost and the time
+
+  a note in the water, right, its outline dashed, as a missing rung is      # stretched
+    says "Is it still falling in November? Not known. The count comes on 1 December."
+
+  guides:
+    solidity: a key of three small rungs, "firm", "partial" and "missing", beneath the title                # stretched
+    up: none, the two levels are labelled
+    length: none, the bars are labelled
+    width: none, the verdict is written
+
+  emphasis:
+    the platform and ladder of The evening bus, strong
+    other ladders, quiet
+    the gap, strong, in the same red as the bus, its ladder and the bar of those living along route 14   # stretched
+
+  must:
+    the gap is 18% of the pool's depth
+    every ladder starts at the same height
+    no text overlaps another
+    a guess never looks as sure as what is firm                           # stretched
+  should:
+    at a glance, the ladder of The evening bus lacks one rung, and the other two lack most   # stretched
+    the platform of a cause does not seem to stand for some part of the fall   # stretched
+
+  style:
+    friendly, plain, at a swimming pool, one swimmer in the water
+
+  expect:
+    platforms: 4
+    rungs: 13
+    dashed rungs: 6

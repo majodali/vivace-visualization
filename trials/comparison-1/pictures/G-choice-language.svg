@@ -1,0 +1,394 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" role="img" aria-label="Three ways to heat the community hall, compared by what is paid now, what each year costs, how long each lasts, what is paid in all after 10 years, and how long the hall is closed" font-family="'Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif">
+<defs><pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><rect width="2.6" height="6" fill="#C4512D"/></pattern>
+<pattern id="shut" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#E3EFF1"/><rect width="2" height="9" fill="#CADFE3"/></pattern></defs>
+<rect width="1000" height="700" fill="#FBF7F0"/>
+<text x="36" y="42" font-size="29" fill="#2B2622" font-weight="700" text-anchor="start" >The less you pay now, the more you pay every year</text>
+<text x="36" y="69" font-size="15" fill="#6B625A" font-weight="400" text-anchor="start" >Three ways to heat the community hall</text>
+<text x="332" y="69" font-size="14" fill="#2B2622" font-weight="700" text-anchor="start" >One block is £1,000:</text>
+<rect x="490.0" y="55.5" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<text x="519" y="69" font-size="14" fill="#2B2622" font-weight="400" text-anchor="start" >hall pays now</text>
+<rect x="632.0" y="55.5" width="23.0" height="17.0" rx="3" fill="#EA9C68"/>
+<text x="661" y="69" font-size="14" fill="#2B2622" font-weight="400" text-anchor="start" >hall pays to run it</text>
+<rect x="799.0" y="55.5" width="23.0" height="17.0" rx="3" fill="#1B7386"/>
+<text x="828" y="69" font-size="14" fill="#2B2622" font-weight="400" text-anchor="start" >grant pays</text>
+<text x="36" y="99" font-size="14" fill="#6B625A" font-weight="700" text-anchor="start" >To pay now</text>
+<text x="332" y="99" font-size="14" fill="#6B625A" font-weight="700" text-anchor="start" >To run: a fin for each year it lasts</text>
+<text x="890" y="99" font-size="14" fill="#6B625A" font-weight="700" text-anchor="start" >Hall closed</text>
+<text x="609" y="99" font-size="14" fill="#2B2622" font-weight="700" text-anchor="start" >After 10 years</text>
+<path d="M600 88 V106" stroke="#2B2622" stroke-width="1.8" stroke-dasharray="2 4" stroke-linecap="round"/>
+<path d="M36 108 H970" stroke="#D9CFC0" stroke-width="1"/>
+<text x="36" y="131" font-size="20" fill="#2B2622" font-weight="700" text-anchor="start" >Repair the old boiler</text>
+<text x="332" y="131" font-size="15.5" fill="#2B2622" font-weight="400" text-anchor="start" >Is keeping £16,000 in hand worth choosing again in about 3 years?</text>
+<path d="M170 254 H332" stroke="#A9A29A" stroke-width="7" fill="none"/>
+<rect x="36.0" y="247.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="36.0" y="227.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="36.0" y="207.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="36.0" y="187.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="63.8" y="247.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="63.8" y="227.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="63.8" y="207.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="63.8" y="187.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="90.8" y="247.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="90.8" y="227.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="90.8" y="207.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="90.8" y="187.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="117.8" y="247.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="117.8" y="227.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="117.8" y="207.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="117.8" y="187.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="144.8" y="247.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="144.8" y="227.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="144.8" y="207.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="144.8" y="187.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<path d="M32 181 V268 H169 V181" fill="none" stroke="#2B2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="308" y="247" width="12" height="14" rx="2" fill="#8A827A"/><path d="M314 247 v-7 M307 239 h14" stroke="#8A827A" stroke-width="4" stroke-linecap="round"/>
+<path d="M336 153 H405 M318 254 H421" stroke="#A9A29A" stroke-width="7" fill="none"/>
+<path d="M343.5 261 v8" stroke="#A9A29A" stroke-width="7"/>
+<path d="M397.5 261 v8" stroke="#A9A29A" stroke-width="7"/>
+<clipPath id="c264_0"><rect x="332" y="144" width="23" height="120" rx="8"/></clipPath>
+<g clip-path="url(#c264_0)"><rect x="332" y="144" width="23" height="120" fill="#EA9C68"/>
+<path d="M332 244 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M332 224 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M332 204 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M332 184 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M332 164 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c264_1"><rect x="359" y="144" width="23" height="120" rx="8"/></clipPath>
+<g clip-path="url(#c264_1)"><rect x="359" y="144" width="23" height="120" fill="#EA9C68"/>
+<path d="M359 244 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M359 224 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M359 204 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M359 184 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M359 164 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c264_2"><rect x="386" y="144" width="23" height="120" rx="8"/></clipPath>
+<g clip-path="url(#c264_2)"><rect x="386" y="144" width="23" height="120" fill="#EA9C68"/>
+<path d="M386 244 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M386 224 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M386 204 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M386 184 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M386 164 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<g transform="translate(890 240)"><path d="M0 9 L11 0 L22 9 V24 H0 Z" fill="#8A827A"/><rect x="7.5" y="12" width="7" height="12" fill="#FBF7F0"/><path d="M5 21.5 L17 13.5 M5 13.5 L17 21.5" stroke="#2B2622" stroke-width="2.2" stroke-linecap="round"/></g>
+<text x="890" y="287" font-size="15" fill="#2B2622" font-weight="700" text-anchor="start" >1 week</text>
+<path d="M36 301 H970" stroke="#D9CFC0" stroke-width="1"/>
+<text x="36" y="324" font-size="20" fill="#2B2622" font-weight="700" text-anchor="start" >New gas boiler</text>
+<text x="332" y="324" font-size="15.5" fill="#2B2622" font-weight="400" text-anchor="start" >Is staying within your £20,000 worth going without the grant for 10 years?</text>
+<path d="M170 446 H332" stroke="#A9A29A" stroke-width="7" fill="none"/>
+<rect x="36.0" y="439.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="36.0" y="419.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="36.0" y="399.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="36.0" y="379.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="63.0" y="439.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="63.0" y="419.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="63.0" y="399.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="63.0" y="379.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="90.0" y="439.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="90.0" y="419.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="90.0" y="399.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="90.0" y="379.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="117.0" y="439.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="117.0" y="419.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="117.0" y="399.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="117.8" y="379.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="144.8" y="439.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="144.8" y="419.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="144.8" y="399.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="144.8" y="379.8" width="21.4" height="15.4" rx="3" fill="none" stroke="#B9AEA2" stroke-width="1.2" stroke-dasharray="3 3"/>
+<path d="M32 373 V460 H169 V373" fill="none" stroke="#2B2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="308" y="439" width="12" height="14" rx="2" fill="#8A827A"/><path d="M314 439 v-7 M307 431 h14" stroke="#8A827A" stroke-width="4" stroke-linecap="round"/>
+<path d="M336 375.0 H729 M318 446 H729" stroke="#A9A29A" stroke-width="7" fill="none"/>
+<path d="M343.5 453 v8" stroke="#A9A29A" stroke-width="7"/>
+<path d="M721.5 453 v8" stroke="#A9A29A" stroke-width="7"/>
+<clipPath id="c456_0"><rect x="332" y="366.0" width="23" height="90.0" rx="8"/></clipPath>
+<g clip-path="url(#c456_0)"><rect x="332" y="366.0" width="23" height="90.0" fill="#EA9C68"/>
+<path d="M332 436 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M332 416 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M332 396 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M332 376 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c456_1"><rect x="359" y="366.0" width="23" height="90.0" rx="8"/></clipPath>
+<g clip-path="url(#c456_1)"><rect x="359" y="366.0" width="23" height="90.0" fill="#EA9C68"/>
+<path d="M359 436 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M359 416 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M359 396 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M359 376 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c456_2"><rect x="386" y="366.0" width="23" height="90.0" rx="8"/></clipPath>
+<g clip-path="url(#c456_2)"><rect x="386" y="366.0" width="23" height="90.0" fill="#EA9C68"/>
+<path d="M386 436 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M386 416 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M386 396 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M386 376 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c456_3"><rect x="413" y="366.0" width="23" height="90.0" rx="8"/></clipPath>
+<g clip-path="url(#c456_3)"><rect x="413" y="366.0" width="23" height="90.0" fill="#EA9C68"/>
+<path d="M413 436 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M413 416 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M413 396 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M413 376 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c456_4"><rect x="440" y="366.0" width="23" height="90.0" rx="8"/></clipPath>
+<g clip-path="url(#c456_4)"><rect x="440" y="366.0" width="23" height="90.0" fill="#EA9C68"/>
+<path d="M440 436 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M440 416 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M440 396 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M440 376 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c456_5"><rect x="467" y="366.0" width="23" height="90.0" rx="8"/></clipPath>
+<g clip-path="url(#c456_5)"><rect x="467" y="366.0" width="23" height="90.0" fill="#EA9C68"/>
+<path d="M467 436 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M467 416 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M467 396 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M467 376 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c456_6"><rect x="494" y="366.0" width="23" height="90.0" rx="8"/></clipPath>
+<g clip-path="url(#c456_6)"><rect x="494" y="366.0" width="23" height="90.0" fill="#EA9C68"/>
+<path d="M494 436 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M494 416 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M494 396 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M494 376 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c456_7"><rect x="521" y="366.0" width="23" height="90.0" rx="8"/></clipPath>
+<g clip-path="url(#c456_7)"><rect x="521" y="366.0" width="23" height="90.0" fill="#EA9C68"/>
+<path d="M521 436 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M521 416 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M521 396 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M521 376 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c456_8"><rect x="548" y="366.0" width="23" height="90.0" rx="8"/></clipPath>
+<g clip-path="url(#c456_8)"><rect x="548" y="366.0" width="23" height="90.0" fill="#EA9C68"/>
+<path d="M548 436 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M548 416 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M548 396 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M548 376 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c456_9"><rect x="575" y="366.0" width="23" height="90.0" rx="8"/></clipPath>
+<g clip-path="url(#c456_9)"><rect x="575" y="366.0" width="23" height="90.0" fill="#EA9C68"/>
+<path d="M575 436 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M575 416 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M575 396 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M575 376 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c456_10"><rect x="602" y="366.0" width="23" height="90.0" rx="8"/></clipPath>
+<g clip-path="url(#c456_10)"><rect x="602" y="366.0" width="23" height="90.0" fill="#EA9C68"/>
+<path d="M602 436 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M602 416 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M602 396 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M602 376 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c456_11"><rect x="629" y="366.0" width="23" height="90.0" rx="8"/></clipPath>
+<g clip-path="url(#c456_11)"><rect x="629" y="366.0" width="23" height="90.0" fill="#EA9C68"/>
+<path d="M629 436 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M629 416 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M629 396 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M629 376 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c456_12"><rect x="656" y="366.0" width="23" height="90.0" rx="8"/></clipPath>
+<g clip-path="url(#c456_12)"><rect x="656" y="366.0" width="23" height="90.0" fill="#EA9C68"/>
+<path d="M656 436 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M656 416 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M656 396 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M656 376 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c456_13"><rect x="683" y="366.0" width="23" height="90.0" rx="8"/></clipPath>
+<g clip-path="url(#c456_13)"><rect x="683" y="366.0" width="23" height="90.0" fill="#EA9C68"/>
+<path d="M683 436 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M683 416 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M683 396 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M683 376 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c456_14"><rect x="710" y="366.0" width="23" height="90.0" rx="8"/></clipPath>
+<g clip-path="url(#c456_14)"><rect x="710" y="366.0" width="23" height="90.0" fill="#EA9C68"/>
+<path d="M710 436 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M710 416 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M710 396 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M710 376 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<g transform="translate(890 432)"><path d="M0 9 L11 0 L22 9 V24 H0 Z" fill="#8A827A"/><rect x="7.5" y="12" width="7" height="12" fill="#FBF7F0"/><path d="M5 21.5 L17 13.5 M5 13.5 L17 21.5" stroke="#2B2622" stroke-width="2.2" stroke-linecap="round"/></g>
+<g transform="translate(917 432)"><path d="M0 9 L11 0 L22 9 V24 H0 Z" fill="#8A827A"/><rect x="7.5" y="12" width="7" height="12" fill="#FBF7F0"/><path d="M5 21.5 L17 13.5 M5 13.5 L17 21.5" stroke="#2B2622" stroke-width="2.2" stroke-linecap="round"/></g>
+<text x="890" y="479" font-size="15" fill="#2B2622" font-weight="700" text-anchor="start" >2 weeks</text>
+<path d="M36 488 H970" stroke="#D9CFC0" stroke-width="1"/>
+<text x="36" y="511" font-size="20" fill="#2B2622" font-weight="700" text-anchor="start" >Heat pump</text>
+<text x="332" y="511" font-size="15.5" fill="#2B2622" font-weight="400" text-anchor="start" >Is the lowest yearly cost worth finding £4,000 more and closing for 5 weeks?</text>
+<path d="M289.5 631 H332" stroke="#A9A29A" stroke-width="7" fill="none"/>
+<rect x="36.0" y="624.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="36.0" y="604.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="36.0" y="584.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="36.0" y="564.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="63.0" y="624.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="63.0" y="604.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="63.0" y="584.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="63.0" y="564.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="90.0" y="624.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="90.0" y="604.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="90.0" y="584.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="90.0" y="564.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="117.0" y="624.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="117.0" y="604.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="117.0" y="584.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="117.0" y="564.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="144.0" y="624.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="144.0" y="604.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="144.0" y="584.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="144.0" y="564.0" width="23.0" height="17.0" rx="3" fill="#C4512D"/>
+<rect x="171.8" y="624.8" width="21.4" height="15.4" rx="3" fill="url(#stripe)" stroke="#C4512D" stroke-width="1.6"/>
+<rect x="171.8" y="604.8" width="21.4" height="15.4" rx="3" fill="url(#stripe)" stroke="#C4512D" stroke-width="1.6"/>
+<rect x="171.8" y="584.8" width="21.4" height="15.4" rx="3" fill="url(#stripe)" stroke="#C4512D" stroke-width="1.6"/>
+<rect x="171.8" y="564.8" width="21.4" height="15.4" rx="3" fill="url(#stripe)" stroke="#C4512D" stroke-width="1.6"/>
+<rect x="198.0" y="624.0" width="23.0" height="17.0" rx="3" fill="#1B7386"/>
+<rect x="198.0" y="604.0" width="23.0" height="17.0" rx="3" fill="#1B7386"/>
+<rect x="198.0" y="584.0" width="23.0" height="17.0" rx="3" fill="#1B7386"/>
+<rect x="198.0" y="564.0" width="23.0" height="17.0" rx="3" fill="#1B7386"/>
+<rect x="225.0" y="624.0" width="23.0" height="17.0" rx="3" fill="#1B7386"/>
+<rect x="225.0" y="604.0" width="23.0" height="17.0" rx="3" fill="#1B7386"/>
+<rect x="225.0" y="584.0" width="23.0" height="17.0" rx="3" fill="#1B7386"/>
+<rect x="225.0" y="564.0" width="23.0" height="17.0" rx="3" fill="#1B7386"/>
+<rect x="252.0" y="624.0" width="23.0" height="17.0" rx="3" fill="#1B7386"/>
+<rect x="252.0" y="604.0" width="23.0" height="17.0" rx="3" fill="#1B7386"/>
+<rect x="252.0" y="584.0" width="23.0" height="17.0" rx="3" fill="#1B7386"/>
+<rect x="252.0" y="564.0" width="23.0" height="17.0" rx="3" fill="#1B7386"/>
+<rect x="279.0" y="624.0" width="23.0" height="17.0" rx="3" fill="#1B7386"/>
+<rect x="279.0" y="604.0" width="23.0" height="17.0" rx="3" fill="#1B7386"/>
+<path d="M32 558 V645 H169 V558" fill="none" stroke="#2B2622" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="308" y="624" width="12" height="14" rx="2" fill="#8A827A"/><path d="M314 624 v-7 M307 616 h14" stroke="#8A827A" stroke-width="4" stroke-linecap="round"/>
+<path d="M336 590 H864 M318 631 H864" stroke="#A9A29A" stroke-width="7" fill="none"/>
+<path d="M343.5 638 v8" stroke="#A9A29A" stroke-width="7"/>
+<path d="M856.5 638 v8" stroke="#A9A29A" stroke-width="7"/>
+<clipPath id="c641_0"><rect x="332" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_0)"><rect x="332" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M332 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M332 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_1"><rect x="359" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_1)"><rect x="359" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M359 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M359 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_2"><rect x="386" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_2)"><rect x="386" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M386 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M386 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_3"><rect x="413" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_3)"><rect x="413" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M413 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M413 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_4"><rect x="440" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_4)"><rect x="440" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M440 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M440 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_5"><rect x="467" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_5)"><rect x="467" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M467 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M467 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_6"><rect x="494" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_6)"><rect x="494" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M494 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M494 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_7"><rect x="521" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_7)"><rect x="521" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M521 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M521 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_8"><rect x="548" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_8)"><rect x="548" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M548 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M548 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_9"><rect x="575" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_9)"><rect x="575" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M575 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M575 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_10"><rect x="602" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_10)"><rect x="602" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M602 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M602 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_11"><rect x="629" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_11)"><rect x="629" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M629 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M629 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_12"><rect x="656" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_12)"><rect x="656" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M656 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M656 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_13"><rect x="683" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_13)"><rect x="683" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M683 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M683 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_14"><rect x="710" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_14)"><rect x="710" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M710 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M710 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_15"><rect x="737" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_15)"><rect x="737" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M737 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M737 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_16"><rect x="764" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_16)"><rect x="764" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M764 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M764 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_17"><rect x="791" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_17)"><rect x="791" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M791 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M791 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_18"><rect x="818" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_18)"><rect x="818" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M818 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M818 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<clipPath id="c641_19"><rect x="845" y="581" width="23" height="60" rx="8"/></clipPath>
+<g clip-path="url(#c641_19)"><rect x="845" y="581" width="23" height="60" fill="#EA9C68"/>
+<path d="M845 621 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+<path d="M845 601 h23" stroke="#FBF7F0" stroke-width="2.4"/>
+</g>
+<g transform="translate(890 589)"><path d="M0 9 L11 0 L22 9 V24 H0 Z" fill="#8A827A"/><rect x="7.5" y="12" width="7" height="12" fill="#FBF7F0"/><path d="M5 21.5 L17 13.5 M5 13.5 L17 21.5" stroke="#2B2622" stroke-width="2.2" stroke-linecap="round"/></g>
+<g transform="translate(917 589)"><path d="M0 9 L11 0 L22 9 V24 H0 Z" fill="#8A827A"/><rect x="7.5" y="12" width="7" height="12" fill="#FBF7F0"/><path d="M5 21.5 L17 13.5 M5 13.5 L17 21.5" stroke="#2B2622" stroke-width="2.2" stroke-linecap="round"/></g>
+<g transform="translate(944 589)"><path d="M0 9 L11 0 L22 9 V24 H0 Z" fill="#8A827A"/><rect x="7.5" y="12" width="7" height="12" fill="#FBF7F0"/><path d="M5 21.5 L17 13.5 M5 13.5 L17 21.5" stroke="#2B2622" stroke-width="2.2" stroke-linecap="round"/></g>
+<g transform="translate(890 617)"><path d="M0 9 L11 0 L22 9 V24 H0 Z" fill="#8A827A"/><rect x="7.5" y="12" width="7" height="12" fill="#FBF7F0"/><path d="M5 21.5 L17 13.5 M5 13.5 L17 21.5" stroke="#2B2622" stroke-width="2.2" stroke-linecap="round"/></g>
+<g transform="translate(917 617)"><path d="M0 9 L11 0 L22 9 V24 H0 Z" fill="#8A827A"/><rect x="7.5" y="12" width="7" height="12" fill="#FBF7F0"/><path d="M5 21.5 L17 13.5 M5 13.5 L17 21.5" stroke="#2B2622" stroke-width="2.2" stroke-linecap="round"/></g>
+<text x="890" y="682" font-size="15" fill="#2B2622" font-weight="700" text-anchor="start" >5 weeks</text>
+<text x="36" y="172" font-size="13.5" fill="#6B625A" font-weight="400" text-anchor="start" >The £20,000 you have</text>
+<text x="36" y="287" font-size="15" fill="#2B2622" font-weight="700" text-anchor="start" >£4,000 now, £16,000 left</text>
+<text x="332" y="287" font-size="15" fill="#2B2622" font-weight="700" text-anchor="start" >£6,000 a year, for about 3 years</text>
+<g fill="none" stroke="#A9A29A" stroke-width="5" stroke-dasharray="7 5"><path d="M420 254 h32"/><path d="M420 254 q11.2 0 16.0 -20.0 t16.0 -20.0"/><path d="M420 254 q11.2 0 16.0 -40 t16.0 -40"/></g><circle cx="420" cy="254" r="6" fill="#8A827A"/>
+<text x="460" y="208" font-size="13.5" fill="#2B2622" font-weight="700" text-anchor="start" >Then choose again.</text>
+<text x="460" y="226" font-size="13.5" fill="#0F5564" font-weight="400" text-anchor="start" >Will there be a</text>
+<text x="460" y="244" font-size="13.5" fill="#0F5564" font-weight="400" text-anchor="start" >grant? Not known.</text>
+<path d="M600 148 V268" stroke="#2B2622" stroke-width="1.8" stroke-dasharray="2 4" stroke-linecap="round"/>
+<text x="609" y="208" font-size="19" fill="#2B2622" font-weight="700" text-anchor="start" >Cannot be said</text>
+<text x="609" y="228" font-size="14" fill="#2B2622" font-weight="400" text-anchor="start" >as it lasts only about 3 years</text>
+<text x="36" y="479" font-size="15" fill="#2B2622" font-weight="700" text-anchor="start" >£15,000 now, £5,000 left</text>
+<text x="332" y="479" font-size="15" fill="#2B2622" font-weight="700" text-anchor="start" >£4,500 a year, for about 15 years</text>
+<rect x="332" y="336" width="264" height="24" rx="5" fill="url(#shut)" stroke="#1B7386" stroke-width="1.5"/>
+<g transform="translate(342 340.5)"><rect x="0" y="6" width="12" height="9" rx="1.5" fill="#1B7386"/><path d="M2.5 6 v-2 a3.5 3.5 0 0 1 7 0 v2" fill="none" stroke="#1B7386" stroke-width="2"/></g>
+<text x="362" y="353" font-size="14" fill="#0F5564" font-weight="700" text-anchor="start" >Grant closed to you for 10 years</text>
+<path d="M600 336 V460" stroke="#2B2622" stroke-width="1.8" stroke-dasharray="2 4" stroke-linecap="round"/>
+<text x="609" y="355" font-size="19" fill="#2B2622" font-weight="700" text-anchor="start" >£60,000 <tspan font-size="14" font-weight="400">paid in all</tspan></text>
+<text x="36" y="682" font-size="15" fill="#2B2622" font-weight="700" text-anchor="start" >£24,000 now <tspan font-size="13.5" font-weight="400" dx="2">(£38,000 without the grant)</tspan></text>
+<text x="332" y="682" font-size="15" fill="#2B2622" font-weight="700" text-anchor="start" >£3,000 a year, for about 20 years</text>
+<text x="194" y="552" font-size="13.5" fill="#A53E1C" font-weight="700" text-anchor="end" >£4,000 to find</text>
+<text x="202" y="535" font-size="13.5" fill="#0F5564" font-weight="700" text-anchor="start" >£14,000 grant: apply by</text>
+<text x="202" y="552" font-size="13.5" fill="#0F5564" font-weight="700" text-anchor="start" >31 March, with two quotes</text>
+<path d="M600 535 V645" stroke="#2B2622" stroke-width="1.8" stroke-dasharray="2 4" stroke-linecap="round"/>
+<text x="609" y="552" font-size="19" fill="#2B2622" font-weight="700" text-anchor="start" >£54,000 <tspan font-size="14" font-weight="400">paid in all, with the grant</tspan></text>
+<text x="609" y="571" font-size="14" fill="#2B2622" font-weight="400" text-anchor="start" >£68,000 without it</text>
+<text x="343.5" y="661" font-size="13" fill="#6B625A" font-weight="400" text-anchor="middle" >year 1</text>
+<text x="451.5" y="661" font-size="13" fill="#6B625A" font-weight="400" text-anchor="middle" >5</text>
+<text x="586.5" y="661" font-size="13" fill="#6B625A" font-weight="400" text-anchor="middle" >10</text>
+<text x="721.5" y="661" font-size="13" fill="#6B625A" font-weight="400" text-anchor="middle" >15</text>
+<text x="856.5" y="661" font-size="13" fill="#6B625A" font-weight="400" text-anchor="middle" >20</text>
+</svg>

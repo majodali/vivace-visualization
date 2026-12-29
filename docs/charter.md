@@ -47,8 +47,8 @@ Three difficulties, and what is proposed for each:
   what a reader has chosen to say of themselves, which they can see and change.
 - **Agents have abilities of their own,** and they grow. A description fixes what
   is shown, why, what must be true and what a reader must be able to do. It can
-  say more of the form, and need not. Whether saying more helps or hinders is to
-  be found out ([comparison 1](../trials/comparison-1/task.md)).
+  say more of the form, and need not. In a first, small comparison saying more
+  did not help ([comparison 1](../trials/comparison-1/results.md)).
 
 **Engaging is measured apart from effective.** People may like best what serves
 them worse. A new form is useful when it still serves better once it is no

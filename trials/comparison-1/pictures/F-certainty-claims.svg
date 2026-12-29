@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" font-family="Helvetica, Arial, sans-serif" font-size="14.5" fill="#16324A">
+<rect width="1000" height="700" fill="#FBFAF5"/>
+
+<!-- title -->
+<text x="30" y="44" font-size="28" font-weight="700">Pool visits fell in October, probably because the evening bus stopped</text>
+
+<!-- lanes: 660 px = 5,200 visits, from x 130 -->
+<g>
+<rect x="130" y="66" width="660" height="124" rx="4" fill="#DDEEF5"/>
+<rect x="130" y="70" width="660" height="34" fill="#1F77A8"/>
+<rect x="130" y="111" width="541.2" height="34" fill="#1F77A8"/>
+<rect x="671.2" y="111" width="118.8" height="34" fill="#C4412A"/>
+<rect x="131" y="153" width="658" height="33" fill="#FBFAF5" stroke="#16324A" stroke-width="1.6" stroke-dasharray="6 5"/>
+<g stroke="#FFFFFF" stroke-width="4" stroke-dasharray="9 5"><path d="M130 107.5H790M130 149H790"/></g>
+<path d="M671.2 111V145" stroke="#FBFAF5" stroke-width="2"/>
+<!-- swimmers -->
+<g id="s1" transform="translate(768 87)" stroke-linecap="round" fill="none">
+<path d="M-34 -3H-14M-36 4H-14" stroke="#fff" stroke-width="3"/><path d="M-6 -4L4 -12L13 -10" stroke="#fff" stroke-width="3.5"/><path d="M-6 4L-14 11L-22 10" stroke="#fff" stroke-width="3.5"/>
+<ellipse cx="-9" cy="0" rx="10" ry="5" fill="#fff"/><circle cx="6" cy="0" r="6" fill="#F6C445"/></g>
+<g transform="translate(649 128)" stroke-linecap="round" fill="none">
+<path d="M-34 -3H-14M-36 4H-14" stroke="#fff" stroke-width="3"/><path d="M-6 -4L4 -12L13 -10" stroke="#fff" stroke-width="3.5"/><path d="M-6 4L-14 11L-22 10" stroke="#fff" stroke-width="3.5"/>
+<ellipse cx="-9" cy="0" rx="10" ry="5" fill="#fff"/><circle cx="6" cy="0" r="6" fill="#F6C445"/></g>
+<g font-size="17" font-weight="700">
+<text x="120" y="93" text-anchor="end">September</text><text x="120" y="134" text-anchor="end">October</text><text x="120" y="175" text-anchor="end">November</text>
+<g fill="#fff"><text x="142" y="93">5,200 visits</text><text x="142" y="134">4,264 visits</text><text x="730.6" y="134" text-anchor="middle">936 fewer</text></g>
+</g>
+<text x="142" y="175" font-size="15.5">Not known yet. The count comes on 1 December.</text>
+<path d="M798 71H804V144H798" fill="none" stroke="#16324A" stroke-width="1.6"/>
+<text x="814" y="106" font-size="24" font-weight="700" fill="#C4412A">18% down</text>
+<text x="814" y="127" font-size="15">Counted at the gate</text>
+</g>
+
+<g transform="translate(0 13)">
+<!-- section line -->
+<text x="30" y="229" font-size="18"><tspan font-weight="700">What each explanation stands on.</tspan> The thicker the posts, the more you can rely on it.</text>
+
+<!-- ground -->
+<rect x="0" y="600" width="1000" height="100" fill="#DDEEF5"/>
+<rect x="0" y="600" width="1000" height="7" fill="#16324A"/>
+
+<!-- BUS -->
+<text x="30" y="273" font-size="24" font-weight="700">Probably the cause of most of the fall</text>
+<g transform="translate(44 296)">
+<rect x="0" y="0" width="128" height="78" rx="10" fill="#16324A"/>
+<g fill="#F6C445"><rect x="9" y="25" width="24" height="24" rx="3"/><rect x="38" y="25" width="24" height="24" rx="3"/><rect x="67" y="25" width="24" height="24" rx="3"/><rect x="97" y="25" width="23" height="40" rx="3"/></g>
+<text x="12" y="18" fill="#fff" font-size="14" font-weight="700">14 evening</text>
+<rect x="0" y="56" width="92" height="4" fill="#5C7C93"/>
+<g fill="#16324A" stroke="#FBFAF5" stroke-width="3"><circle cx="27" cy="82" r="12"/><circle cx="86" cy="82" r="12"/></g>
+</g>
+<g font-size="16"><text x="188" y="307">The evening bus, route 14, stopped on 1 October</text><text x="188" y="327">(bus company’s notice).</text>
+<text x="188" y="353">Worked out from the records below.</text><text x="188" y="373">Nobody has been asked.</text></g>
+<rect x="30" y="391" width="516" height="10" rx="4" fill="#16324A"/>
+
+<!-- post 1: 200 px = 936 -->
+<rect x="44" y="401" width="104" height="149" fill="#C4412A"/><rect x="44" y="550" width="104" height="50" fill="#EDB5A5"/>
+<g fill="#fff"><text x="54" y="432" font-size="26" font-weight="700">702</text><text x="54" y="453">of the 936</text><text x="54" y="471">lost visits</text><text x="54" y="489">were in the</text><text x="54" y="507">evening: 75%</text></g>
+<text x="54" y="571">234 at other</text><text x="54" y="588">times</text>
+
+<!-- post 2 -->
+<rect x="166" y="401" width="20" height="120" fill="#C4412A"/><rect x="166" y="521" width="20" height="79" fill="#1F77A8"/>
+<rect x="302" y="401" width="20" height="20" fill="#C4412A"/><rect x="302" y="421" width="20" height="179" fill="#1F77A8"/>
+<path d="M166 521H186M302 421H322M44 550H148" stroke="#FBFAF5" stroke-width="2"/>
+<text x="193" y="432" font-size="26" font-weight="700" fill="#C4412A">60%</text>
+<text x="193" y="453">fewer evening</text><text x="193" y="471">visits by</text><text x="193" y="489">members living</text><text x="193" y="507">along route 14</text>
+<g fill="#1F77A8"><text x="193" y="571">visits still</text><text x="193" y="588">made</text><text x="329" y="571">visits still</text><text x="329" y="588">made</text></g>
+<text x="329" y="432" font-size="26" font-weight="700" fill="#C4412A">10%</text>
+<text x="329" y="453">fewer by</text><text x="329" y="471">other</text><text x="329" y="489">members</text>
+
+<!-- post 3, missing -->
+<rect x="412" y="402" width="124" height="197" fill="#FFF6D9" stroke="#16324A" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="422" y="424" font-weight="700" font-size="16">To be surer</text>
+<text x="422" y="445">Ask the bus</text><text x="422" y="462">company how</text><text x="422" y="479">many got off at</text><text x="422" y="496">the pool’s stop:</text><text x="422" y="514" font-weight="700">free, 1 week</text>
+<text x="422" y="544">Or survey</text><text x="422" y="561">visitors:</text><text x="422" y="579" font-weight="700">£300, 3 weeks</text>
+
+<!-- COLD -->
+<text x="566" y="273" font-size="20" font-weight="700">A guess</text>
+<g><text x="566" y="295">Water 2 degrees</text><text x="566" y="312">colder for 9 days</text><text x="566" y="329">(pool’s log) may</text><text x="566" y="346">have put</text><text x="566" y="363">families off.</text></g>
+<g transform="translate(672 344)"><rect x="-5" y="0" width="10" height="34" rx="5" fill="#fff" stroke="#16324A" stroke-width="2"/><circle cx="0" cy="38" r="8" fill="#1F77A8" stroke="#16324A" stroke-width="2"/><rect x="-1.5" y="22" width="3" height="12" fill="#1F77A8"/></g>
+<rect x="566" y="391" width="124" height="10" rx="4" fill="#16324A"/>
+<path d="M588 400L583 601M668 400L673 601" stroke="#16324A" stroke-width="2"/>
+
+<!-- GYM -->
+<text x="708" y="273" font-size="20" font-weight="700">A guess</text>
+<g><text x="708" y="295">A new gym nearby</text><text x="708" y="312">may have taken</text><text x="708" y="329">members. It opened</text><text x="708" y="346">on 20 October.</text></g>
+<g transform="translate(792 376)" fill="#16324A"><rect x="-20" y="-3" width="40" height="5"/><rect x="-20" y="-13" width="7" height="26" rx="2"/><rect x="13" y="-13" width="7" height="26" rx="2"/><rect x="-27" y="-8" width="5" height="16" rx="2"/><rect x="22" y="-8" width="5" height="16" rx="2"/></g>
+<rect x="708" y="391" width="124" height="10" rx="4" fill="#16324A"/>
+
+<!-- PRICE -->
+<text x="852" y="487" font-size="18" font-weight="700">Not the cause</text>
+<text x="852" y="508">The price has not</text><text x="852" y="525">changed since</text><text x="852" y="542">January.</text>
+<g fill="#16324A"><rect x="850" y="590" width="66" height="10" rx="4"/><rect x="903" y="590" width="68" height="10" rx="4" transform="rotate(11 971 600)"/></g>
+<g transform="translate(874 573) rotate(-6)"><path d="M-24 0L-12 -13H24V13H-12Z" fill="#fff" stroke="#16324A" stroke-width="2"/><circle cx="-13" cy="0" r="2.5" fill="#16324A"/><text x="7" y="6" text-anchor="middle" font-size="17" font-weight="700">£</text></g>
+
+<!-- foundations -->
+<g>
+<text x="44" y="630">Counted at</text><text x="44" y="648">the gate, by</text><text x="44" y="666">the hour</text>
+<text x="166" y="630">From member cards, which only</text><text x="166" y="648">40% of visitors have</text>
+<text x="412" y="630" font-weight="700">Not done yet</text>
+<text x="628" y="630" text-anchor="middle">Two complaints</text>
+<text x="770" y="630" text-anchor="middle">Nothing yet: not</text><text x="770" y="648" text-anchor="middle">looked into</text>
+<text x="852" y="630">From the price list</text>
+</g>
+</g>
+</svg>

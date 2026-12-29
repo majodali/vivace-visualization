@@ -59,7 +59,7 @@ built, and it reads and draws all seven examples.
 | [reference.md](reference.md) | Exactly what the prototype reads and checks, the commands, choices made in building (§7), what is not built (§8) |
 | [findings.md](findings.md) | What building taught, B1 to B16 |
 | [../examples/](../examples/README.md) | Seven example descriptions (`.vis`) |
-| [../trials/](../trials/) | Three trials with agents: `reading-1`, `drawing-1`, `intent-1`; each has `task.md`, `results.md` and the raw reports. `people-1` is a draft of the first with people |
+| [../trials/](../trials/) | Three trials with agents: `reading-1`, `drawing-1`, `intent-1`; each has `task.md`, `results.md` and the raw reports. `people-1` is a draft of the first with people. `comparison-1` compares agents with the language and without it: its [results](../trials/comparison-1/results.md) put the direction in question |
 
 ## 4. The prototype
 
@@ -182,13 +182,23 @@ Ask before building on any of these.
    means no key).
 4. Reference §7, items 1 to 48: choices made in building, open to
    correction.
+5. **What the core is.** In comparison 1 the pictures the maintainer chose came
+   from saying what must be true, and not from describing the form. Proposed: that
+   what to say, what a viewer can do, what must be true and how sure it is become
+   the core, and the notation for form optional
+   ([results §6](../trials/comparison-1/results.md#6-proposed)).
+6. Whether the limits of the trial with people (V12) still fit the wider purpose
+   (V16), and the wording of the charter and of facets.md.
 
 ## 6. Next steps
 
 Recommended order. Propose each to the maintainer before starting it.
 
-1. Trials with people, not only agents. The agent trials could not tell how
-   efficient the language is for people, which is the main purpose. The first
+1. If question 5 above is ruled as proposed: an exact notation for the three
+   claims documents of comparison 1, then a comparison on real cases, with the
+   finished picture checked against its claims by another agent.
+2. Trials with people, not only agents. The agent trials could not tell how
+   efficient the language is for people. The first
    is drafted and not run ([people-1](../trials/people-1/plan.md)). It
    compares the notation with English (V11), and its limits are accepted
    (V12). The maintainer runs the two try-outs (V15). Who takes part, and who

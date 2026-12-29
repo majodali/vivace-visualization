@@ -1,0 +1,137 @@
+# Three choices, each drawn as a heating system: what is paid now is a pile of
+# blocks, a pipe leads from it to a radiator, and the radiator has a fin for
+# each year it lasts. A block is the same money wherever it stands.
+# Lines marked "stretched" go beyond what the language can say so far.
+
+visualization Heating the hall
+  intent: see what each choice costs, gives and closes off, so that five volunteers can argue it out on Tuesday
+  message: the less a choice costs now, the more it costs each year
+  not said: which choice is best  # stretched
+    because: the committee decides, and the sender recommends none  # stretched
+
+  reader can:
+    compare now between choices
+    compare each year between choices
+    compare years between choices
+    compare weeks closed between choices
+    tell what of now is within the money there is, and what is not  # stretched
+    tell what each choice closes off, and for how long  # stretched
+    tell what is not known  # stretched
+    add up what is paid by a year, by counting blocks from the left  # stretched
+
+  subject:
+    choices, in order:
+      | choice                | now | granted | each year | years | weeks closed | in all by 10   | to argue about                                                              |
+      | Repair the old boiler | 4   | 0       | 6         | 3     | 1            | Cannot be said | Is keeping £16,000 in hand worth choosing again in about 3 years?           |
+      | New gas boiler        | 15  | 0       | 4.5       | 15    | 2            | £60,000        | Is staying within your £20,000 worth going without the grant for 10 years?  |
+      | Heat pump             | 38  | 14      | 3         | 20    | 5            | £54,000        | Is the lowest yearly cost worth finding £4,000 more and closing for 5 weeks? |
+    money there is: 20
+    # now, granted, each year and money there is are in thousands of pounds.
+    years are about, not exact  # stretched
+    grant closed: years 1 to 10, to New gas boiler  # stretched
+    grant after Repair the old boiler: not known  # stretched
+    in all by 10 for Heat pump without the grant: £68,000, as 38 and 10 times 3 are 68  # stretched
+
+  a text at the top, its title, large
+    says "The less you pay now, the more you pay every year"
+
+  a text below the title
+    says "Three ways to heat the community hall"
+
+  a key, in one row, beside the text below the title  # stretched
+    says "One block is £1,000:"
+    a dark orange block, "hall pays now"
+    a light orange block, "hall pays to run it"
+    a blue-green block, "grant pays"
+
+  a lane for each choice, top to bottom, in order  # stretched
+    a text at the top left
+      says choice, strong
+    a text at the top, above the radiator
+      says to argue about
+
+    a tray, the same place in every lane  # stretched
+      a place for each thousand of the money there is, 4 high, filled up column by column from the left  # stretched
+      an empty place is a dashed outline: money left over  # stretched
+      in the first lane, a text above it  # stretched
+        says "The £20,000 you have"
+
+    a block for each thousand of now of each choice, in the tray's places, then on past its right edge  # stretched
+      colour shows who pays: hall is orange, grant is blue-green
+      fill shows within the money there is: inside is filled, outside is striped
+      in the lane of Heat pump, a text above the striped blocks  # stretched
+        says "£4,000 to find"
+      in the lane of Heat pump, a text above the grant's blocks  # stretched
+        says "£14,000 grant: apply by 31 March, with two quotes"
+      a text below them
+        says now less granted, and "now", and what is left
+        for Heat pump, says "£24,000 now", strong, and "(£38,000 without the grant)"  # stretched
+
+    a pipe, with a valve, from the blocks to the radiator  # stretched
+      shows that paying now is what starts the years  # stretched
+
+    a radiator  # stretched
+      looks like: a column radiator, with rails and feet  # stretched
+      because: it is what the money is for, and its fins can be counted  # stretched
+      a fin for each year of each choice, in order, left to right
+        across shows year, the same scale in every lane
+        a block for each thousand of each year, bottom to top, the same size as a block of now; half a thousand is half a block  # stretched
+        colour shows who pays: hall is orange
+        strength shows when it is paid: now is full, each year is lighter
+      a text below it
+        says each year and "a year, for about" and years and "years"
+
+    in the lane of Repair the old boiler, a fork at the end of the radiator, of three dashed pipes that end in nothing  # stretched
+      shows that the choice comes again, and that what follows is not known  # stretched
+      a text beside it
+        says "Then choose again.", strong
+        says "Will there be a grant? Not known.", in the grant's colour
+
+    in the lane of New gas boiler, a shut strip above the fins of years 1 to 10  # stretched
+      across shows the years for which the grant is closed  # stretched
+      colour shows whose money is shut out: the grant's, pale and hatched  # stretched
+      a padlock and a text inside
+        says "Grant closed to you for 10 years"
+
+    a small hall, its door boarded up, for each week of weeks closed, at the right  # stretched
+      a text below them
+        says weeks closed and "week" or "weeks"
+
+  an upright dotted line through every lane, at the end of year 10, broken where a text crosses it  # stretched
+    a text at its top
+      says "After 10 years"
+    in each lane, a text at its right
+      says in all by 10, strong
+      for Repair the old boiler, says also "as it lasts only about 3 years"  # stretched
+      for New gas boiler, says also "paid in all"  # stretched
+      for Heat pump, says also "paid in all, with the grant" and "£68,000 without it"  # stretched
+
+  guides:
+    across: years 1, 5, 10, 15 and 20, once, below the last radiator
+    height: none, the key says what a block is, and a text says each year's cost
+    a heading above the trays, "To pay now"
+    a heading above the radiators, "To run: a fin for each year it lasts"
+    a heading above the small halls, "Hall closed"
+
+  emphasis:
+    the choices' names and the sums at year 10, strong
+    the texts below trays, radiators and small halls, strong, and smaller than those
+    no lane stronger than another  # stretched
+      because: none is recommended  # stretched
+
+  must:
+    no text overlaps another
+    a block is one size everywhere, but for the round ends of a fin  # stretched
+    trays start at one place across, and radiators start at one place across
+    grant, hall and "to find" can be told apart without colour, by words beside them  # stretched
+
+  style:
+    warm paper, plain sans-serif letters, soft corners
+
+  expect:
+    lanes: 3
+    blocks of now: 4, 15, 38
+    empty places: 16, 5, 0
+    fins: 3, 15, 20
+    blocks high: 6, 4.5, 3
+    small halls: 1, 2, 5
