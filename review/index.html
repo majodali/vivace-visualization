@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Picture review</title>
+<meta name="claude:search" content="A review tool for pictures made to tell someone something. A reviewer looks at each picture, says what it told them and how much it left them to work out, points at parts that helped or got in the way, compares the pictures in a set, and adds free remarks. Large picture on the left, questions on the right. Also known as a design critique, user test or survey tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <strong id="study">Picture review</strong>
+  <nav id="scale" aria-label="Where you are in this set"></nav>
+  <span id="saved" role="status"></span>
+</header>
+<main id="main"><p class="wait">Opening the pictures…</p></main>
+<dialog id="big"><form method="dialog"><button class="quiet">Close</button></form><div id="bigstage"></div></dialog>
+<script src="store.js"></script>
+<script src="stage.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

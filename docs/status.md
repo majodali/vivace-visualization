@@ -54,12 +54,13 @@ built, and it reads and draws all seven examples.
 |---|---|
 | [charter.md](charter.md) | Purpose, scope, requirements R1 to R14, approach |
 | [facets.md](facets.md) | What to try the core on: needs, conduct and means, and where 3D belongs |
-| [decisions.md](decisions.md) | Rulings V1 to V16 |
+| [decisions.md](decisions.md) | Rulings V1 to V17 |
 | [model.md](model.md) | The core model, its rules (§3.1), the three forms of intent (§4), open questions (§5), patterns tracked (§6), layers proposed (§7) |
 | [reference.md](reference.md) | Exactly what the prototype reads and checks, the commands, choices made in building (§7), what is not built (§8) |
 | [findings.md](findings.md) | What building taught, B1 to B16 |
+| [review.md](review.md) | The review tool: what is asked of people about pictures, what is kept, how to make a study. The tool is in `review/` |
 | [../examples/](../examples/README.md) | Seven example descriptions (`.vis`) |
-| [../trials/](../trials/) | Three trials with agents: `reading-1`, `drawing-1`, `intent-1`; each has `task.md`, `results.md` and the raw reports. `people-1` is a draft of the first with people. `comparison-1` compares agents with the language and without it: its [results](../trials/comparison-1/results.md) put the direction in question |
+| [../trials/](../trials/) | Three trials with agents: `reading-1`, `drawing-1`, `intent-1`; each has `task.md`, `results.md` and the raw reports. `people-1` is a draft of the first with people. `comparison-1` compares agents with the language and without it: its [results](../trials/comparison-1/results.md) put the direction in question, and its [feedback](../trials/comparison-1/feedback.md) holds what the maintainer said of the pictures |
 
 ## 4. The prototype
 
@@ -186,18 +187,28 @@ Ask before building on any of these.
    from saying what must be true, and not from describing the form. Proposed: that
    what to say, what a viewer can do, what must be true and how sure it is become
    the core, and the notation for form optional
-   ([results §6](../trials/comparison-1/results.md#6-proposed)).
+   ([results §6](../trials/comparison-1/results.md#6-proposed)). **Not ruled**: the maintainer found
+   the comparison useful, "but perhaps least for making this decision" (V17).
 6. Whether the limits of the trial with people (V12) still fit the wider purpose
    (V16), and the wording of the charter and of facets.md.
+7. What the maintainer's remarks on comparison 1 should change in the model
+   ([feedback §3](../trials/comparison-1/feedback.md#3-what-each-remark-could-change)),
+   and what the workspace asks of it ([facets §6](facets.md#6-the-workspace)).
+8. Everything in [review.md](review.md): what is asked, what is kept, and how free
+   words are taken in. Who the reviewers will be also decides how answers are saved (§3 there).
 
 ## 6. Next steps
 
 Recommended order. Propose each to the maintainer before starting it.
 
-1. If question 5 above is ruled as proposed: an exact notation for the three
+1. The maintainer tries [the review tool](review.md) on comparison 1, and it is
+   corrected from that before anyone else uses it.
+2. Parts of the prototype's own drawings, named for the review tool, so that a
+   remark is tied to the model and not to a box drawn by hand.
+3. If question 5 above is ruled as proposed: an exact notation for the three
    claims documents of comparison 1, then a comparison on real cases, with the
    finished picture checked against its claims by another agent.
-2. Trials with people, not only agents. The agent trials could not tell how
+4. Trials with people, not only agents. The agent trials could not tell how
    efficient the language is for people. The first
    is drafted and not run ([people-1](../trials/people-1/plan.md)). It
    compares the notation with English (V11), and its limits are accepted
@@ -233,3 +244,5 @@ standards (V2), and presses inside a drawing (now simulated with
     (V11, V12).
 12. More kinds of message are checked, and whether the picture stresses them
     (V14).
+13. The purpose was widened (V16). Comparison 1 set the language against plain
+    English and against saying what must be true. The review tool followed (V17).

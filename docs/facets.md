@@ -1,7 +1,7 @@
 # Facets
 
-> Status: proposed, 2026-12-29. For discussion. Nothing here is ruled but that
-> the needs come before 3D (V16).
+> Status: proposed, 2026-12-29. For discussion. Ruled: that the needs come before
+> 3D (V16), and that the workspace is a facet (V17).
 
 A facet is a part of the domain to try the core on. There are three sorts, and
 they cross.
@@ -22,7 +22,8 @@ they cross.
 |---|---|
 | **Attention** | How much, how often, and would a sentence do? This is where fatigue is decided |
 | **Answering back** | Can I point, move or draw, and be understood? |
-| **Reader** | What does this person know, and which forms are familiar to them? |
+| **Reader** | What does this person know, how close are they to the subject, and which forms are familiar to them? A likeness from their own field may help an outsider and be noise to them ([feedback](../trials/comparison-1/feedback.md)) |
+| **Workspace** | Can I think with it: work the model, find out more, talk over it, make it mine? See §6 |
 
 ## 3. Means: what a picture can be made with
 
@@ -67,3 +68,24 @@ calls for them.
    one still picture.
 3. Means, 3D among them, each on a need where it is predicted to win and one
    where it is predicted to lose.
+
+## 6. The workspace
+
+Raised by the maintainer (V17): a visualization is a cognitive tool, and can
+become a place where work is done. It takes in answering back, and goes further.
+Their points, and what each might ask of the model (proposed):
+
+| Said | What it might ask of the model |
+|---|---|
+| "Visualizations define and use visual language that should be consistent" | A vocabulary that several visualizations share: this colour, this mark, this place means this. One that means two things in one workspace is a problem, as it is within one picture |
+| "Interactions should be highly meaningful and help with understanding" | Each interaction says what the viewer can find out by it. One by which nothing more can be found out is remarked on, as a mark that shows nothing is |
+| "Especially where a model is being manipulated to explore and discover more information or behaviors" | A third kind of state. Now there is the subject, and view state, which changes only what is seen. **What if** changes a copy of the subject, and says that it has: what was assumed is in the picture |
+| "A focus for a conversation" | Every part can be pointed at and has a name, for a person and an agent alike. A remark holds on to the part, and the state it was in |
+| "Users can even feel ownership after interacting with or helping develop one" | What a person changed or added is kept, and known as theirs. It is not lost when the agent draws the picture again |
+
+What to watch, as with engagement ([charter §2](charter.md#2-how-it-is-approached)):
+someone may value a picture more for having worked on it, and not see better by it.
+The two are to be asked apart.
+
+The [review tool](review.md) is itself a first workspace of this kind: parts have
+names, remarks hold on to them, and a picture's state is kept with the remark.

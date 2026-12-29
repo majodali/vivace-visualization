@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1000">
+<title>What each way to heat the hall will have cost</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;width:1000px;height:700px;overflow:hidden;position:relative;background:#fff;color:#17191c;font:16px/1.35 "Helvetica Neue",Helvetica,Arial,sans-serif}
+body>*{position:absolute}
+h1{left:36px;top:22px;width:930px;margin:0;font-size:30px;line-height:1.15}
+#sub{left:36px;top:64px;width:930px;margin:0;font-size:17px;color:#3c4148}
+svg{left:0;top:0;pointer-events:none}
+svg text{font-size:14px;fill:#3c4148}
+#date{left:98px;top:556px;width:520px;height:34px;margin:0;appearance:none;-webkit-appearance:none;background:none;cursor:ew-resize}
+#date::-webkit-slider-runnable-track{height:34px;background:none}
+#date::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:30px;margin-top:2px;border-radius:5px;background:#17191c;border:3px solid #fff;box-shadow:0 0 0 2px #17191c}
+#date::-moz-range-track{height:34px;background:none}
+#date::-moz-range-thumb{width:10px;height:24px;border-radius:5px;background:#17191c;border:3px solid #fff;box-shadow:0 0 0 2px #17191c}
+#date:focus-visible{outline:3px solid #17191c;outline-offset:2px;border-radius:6px}
+#rows{left:712px;top:112px;width:262px}
+#rows section{height:142px;border-top:2px solid var(--c);padding-top:7px}
+#rows h2{margin:0;font-size:17px;color:var(--c)}
+#rows b{display:block;font-size:34px;line-height:1.1;margin:1px 0 3px;font-variant-numeric:tabular-nums}
+#rows p{margin:0;font-size:15px;line-height:1.35;color:#3c4148}
+fieldset{border:0;margin:0;padding:0;top:600px}
+legend{padding:0 0 6px;font-size:15px;font-weight:700}
+#grant{left:36px;width:290px}#after{left:350px;width:624px}
+label{display:inline-block;margin-right:6px}
+label input{position:absolute;opacity:0}
+label span{display:block;padding:7px 13px;border:1.5px solid #9aa0a8;border-radius:7px;font-size:15px;cursor:pointer}
+label input:checked+span{background:#17191c;border-color:#17191c;color:#fff}
+label input:focus-visible+span{outline:3px solid #17191c;outline-offset:2px}
+#note{left:36px;top:672px;margin:0;font-size:14px;color:#5a6068}
+</style>
+</head>
+<body>
+<h1 id="title" data-part="The title: who has paid least by then"></h1>
+<p id="sub" data-part="The line under the title"></p>
+<svg id="chart" width="1000" height="700" aria-hidden="true"></svg>
+<input id="date" type="range" min="1" max="15" step="1" value="10" aria-label="Up to the end of year" data-part="The date you can move">
+<div id="rows"></div>
+<fieldset id="grant" data-part="Choosing whether there is a grant"><legend>Does the heat pump get the grant?</legend>
+<label><input type="radio" name="grant" value="yes" checked><span>Yes, £14,000</span></label><label><input type="radio" name="grant" value="no"><span>No</span></label></fieldset>
+<fieldset id="after" data-part="Choosing what follows the repair"><legend>After the repair, in year 4, what would you choose?</legend>
+<label><input type="radio" name="after" value="gas" checked><span>Gas boiler</span></label><label><input type="radio" name="after" value="pumpGrant"><span>Heat pump, with a grant</span></label><label><input type="radio" name="after" value="pump"><span>Heat pump, no grant</span></label></fieldset>
+<p id="note" data-part="What is assumed">Assumed: today's prices all the way, and a repair that lasts 3 years. Whether there will be a grant then is not known.</p>
+<script src="../live.js"></script>
+<script>
+{
+  // Thousands of pounds, years, weeks. From the brief.
+  const KIND = {
+    repair: { now: 4, run: 6, lasts: 3, shut: 1 },
+    gas: { now: 15, run: 4.5, lasts: 15, shut: 2 },
+    pump: { now: 38, run: 3, lasts: 20, shut: 5 },
+    pumpGrant: { now: 24, run: 3, lasts: 20, shut: 5 },
+  };
+  const CHOICES = [
+    { id: "repair", name: "Repair the old boiler", short: "Repair", colour: "#b4510a" },
+    { id: "gas", name: "New gas boiler", short: "Gas", colour: "#4a5361" },
+    { id: "pump", name: "Heat pump", short: "Heat pump", colour: "#0a7285" },
+  ];
+  const YEARS = 15, BUDGET = 20;
+  const X = y => 70 + y * 36, Y = k => 500 - k * 3.85;
+  const $ = id => document.getElementById(id);
+  let state = { date: 10, grant: "yes", after: "gas" };
+
+  const kind = id => KIND[id === "pump" && state.grant === "yes" ? "pumpGrant" : id];
+  // Paid in all by the end of a year. What follows the repair is paid for in year 4.
+  function paid(id, year) {
+    const k = kind(id);
+    if (id !== "repair" || year <= k.lasts) return k.now + k.run * year;
+    const next = KIND[state.after];
+    return k.now + k.run * k.lasts + next.now + next.run * (year - k.lasts);
+  }
+  function left(id, year) {
+    const k = kind(id);
+    if (id !== "repair" || year < k.lasts) return k.lasts - year;
+    return year === k.lasts ? 0 : KIND[state.after].lasts - (year - k.lasts);
+  }
+  const shut = (id, year) => kind(id).shut + (id === "repair" && year > KIND.repair.lasts ? KIND[state.after].shut : 0);
+  function least(year) {
+    const low = Math.min(...CHOICES.map(c => paid(c.id, year)));
+    return CHOICES.filter(c => paid(c.id, year) === low);
+  }
+  const pounds = k => "£" + Math.round(k * 1000).toLocaleString("en-GB");
+  const the = { repair: "the repair", gas: "the gas boiler", pump: "the heat pump" };
+
+  // Runs of years in which the same choice has cost least.
+  function runs() {
+    const out = [];
+    for (let y = 1; y <= YEARS; y++) {
+      const ids = least(y).map(c => c.id).join("+");
+      const last = out[out.length - 1];
+      if (last && last.ids === ids) last.to = y;
+      else out.push({ ids, from: y, to: y });
+    }
+    return out;
+  }
+
+  function draw() {
+    const { date } = state, best = least(date), rs = runs();
+    $("title").textContent = best.length > 1
+      ? `By the end of year ${date}, ${best.map(c => the[c.id]).join(" and ")} have cost the same`
+      : `By the end of year ${date}, ${the[best[0].id]} has cost least: ${pounds(paid(best[0].id, date))}`;
+    const here = rs.find(r => date >= r.from && date <= r.to), i = rs.indexOf(here);
+    const next = rs.slice(i + 1).find(r => !r.ids.includes("+"));
+    $("sub").textContent = next
+      ? `From year ${next.from} on it would be ${the[next.ids]}. Cost is not the whole of it: see how long each still lasts, and how long the hall is shut.`
+      : `That stays so to year ${YEARS}. Cost is not the whole of it: see how long each still lasts, and how long the hall is shut.`;
+
+    const line = c => {
+      let d = `M${X(0)} ${Y(kind(c.id).now)}`;
+      for (let y = 1; y <= YEARS; y++) {
+        if (c.id === "repair" && y === KIND.repair.lasts + 1) {
+          const k = KIND.repair;
+          d += `V${Y(k.now + k.run * k.lasts + KIND[state.after].now)}`;
+        }
+        d += `L${X(y)} ${Y(paid(c.id, y))}`;
+      }
+      return d;
+    };
+    // Names at the ends of the lines, kept apart.
+    const ends = CHOICES.map(c => ({ c, y: Y(paid(c.id, YEARS)) + 5 })).sort((a, b) => a.y - b.y);
+    for (let j = 1; j < ends.length; j++) ends[j].y = Math.max(ends[j].y, ends[j - 1].y + 17);
+    const at = CHOICES.map(c => ({ c, y: Y(paid(c.id, date)) }));
+    const colour = Object.fromEntries(CHOICES.map(c => [c.id, c.colour]));
+    $("chart").innerHTML =
+      `<g data-part="The scale of pounds">` + [0, 20, 40, 60, 80, 100].map(k =>
+        `<path d="M70 ${Y(k)}H610" stroke="${k ? "#e3e5e8" : "#17191c"}"/><text x="62" y="${Y(k) + 5}" text-anchor="end">${k ? "£" + k + "k" : "£0"}</text>`).join("") + `</g>` +
+      `<text x="70" y="${Y(100) - 9}" font-weight="700">Paid in all so far</text>` +
+      `<path d="M${X(date)} ${Y(100)}V538" stroke="#17191c" stroke-width="2"/>` +
+      CHOICES.map(c => `<path data-line data-part="The line for ${the[c.id]}" d="${line(c)}" fill="none" stroke="${c.colour}" stroke-width="4" stroke-linejoin="round"/>`).join("") +
+      at.map(p => `<circle cx="${X(date)}" cy="${p.y}" r="7" fill="${p.c.colour}" stroke="#fff" stroke-width="2.5"/>`).join("") +
+      ends.map(e => `<text x="617" y="${e.y}" style="fill:${e.c.colour};font-weight:700">${e.c.short}</text>`).join("") +
+      `<g data-part="The strip: which has cost least, year by year"><text x="617" y="530" font-weight="700">cost least</text>` +
+      rs.map(r => {
+        const x = X(r.from - 1), w = X(r.to) - x, ids = r.ids.split("+");
+        return ids.map((id, n) => `<rect x="${x + 1}" y="${514 + n * 22 / ids.length}" width="${w - 2}" height="${22 / ids.length}" fill="${colour[id]}"/>`).join("") +
+          (ids.length === 1 && w > 60 ? `<text x="${x + w / 2}" y="530" text-anchor="middle" style="fill:#fff;font-weight:700">${CHOICES.find(c => c.id === ids[0]).short}</text>` : "");
+      }).join("") + `</g>` +
+      [...new Set([1, 5, 10, 15, date])].filter(y => y === date || Math.abs(y - date) > 1).map(y => `<text x="${X(y)}" y="553" text-anchor="middle"${y === date ? ' style="fill:#17191c;font-weight:700"' : ""}>${y === 1 || y === date ? "year " + y : y}</text>`).join("") +
+      `<text x="${date > 13 ? 92 : 625}" y="578">drag to any year</text>`;
+
+    $("rows").replaceChildren(...CHOICES.map(c => {
+      const s = document.createElement("section"), over = kind(c.id).now - BUDGET;
+      s.dataset.part = `The figures for ${the[c.id]}`;
+      s.style.setProperty("--c", c.colour);
+      const l = left(c.id, date), lines = [
+        l ? `Heating for about ${l} more year${l === 1 ? "" : "s"}` : "It is at its end: choose again",
+        `Hall closed ${shut(c.id, date)} week${shut(c.id, date) === 1 ? "" : "s"} in all`,
+        over > 0 ? `${pounds(over)} over this year's money` : `${pounds(-over)} left of this year's money`,
+      ];
+      const h = document.createElement("h2"), b = document.createElement("b"), p = document.createElement("p");
+      h.textContent = c.name;
+      b.textContent = pounds(paid(c.id, date));
+      p.append(...lines.flatMap((t, n) => (n ? [document.createElement("br"), t] : [t])));
+      s.append(h, b, p);
+      return s;
+    }));
+    $("date").value = date;
+    $("date").setAttribute("aria-valuetext", `the end of year ${date}`);
+    for (const n of ["grant", "after"]) document.querySelector(`[name=${n}][value=${state[n]}]`).checked = true;
+  }
+
+  $("date").oninput = e => { state.date = +e.target.value; draw(); };
+  $("date").onchange = () => review.did("moved the date", { ...state });
+  for (const e of document.querySelectorAll("[type=radio]"))
+    e.onchange = () => { state[e.name] = e.value; draw(); review.did(e.name === "grant" ? "changed the grant" : "changed what follows the repair", { ...state }); };
+  review.onset = s => {
+    const ok = s && s.date >= 1 && s.date <= YEARS && ["yes", "no"].includes(s.grant) && KIND[s.after];
+    if (ok) { state = { date: Math.round(s.date), grant: s.grant, after: s.after }; draw(); }
+  };
+  review.state = { ...state };
+  draw();
+}
+</script>
+</body>
+</html>

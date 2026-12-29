@@ -1,5 +1,11 @@
 # Comparison 1: results (2026-12-29)
 
+> **Read with [feedback.md](feedback.md).** The maintainer has since said why they
+> chose as they did, and it was not for the reasons guessed at in §3. "No real
+> difference" in the third set meant equally uninformative. They also said that
+> the comparison was "very useful, but perhaps least for making this decision", so
+> §6.1 and §6.2 are not ruled (V17). What follows is as first written.
+
 Nine pictures, by the design in [task.md](task.md). **Of three sets, the
 maintainer chose the Claims picture in two, and in the third saw no real
 difference. No Language picture was chosen, and those had the most faults.**

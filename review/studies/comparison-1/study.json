@@ -1,0 +1,292 @@
+{
+  "id": "comparison-1",
+  "version": 1,
+  "title": "Three needs, ten pictures",
+  "about": "Each picture was made by an agent to tell one person something they need to know. You say how well it did that. Nobody is testing you.",
+  "sets": [
+    {
+      "id": "heating-live",
+      "name": "Heating the hall, a picture to work with",
+      "shuffle": false,
+      "scene": "You are on the committee of a community hall: five volunteers. On Tuesday you decide how to heat it. You have £20,000 to spend this year, and three choices: repair the old boiler, buy a new gas boiler, or put in a heat pump.",
+      "pictures": [
+        {
+          "id": "J",
+          "kind": "live",
+          "src": "live/heating.html",
+          "size": [1000, 700]
+        }
+      ],
+      "ask": [
+        {
+          "id": "learnt",
+          "text": "Did working with it show you something you would not have seen in a still picture?"
+        }
+      ]
+    },
+    {
+      "id": "change",
+      "name": "The library's new building",
+      "shuffle": true,
+      "scene": "You direct a library that is about to open a new building. You last looked at the plan on Monday. It is now Friday, and you have a minute between meetings.",
+      "pictures": [
+        {
+          "id": "A",
+          "kind": "still",
+          "src": "pictures/A.png",
+          "size": [1000, 700],
+          "parts": [
+            {"name": "The title", "box": [30, 18, 612, 68]},
+            {"name": "The bookcase as a whole", "box": [30, 98, 828, 580]},
+            {"name": "Monday's row of books", "box": [54, 150, 620, 67]},
+            {"name": "The 8 empty places", "box": [675, 157, 158, 60]},
+            {"name": "The dates on the shelf edges, Monday", "box": [54, 218, 622, 20]},
+            {"name": "The dates on the shelf edges, now", "box": [194, 450, 622, 20]},
+            {"name": "The row of books now", "box": [54, 341, 760, 107]},
+            {"name": "The red week", "box": [114, 341, 140, 107]},
+            {"name": "The one empty place, and 1 day to spare", "box": [692, 245, 142, 203]},
+            {"name": "The fire inspection book", "box": [394, 296, 380, 46]},
+            {"name": "The words under Now", "box": [62, 246, 290, 72]},
+            {"name": "The other tasks on the third shelf", "box": [60, 480, 772, 186]},
+            {"name": "The opening day sign", "box": [858, 126, 124, 114]},
+            {"name": "What opening needs", "box": [866, 250, 125, 72]},
+            {"name": "The café licence", "box": [866, 466, 125, 212]},
+            {"name": "Books standing for days"}
+          ]
+        },
+        {
+          "id": "B",
+          "kind": "still",
+          "src": "pictures/B.png",
+          "size": [1000, 700],
+          "parts": [
+            {"name": "The title", "box": [36, 20, 740, 72]},
+            {"name": "The line under the title", "box": [36, 96, 790, 24]},
+            {"name": "Monday's row of books", "box": [41, 172, 650, 72]},
+            {"name": "The 8 empty places", "box": [693, 143, 168, 102]},
+            {"name": "The slanting bands from Monday to now", "box": [41, 266, 800, 84]},
+            {"name": "The row of books now", "box": [41, 352, 798, 94]},
+            {"name": "The red week", "box": [104, 352, 147, 94]},
+            {"name": "1 day to spare", "box": [686, 310, 174, 136]},
+            {"name": "The door, opening day", "box": [860, 140, 122, 328]},
+            {"name": "The dates on Monday's shelf", "box": [24, 244, 836, 22]},
+            {"name": "The dates on the shelf now", "box": [24, 446, 836, 22]},
+            {"name": "Wiring", "box": [36, 500, 142, 98]},
+            {"name": "Computers", "box": [190, 500, 222, 98]},
+            {"name": "Signs", "box": [424, 500, 194, 98]},
+            {"name": "Press day", "box": [630, 500, 152, 98]},
+            {"name": "Fire inspection", "box": [791, 488, 192, 186]},
+            {"name": "Café licence", "box": [36, 616, 746, 58]},
+            {"name": "Books standing for days"}
+          ]
+        },
+        {
+          "id": "C",
+          "kind": "still",
+          "src": "pictures/C.png",
+          "size": [1000, 700],
+          "parts": [
+            {"name": "The title", "box": [24, 24, 690, 40]},
+            {"name": "The words under the title", "box": [24, 70, 730, 42]},
+            {"name": "Monday's row of books", "box": [0, 170, 642, 84]},
+            {"name": "The 8 empty places", "box": [642, 143, 152, 112]},
+            {"name": "The floor's supplier is late", "box": [110, 312, 194, 40]},
+            {"name": "The red week", "box": [110, 354, 134, 108]},
+            {"name": "The row of books now", "box": [0, 346, 776, 116]},
+            {"name": "1 day to spare", "box": [582, 304, 212, 46]},
+            {"name": "The one empty place", "box": [775, 352, 19, 110]},
+            {"name": "The upright", "box": [794, 0, 22, 490]},
+            {"name": "The opening day panel", "box": [816, 0, 184, 280]},
+            {"name": "The café licence", "box": [816, 284, 184, 206]},
+            {"name": "The dates on Monday's shelf", "box": [0, 256, 794, 24]},
+            {"name": "The dates on the shelf now", "box": [0, 464, 794, 24]},
+            {"name": "The key: changed, not changed", "box": [22, 520, 104, 62]},
+            {"name": "Wiring", "box": [158, 490, 134, 74]},
+            {"name": "Computers", "box": [310, 490, 200, 106]},
+            {"name": "Signs", "box": [556, 490, 160, 108]},
+            {"name": "Press day", "box": [240, 624, 486, 44]},
+            {"name": "Fire inspection", "box": [728, 490, 252, 100]},
+            {"name": "Books standing for days"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "certainty",
+      "name": "Visits to the pool",
+      "shuffle": true,
+      "scene": "You manage a town's swimming pool. Visits have fallen, and you will be asked about it at a council meeting.",
+      "pictures": [
+        {
+          "id": "D",
+          "kind": "still",
+          "src": "pictures/D.png",
+          "size": [1000, 700],
+          "parts": [
+            {"name": "The title", "box": [40, 18, 630, 58]},
+            {"name": "The key to the rungs", "box": [40, 88, 715, 22]},
+            {"name": "The evening bus: heading and verdict", "box": [46, 120, 392, 58]},
+            {"name": "Rung: route 14 stopped", "box": [46, 192, 378, 54]},
+            {"name": "Rung: evening visits by members", "box": [46, 256, 378, 78]},
+            {"name": "Rung: to be surer", "box": [46, 346, 378, 86]},
+            {"name": "Rung: 75% was in the evening", "box": [46, 444, 378, 40]},
+            {"name": "Colder water", "box": [458, 124, 170, 362]},
+            {"name": "A new gym", "box": [636, 124, 170, 362]},
+            {"name": "The price", "box": [814, 130, 150, 146]},
+            {"name": "The gap: 936 fewer visits", "box": [40, 491, 920, 37]},
+            {"name": "The water", "box": [40, 528, 920, 164]},
+            {"name": "The two counts", "box": [785, 446, 168, 162]},
+            {"name": "Is it still falling in November?", "box": [418, 585, 341, 67]},
+            {"name": "The swimmer", "box": [126, 504, 180, 48]},
+            {"name": "Ladders standing for causes"},
+            {"name": "The pool as a setting"}
+          ]
+        },
+        {
+          "id": "E",
+          "kind": "still",
+          "src": "pictures/E.png",
+          "size": [1000, 700],
+          "parts": [
+            {"name": "The title", "box": [24, 14, 830, 64]},
+            {"name": "The line on how to read it", "box": [24, 82, 700, 20]},
+            {"name": "The dots for visits", "box": [24, 142, 326, 166]},
+            {"name": "3 in 4 were in the evening", "box": [20, 335, 320, 92]},
+            {"name": "The evening bus stopped", "box": [24, 455, 300, 90]},
+            {"name": "The price", "box": [24, 600, 300, 60]},
+            {"name": "The bus in the water", "box": [410, 212, 276, 192]},
+            {"name": "Sure", "box": [24, 112, 300, 24]},
+            {"name": "Probable, and the words under it", "box": [410, 112, 280, 70]},
+            {"name": "Guess, and the words under it", "box": [726, 112, 200, 70]},
+            {"name": "The bars for members", "box": [395, 404, 312, 113]},
+            {"name": "To be surer", "box": [400, 518, 164, 168]},
+            {"name": "Or survey", "box": [571, 518, 132, 168]},
+            {"name": "Colder water", "box": [724, 190, 120, 276]},
+            {"name": "A new gym", "box": [868, 190, 124, 260]},
+            {"name": "Not known: November", "box": [724, 552, 262, 132]},
+            {"name": "The stone", "box": [0, 325, 395, 361]},
+            {"name": "Water depth standing for doubt"},
+            {"name": "The pool as a setting"}
+          ]
+        },
+        {
+          "id": "F",
+          "kind": "still",
+          "src": "pictures/F.png",
+          "size": [1000, 700],
+          "parts": [
+            {"name": "The title", "box": [30, 20, 930, 32]},
+            {"name": "The bars for September and October", "box": [130, 68, 660, 80]},
+            {"name": "November", "box": [130, 152, 660, 38]},
+            {"name": "18% down", "box": [796, 70, 152, 78]},
+            {"name": "The line on how to read the posts", "box": [30, 226, 692, 22]},
+            {"name": "The evening bus: heading and words", "box": [30, 264, 516, 142]},
+            {"name": "Post: 702 of the 936", "box": [44, 414, 104, 200]},
+            {"name": "Post: 60% fewer", "box": [166, 414, 130, 200]},
+            {"name": "Post: 10% fewer", "box": [302, 414, 92, 200]},
+            {"name": "To be surer", "box": [411, 414, 126, 200]},
+            {"name": "Colder water", "box": [564, 266, 128, 348]},
+            {"name": "A new gym", "box": [706, 266, 134, 150]},
+            {"name": "The price, fallen", "box": [848, 484, 126, 130]},
+            {"name": "The sources under the ground", "box": [30, 620, 940, 64]},
+            {"name": "Posts standing for evidence"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "name": "Heating the hall, three still pictures",
+      "shuffle": true,
+      "scene": "You are on the committee of a community hall: five volunteers. On Tuesday you decide how to heat it.",
+      "pictures": [
+        {
+          "id": "G",
+          "kind": "still",
+          "src": "pictures/G.png",
+          "size": [1000, 700],
+          "parts": [
+            {"name": "The title", "box": [36, 18, 722, 30]},
+            {"name": "The key to the blocks", "box": [332, 54, 570, 20]},
+            {"name": "Repair: the money box", "box": [30, 158, 190, 132]},
+            {"name": "Repair: the cost of each year", "box": [332, 143, 78, 148]},
+            {"name": "Repair: then choose again", "box": [415, 168, 180, 92]},
+            {"name": "Repair: cannot be said", "box": [606, 190, 196, 44]},
+            {"name": "Repair: the question", "box": [332, 114, 490, 24]},
+            {"name": "Gas: the money box", "box": [30, 372, 190, 110]},
+            {"name": "Gas: the cost of each year", "box": [332, 366, 402, 92]},
+            {"name": "Gas: grant closed for 10 years", "box": [332, 335, 265, 26]},
+            {"name": "Gas: £60,000 paid in all", "box": [606, 336, 156, 24]},
+            {"name": "Gas: the question", "box": [332, 306, 542, 24]},
+            {"name": "Heat pump: the money box", "box": [30, 535, 275, 112]},
+            {"name": "Heat pump: the words on the grant", "box": [200, 520, 178, 34]},
+            {"name": "Heat pump: the cost of each year", "box": [332, 580, 536, 62]},
+            {"name": "Heat pump: £54,000 paid in all", "box": [606, 534, 256, 44]},
+            {"name": "Heat pump: the question", "box": [332, 494, 566, 24]},
+            {"name": "Weeks closed", "box": [886, 86, 86, 604]},
+            {"name": "The line at 10 years", "box": [596, 86, 10, 562]},
+            {"name": "Radiators standing for years"}
+          ]
+        },
+        {
+          "id": "H",
+          "kind": "still",
+          "src": "pictures/H.png",
+          "size": [1000, 700],
+          "parts": [
+            {"name": "The title", "box": [28, 20, 434, 58]},
+            {"name": "The hall and its people", "box": [480, 18, 264, 68]},
+            {"name": "One coin is £1,000", "box": [770, 26, 196, 30]},
+            {"name": "Repair: the money box", "box": [270, 134, 64, 126]},
+            {"name": "Repair: the cost of each year", "box": [350, 204, 92, 54]},
+            {"name": "Repair: the signpost and its words", "box": [446, 154, 194, 102]},
+            {"name": "Repair: the question marks", "box": [478, 238, 466, 18]},
+            {"name": "Repair: cannot be said", "box": [662, 164, 204, 44]},
+            {"name": "Repair: the question", "box": [28, 206, 212, 36]},
+            {"name": "Gas: the money box", "box": [270, 286, 66, 126]},
+            {"name": "Gas: the cost of each year", "box": [350, 358, 450, 52]},
+            {"name": "Gas: no grant for 10 years", "box": [349, 311, 302, 28]},
+            {"name": "Gas: £60,000", "box": [660, 320, 102, 32]},
+            {"name": "Gas: the question", "box": [28, 358, 224, 36]},
+            {"name": "Heat pump: the stack of coins", "box": [270, 468, 66, 212]},
+            {"name": "Heat pump: the words on the grant", "box": [336, 510, 254, 40]},
+            {"name": "Heat pump: £4,000 more than you have", "box": [336, 562, 276, 22]},
+            {"name": "Heat pump: the cost of each year", "box": [350, 632, 600, 46]},
+            {"name": "Heat pump: £54,000 and £68,000", "box": [660, 500, 212, 68]},
+            {"name": "Heat pump: the question", "box": [28, 510, 230, 54]},
+            {"name": "The line at 10 years", "box": [644, 112, 12, 576]},
+            {"name": "Weeks closed", "box": [28, 178, 144, 24]},
+            {"name": "Coins standing for money"}
+          ]
+        },
+        {
+          "id": "I",
+          "kind": "still",
+          "src": "pictures/I.png",
+          "size": [1000, 700],
+          "parts": [
+            {"name": "The title", "box": [30, 22, 700, 34]},
+            {"name": "The line under the title", "box": [30, 56, 708, 24]},
+            {"name": "The hall", "box": [788, 18, 186, 70]},
+            {"name": "Repair: the money box", "box": [220, 188, 122, 112]},
+            {"name": "Repair: the cost of each year", "box": [366, 158, 98, 138]},
+            {"name": "Repair: the catch", "box": [472, 262, 430, 38]},
+            {"name": "Repair: the question marks", "box": [488, 212, 444, 30]},
+            {"name": "Repair: the flag, cannot be said", "box": [668, 136, 218, 74]},
+            {"name": "Gas: the money box", "box": [220, 372, 122, 112]},
+            {"name": "Gas: the cost of each year", "box": [370, 358, 450, 84]},
+            {"name": "Gas: the catch", "box": [370, 442, 320, 42]},
+            {"name": "Gas: the flag, £60,000", "box": [668, 320, 218, 52]},
+            {"name": "Heat pump: the money box", "box": [220, 524, 184, 164]},
+            {"name": "Heat pump: the words on the grant", "box": [338, 514, 294, 38]},
+            {"name": "Heat pump: the catch", "box": [338, 554, 298, 20]},
+            {"name": "Heat pump: the cost of each year", "box": [370, 582, 600, 64]},
+            {"name": "Heat pump: the flag, £54,000", "box": [668, 524, 218, 72]},
+            {"name": "Weeks closed", "box": [112, 184, 80, 62]},
+            {"name": "Blocks standing for money"}
+          ]
+        }
+      ]
+    }
+  ]
+}

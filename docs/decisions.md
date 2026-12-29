@@ -241,3 +241,24 @@ of the charter, and [facets.md](facets.md), are proposed.
 the older purpose. One says that notation slower to read than English, and no
 more exact, is in question before anything more is built. If agents do most of
 the writing, that weighs less.
+
+## V17. A review tool, and the workspace as a facet (2026-12-29)
+
+The maintainer, on [comparison 1](../trials/comparison-1/results.md): "This test
+was very useful, but perhaps least for making this decision."
+
+Ruled:
+
+1. A review tool is to be built "for running these kinds of tests", for the
+   maintainer's reviews and for other test subjects. It standardizes how feedback
+   is gathered, takes in free text, and supports interaction, "either within the
+   visualization or to select or highlight visual components" as part of the
+   feedback.
+2. The visualization as a **workspace** is a facet ([facets.md §6](facets.md#6-the-workspace)).
+
+**Not ruled:** whether what must be true becomes the core and the notation for form
+optional ([results §6](../trials/comparison-1/results.md#6-proposed)). The question
+stays open.
+
+*Chosen in building, open to correction:* everything in [review.md](review.md)
+about what is asked, in what order, and what is kept.
