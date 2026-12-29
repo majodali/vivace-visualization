@@ -219,3 +219,25 @@ carga passes city` is now a problem, where it was a remark.
 ## V15. The maintainer runs the two try-outs of the trial with people (2026-12-29)
 
 Ruled. Still open: who takes part, and who runs the eight sessions that count.
+
+## V16. The purpose is widened (2026-12-29)
+
+Stated by the maintainer: "to build a formal metamodel where all kinds of visual
+communication and interaction can be specified, analyzed and optimized", so as
+"to enable agents to communicate with humans more visually, more effectively,
+more efficiently, more engagingly and with more novelty and imagination (useful
+imagination)". "One of the greatest risks I see in human/agent collaboration is
+poor communication and communication fatigue."
+
+Agreed: to revise the [charter](charter.md) so, with the one who looks at the
+picture first; to run a small comparison of an agent with the language and
+without it; and that change, certainty and the other needs matter more than 3D,
+which the maintainer had raised as an example.
+
+This widens V1, whose main purpose was the shared language itself. The wording
+of the charter, and [facets.md](facets.md), are proposed.
+
+*To be looked at again:* the limits of the trial with people (V12) were set for
+the older purpose. One says that notation slower to read than English, and no
+more exact, is in question before anything more is built. If agents do most of
+the writing, that weighs less.

@@ -1,6 +1,6 @@
 # Status and next steps
 
-Where the project stands on 2026-12-28, and what a new session needs in
+Where the project stands on 2026-12-29, and what a new session needs in
 order to carry on. Read this first, then the documents it points to.
 
 ## 1. What this is
@@ -14,10 +14,11 @@ integrated with Vivace and does not need to be.
 
 The maintainer's purposes, in order (see [charter.md](charter.md)):
 
-1. **The main purpose is a shared language that people find efficient to
-   read and write.**
-2. Also important: generating visualizations, templates with parameters,
-   checking, reasoning, combining and transforming.
+1. **That agents communicate with people more visually, effectively,
+   efficiently and engagingly, with useful novelty** (V16). A formal model of
+   visual communication serves this.
+2. A shared language that people find efficient to read, for generating visualizations,
+   templates with parameters, checking, reasoning, combining and transforming.
 3. Later, only to be tracked for now: describing patterns and standards,
    so that good visualizations can be generated for given models (V2,
    [model.md §6](model.md#6-tracked-patterns-and-standards)).
@@ -51,8 +52,9 @@ built, and it reads and draws all seven examples.
 
 | File | Holds |
 |---|---|
-| [charter.md](charter.md) | Purpose, scope, requirements R1 to R12, approach |
-| [decisions.md](decisions.md) | Rulings V1 to V15 |
+| [charter.md](charter.md) | Purpose, scope, requirements R1 to R14, approach |
+| [facets.md](facets.md) | What to try the core on: needs, conduct and means, and where 3D belongs |
+| [decisions.md](decisions.md) | Rulings V1 to V16 |
 | [model.md](model.md) | The core model, its rules (§3.1), the three forms of intent (§4), open questions (§5), patterns tracked (§6), layers proposed (§7) |
 | [reference.md](reference.md) | Exactly what the prototype reads and checks, the commands, choices made in building (§7), what is not built (§8) |
 | [findings.md](findings.md) | What building taught, B1 to B16 |
